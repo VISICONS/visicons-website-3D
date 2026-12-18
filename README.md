@@ -1,5 +1,7 @@
 # VISICONS – Mô Hình Dự Án 3D (website)
 
+**Trang web:** https://visicons.github.io/visicons-website-3D/
+
 Mã nguồn trang web 3D (three.js) của công trình Nhà máy bao bì Cheng Loong Ninh Bình, dựng từ ảnh flycam.
 
 - `index.html` – toàn bộ chương trình (một tệp).
