@@ -1126,6 +1126,7 @@ function camAShow(){Object.values(DATES).forEach(D=>D.cs&&D.cs.forEach(q=>{q.con
   const mPit=new THREE.MeshLambertMaterial({color:0x5a4330}),mMd=new THREE.MeshLambertMaterial({color:0x8b6a48}),mPl=new THREE.MeshLambertMaterial({color:0xb8b5ad}),mCap=new THREE.MeshLambertMaterial({color:0xd9d6cc}),mRb=new THREE.MeshLambertMaterial({color:0x7a4a2a});
   const gCb=new THREE.BoxGeometry(.05,3.6,.05),gSt=new THREE.BoxGeometry(.62,.04,.62),gFw=new THREE.BoxGeometry(.8,7,.8),gSc=new THREE.BoxGeometry(.06,8,.06),gSh=new THREE.BoxGeometry(2.4,.05,.05);
   const mFw=new THREE.MeshLambertMaterial({color:0x3a3f45}),mSc=new THREE.MeshLambertMaterial({color:0xb9c0c6});
+  const GB=[[410,289,702,289,5],[200,308,410,308,7],[1742,445,1742,785,7],[1625,785,1742,785,7],[1714,749,1742,749,9],[1715,707,1742,707,9],[1715,665,1742,665,9],[1715,623,1742,623,9],[1716,581,1742,581,8],[1716,539,1742,539,8],[1716,497,1742,497,8],[1716,455,1742,455,8]],mGb=new THREE.MeshLambertMaterial({color:0xcfccc3});
   const TW={'0718':[[367,373],[367,413],[367,450],[527,367],[527,413]]};
   const loc=(u,v,dx,dz)=>{const p=G.pt(u,v);p.add(G.ex.clone().multiplyScalar(dx)).add(G.ey.clone().multiplyScalar(dz));return p};
   PD.forEach((d,di)=>{const Mg=DATES[d]&&DATES[d].m;if(!Mg)return;const L=PCAP.filter(r=>r[2]>=0&&r[2]<=di);if(!L.length)return;
@@ -1139,6 +1140,8 @@ function camAShow(){Object.values(DATES).forEach(D=>D.cs&&D.cs.forEach(q=>{q.con
    if(di>=7){const CL=[];L.forEach(([X,Y,f,s2,du,dv])=>{if(s2>=0&&s2<=di){const u=G.xs[38-X]+du/G.ks,v=(15-Y)*10+dv/G.ks;CL.push([u,v])}});
     const cb=[],cs=[];CL.forEach(([u,v])=>{for(const a of [-.27,.27])for(const b of [-.27,.27])cb.push(loc(u,v,a,b).setY(2));for(let h=.8;h<=3.6;h+=.4)cs.push(loc(u,v,0,0).setY(h))});
     inst(gCb,mRb,cb);inst(gSt,mRb,cs)}
+   // giằng móng (dầm móng) đọc từ ảnh thẳng đứng: [px0,py0,px1,py1,từ ngày PD]; rộng 0,4 m cao 0,7 m (giả định). Đến 18/07 ảnh chưa có khung, dầm, xà trên mặt đất.
+   GB.forEach(([a,b,c,e,f])=>{if(di<f)return;const [x0,z0]=P(a,b),[x1,z1]=P(c,e),l=Math.hypot(x1-x0,z1-z0),m=new THREE.Mesh(bgeo,mGb);m.scale.set(l,.7,.4);m.position.set((x0+x1)/2,.35,(z0+z1)/2);m.rotation.y=-Math.atan2(z1-z0,x1-x0);m.castShadow=m.receiveShadow=true;Mg.add(m)});
    // ván khuôn cột + giàn giáo dựng đứng thấy rõ bóng trên ảnh thẳng đứng 18/07 (khu Tây quanh X34 Y13–Y11 và X30 Y13–Y12; px nền)
    (TW[d]||[]).forEach(([x,y])=>{const [X,Z]=P(x,y),o=new THREE.Group();o.position.set(X,0,Z);o.rotation.y=rot;
     const fw=new THREE.Mesh(gFw,mFw);fw.position.y=3.5;fw.castShadow=true;o.add(fw);
