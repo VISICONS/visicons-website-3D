@@ -52,9 +52,16 @@ button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #head .sec{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
 body.mclosed #head{display:none}body.mclosed #fab{display:block}
 body.hclosed #help{display:none}
-body.clean .card,body.clean #fab,body.clean #tools{display:none!important}body.clean #showUI{display:block}
+#objSel{width:100%;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px inherit;font-family:inherit;padding:0 10px;margin-bottom:6px}
+#objSpd{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px inherit;font-family:inherit;padding:0 6px}
+#pad{position:fixed;right:12px;bottom:162px;padding:8px;display:grid;grid-template-columns:repeat(3,44px);gap:5px;z-index:2}
+#pad button{min-width:0;width:44px;height:44px;padding:0;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button small{display:block;font-size:9px;font-weight:600;line-height:1;margin-top:1px}#pad .w3{grid-column:span 3;width:auto;height:32px;font-size:12px}
+#pad .pt{grid-column:span 3;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--mut);text-align:center}
+body.padoff #pad{display:none}body:not(.padoff) #photo{right:174px;width:min(440px,calc(100% - 198px))}
+body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!important}body.clean #showUI{display:block}
 #info{z-index:5}
-@media(max-width:700px){html,body{font-size:14px}
+@media(max-width:700px){html,body{font-size:14px}#pad{right:8px;top:56px;bottom:auto;grid-template-columns:repeat(3,38px);gap:4px;padding:6px}#pad button{width:38px;height:38px;font-size:16px}#pad .w3{height:30px}body:not(.padoff) #photo{right:8px;width:calc(100% - 16px)}body:not(.padoff).pho #pad{display:none}
  #head{top:52px;left:8px;right:8px;max-width:none;max-height:calc(100% - 245px);overflow:hidden;padding:10px 12px;z-index:5}
  #head p{display:none}h1{font-size:16px}
  #head .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#head .btns button{padding:0 4px;font-size:12px;min-height:38px;line-height:1.15;white-space:normal}
@@ -73,12 +80,22 @@ body.clean .card,body.clean #fab,body.clean #tools{display:none!important}body.c
 <canvas id="c"></canvas>
 <div id="load">Đang tải mô hình 3D…</div>
 <div id="fab"><button class="ib" id="bMenu" aria-label="Mở menu" aria-expanded="false">☰ Menu</button></div>
-<div id="tools"><button class="ib" id="bHelp" aria-label="Hướng dẫn điều khiển" title="Hướng dẫn điều khiển">?</button><button class="ib" id="bClean" aria-label="Ẩn toàn bộ giao diện" title="Ẩn toàn bộ giao diện, chỉ xem mô hình">⤢</button></div>
+<div id="tools"><button class="ib" id="bHelp" aria-label="Hướng dẫn điều khiển" title="Hướng dẫn điều khiển">?</button><button class="ib" id="bPad" aria-label="Bảng điều khiển máy quay" title="Bảng điều khiển máy quay: đi tới/lùi, sang trái/phải, xoay, nâng/hạ độ cao">✥</button><button class="ib" id="bClean" aria-label="Ẩn toàn bộ giao diện" title="Ẩn toàn bộ giao diện, chỉ xem mô hình">⤢</button></div>
+<div class="card" id="pad" aria-label="Điều khiển máy quay ảo"><div class="pt">Máy quay</div>
+<button data-k="q" aria-label="Xoay trái (Q)" title="Xoay trái quanh tâm nhìn (Q)">⟲<small>Q</small></button><button data-k="w" aria-label="Đi tới (W)" title="Đi tới (W)">▲<small>W</small></button><button data-k="e" aria-label="Xoay phải (E)" title="Xoay phải quanh tâm nhìn (E)">⟳<small>E</small></button>
+<button data-k="a" aria-label="Sang trái (A)" title="Sang trái (A)">◀<small>A</small></button><button id="padC" aria-label="Quay về công trình đang chọn" title="Quay về công trình đang chọn (hoặc toàn cảnh)">◎</button><button data-k="d" aria-label="Sang phải (D)" title="Sang phải (D)">▶<small>D</small></button>
+<button data-k="r" aria-label="Nâng độ cao (R)" title="Nâng máy quay lên (R)">⤒<small>R</small></button><button data-k="s" aria-label="Lùi (S)" title="Lùi lại (S)">▼<small>S</small></button><button data-k="f" aria-label="Hạ độ cao (F)" title="Hạ máy quay xuống (F)">⤓<small>F</small></button>
+<button class="w3" id="padFast" aria-pressed="false" title="Di chuyển nhanh ×3 (giữ Shift)">Nhanh ×3</button></div>
 <button class="ib" id="showUI" aria-label="Hiện giao diện">☰ Hiện giao diện</button>
 <div class="card" id="head">
 <div class="hrow"><h1>Nhà máy bao bì Cheng Loong Ninh Bình</h1><button class="ib" id="bMin" aria-label="Thu gọn menu" title="Thu gọn menu">✕</button></div>
 <div class="mbody">
 <p>Lô CN19, KCN Mỹ Thuận · hiện trạng flycam 14/12/2026, đối chiếu mặt bằng cọc và tổng mặt bằng. Bấm máy ảnh vàng hoặc ảnh nhỏ để bay tới vị trí chụp.</p>
+<div class="sec">Công trình</div>
+<select id="objSel" aria-label="Chọn công trình để xoay quanh"><option value="">— Chọn công trình để xoay quanh —</option></select>
+<div class="btns"><button id="bOrb" title="Máy quay tự xoay quanh trục ảo của công trình đang chọn">⟳ Tự xoay quanh</button><button id="bOrbDir" title="Đổi chiều xoay">Chiều: thuận kim đồng hồ</button>
+<select id="objSpd" aria-label="Tốc độ xoay" title="Tốc độ xoay quanh"><option value="1">Chậm</option><option value="2.5" selected>Vừa</option><option value="5">Nhanh</option></select>
+<button id="bOrbStep" title="Xoay 45° quanh công trình">↻ 45°</button><button id="bObjX" title="Bỏ chọn, tắt trục quay ảo">Bỏ chọn</button></div>
 <div class="sec">Xem</div><div class="btns">
 <button id="bAll">Toàn cảnh</button>
 <button id="bTour">Tham quan tự động</button>
@@ -100,7 +117,7 @@ body.clean .card,body.clean #fab,body.clean #tools{display:none!important}body.c
 <div id="dates"><b>Mốc:</b><button class="mo" data-m="04" aria-expanded="false">Tháng 4/2026 <i>(20 ngày)</i> ▾</button><button class="mo" data-m="05" aria-expanded="false">Tháng 5/2026 <i>(14 ngày)</i> ▾</button><button class="mo" data-m="06" aria-expanded="false">Tháng 6/2026 <i>(7 ngày)</i> ▾</button><button class="mo" data-m="12" aria-expanded="false">Tháng 12/2026 <i>(1 ngày)</i> ▾</button><div class="days" data-m="04"><button data-d="0407" title="07/04/2026">07/04</button><button data-d="0408" title="08/04/2026">08/04</button><button data-d="0410" title="10/04/2026">10/04</button><button data-d="0411" title="11/04/2026">11/04</button><button data-d="0413" title="13/04/2026">13/04</button><button data-d="0414" title="14/04/2026">14/04</button><button data-d="0415" title="15/04/2026">15/04</button><button data-d="0416" title="16/04/2026">16/04</button><button data-d="0417" title="17/04/2026">17/04</button><button data-d="0418" title="18/04/2026">18/04</button><button data-d="0420" title="20/04/2026">20/04</button><button data-d="0421" title="21/04/2026">21/04</button><button data-d="0422" title="22/04/2026">22/04</button><button data-d="0424" title="24/04/2026">24/04</button><button data-d="0425" title="25/04/2026">25/04</button><button data-d="0426" title="26/04/2026">26/04</button><button data-d="0427" title="27/04/2026">27/04</button><button data-d="0428" title="28/04/2026">28/04</button><button data-d="0429" title="29/04/2026">29/04</button><button data-d="0430" title="30/04/2026">30/04</button></div><div class="days" data-m="05"><button data-d="0502" title="02/05/2026">02/05</button><button data-d="0503" title="03/05/2026">03/05</button><button data-d="0504" title="04/05/2026">04/05</button><button data-d="0505" title="05/05/2026">05/05</button><button data-d="0506" title="06/05/2026">06/05</button><button data-d="0507" title="07/05/2026">07/05</button><button data-d="0510" title="10/05/2026">10/05</button><button data-d="0511" title="11/05/2026">11/05</button><button data-d="0512" title="12/05/2026">12/05</button><button data-d="0514" title="14/05/2026">14/05</button><button data-d="0515" title="15/05/2026">15/05</button><button data-d="0518" title="18/05/2026">18/05</button><button data-d="0519" title="19/05/2026">19/05</button><button data-d="0524" title="24/05/2026">24/05</button></div><div class="days" data-m="06"><button data-d="0605" title="05/06/2026">05/06</button><button data-d="0611" title="11/06/2026">11/06</button><button data-d="0612" title="12/06/2026">12/06</button><button data-d="0618" title="18/06/2026">18/06</button><button data-d="0622" title="22/06/2026">22/06</button><button data-d="0623" title="23/06/2026">23/06</button><button data-d="0625" title="25/06/2026">25/06</button></div><div class="days" data-m="12"><button data-d="1214" class="on" title="14/12/2026">14/12</button></div></div><div id="dnote"></div><div style="font-size:11px;color:var(--mut);margin-top:6px">Sát công trường: ảnh flycam 14/12/2026. Xa hơn: ảnh vệ tinh Esri World Imagery (© Esri, Maxar, Earthstar Geographics, GIS User Community), chụp trước khi xây nhà máy.</div>
 </div>
 </div>
-<div class="card" id="help"><span id="hDrag">Kéo chuột trái: di chuyển<br>Kéo chuột phải: xoay</span><br>Lăn chuột: phóng to/nhỏ<br>Lăn chuột vào mái: tự mở vỏ, đi vào bên trong<br>Xem dưới đất: mặt đất trong suốt, thấy cọc, đài móng, bể, ống<br>Nhấp đúp: bay tới điểm đó<br>W A S D: đi tới/lùi/trái/phải<br>Q E: xoay, R F: lên/xuống<br>Giữ Shift: đi nhanh<br>Phím ← → : ảnh trước/sau<br>Nút Bản thiết kế: chồng bản vẽ lên ảnh · Phím M: ẩn/hiện menu · H: ẩn/hiện giao diện<br>Điện thoại: 1 ngón kéo di chuyển, 2 ngón xoay/phóng</div>
+<div class="card" id="help"><span id="hDrag">Kéo chuột trái: di chuyển<br>Kéo chuột phải: xoay</span><br>Lăn chuột: phóng to/nhỏ<br>Lăn chuột vào mái: tự mở vỏ, đi vào bên trong<br>Xem dưới đất: mặt đất trong suốt, thấy cọc, đài móng, bể, ống<br>Nhấp đúp: bay tới điểm đó<br>W A S D: đi tới/lùi/trái/phải<br>Bảng ✥ (góc phải): giữ nút để đi, xoay, nâng/hạ máy quay<br>Chọn công trình (menu): máy quay xoay quanh trục ảo của công trình<br>Q E: xoay, R F: lên/xuống<br>Giữ Shift: đi nhanh<br>Phím ← → : ảnh trước/sau<br>Nút Bản thiết kế: chồng bản vẽ lên ảnh · Phím M: ẩn/hiện menu · H: ẩn/hiện giao diện<br>Điện thoại: 1 ngón kéo di chuyển, 2 ngón xoay/phóng</div>
 <div class="card" id="info" hidden><div class="ih"><b>Tiến độ theo báo cáo tuần 50 và kế hoạch khu phụ trợ (25/11, 08/12/2026)</b><button id="iclose">Đóng</button></div>
 <ul>
 <li><b>Xưởng 1, xưởng 2:</b> đang buộc thép và đổ bê tông sàn nền, thi công đài nền; tuần 51 tiếp tục thép sàn nền khu giữa xưởng 2.</li>
@@ -1190,12 +1207,43 @@ canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e
  const r=canvas.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
  ray.setFromCamera(mv,cam);const h=ray.intersectObjects(pk)[0];if(h){if(isD)go(h.object.userData.i);else{stopTour();aprGo(h.object.userData.i)}}});
 ctl.addEventListener('start',()=>{anim=null});
+// ---- chọn công trình: trục quay ảo (trục đứng + vòng tròn trên mặt đất), xoay quanh tự động hoặc từng bước (18/12/2026)
+const OBJS=[['Toàn bộ công trường',1000,600,0,260],['Xưởng 1',420,560,12,95],['Xưởng 2',1200,420,12,140],['Khu 2 tầng xưởng 2',1745,660,8,32],['Nhà nghỉ + ăn ca',1902,388,8,30],['Nhà xe',1906,665,6,26],
+ ['Nhà bảo vệ',1872,890,3,12],['Cổng chính',1810,975,3,24],['Trạm cân',1440,935,1,16],['Nhà điều hành công trường',1955,830,3,20],['Lán trại, kho vật tư',1100,930,3,20],['Kho dầu',70,345,3,15],
+ ['Bể XLNT + nhà rác',60,460,3,18],['Bể PCCC + phòng bơm',72,640,3,18],['Phòng máy nén khí, máy phát',790,330,5,20],['Phòng nồi hơi',540,300,5,18],['Nhà máy XGIMI (đối diện)',1730,1400,10,140]];
+const orb={i:-1,on:false,dir:-1,g:new THREE.Group()};scene.add(orb.g);orb.g.visible=false;
+{const m=new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.75,depthTest:false,side:THREE.DoubleSide});
+ orb.ring=new THREE.Mesh(new THREE.RingGeometry(.97,1,96),m);orb.ring.rotation.x=-Math.PI/2;orb.ring.renderOrder=4;orb.g.add(orb.ring);
+ orb.ax=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,1,8),new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.85,depthTest:false}));orb.ax.renderOrder=4;orb.g.add(orb.ax);
+ orb.ar=new THREE.Mesh(new THREE.ConeGeometry(1,2.4,12),m);orb.ar.renderOrder=4;orb.g.add(orb.ar)}
+function objView(i,ms=1600){const [n,px,py,h,r]=OBJS[i],[x,z]=P(px,py),tg=new THREE.Vector3(x,h,z),off=cam.position.clone().sub(ctl.target);off.y=0;
+ if(off.lengthSq()<1)off.set(0,0,1);off.setLength(r*1.6);off.y=r*.9+h;fly(tg.clone().add(off),tg,ms)}
+function objSel(i){stopTour();idle=false;orb.i=i;$('objSel').value=i<0?'':String(i);orb.g.visible=i>=0;if(i<0){orbSet(false);return}
+ const [n,px,py,h,r]=OBJS[i],[x,z]=P(px,py);orb.g.position.set(x,.4,z);orb.ring.scale.set(r*1.15,r*1.15,1);orb.ax.scale.set(1,h+r*.5+10,1);orb.ax.position.y=(h+r*.5+10)/2;
+ orb.ar.scale.setScalar(Math.max(1.2,r*.04));orb.ar.position.set(r*1.15,1,0);orb.ar.rotation.set(Math.PI/2*orb.dir*-1,0,0);objView(i)}
+function orbSet(on){orb.on=on&&orb.i>=0;ctl.autoRotate=orb.on;ctl.autoRotateSpeed=orb.dir*-1*+$('objSpd').value;$('bOrb').classList.toggle('on',orb.on);if(orb.on){stopTour();idle=false}}
+$('objSel').insertAdjacentHTML('beforeend',OBJS.map((o,i)=>'<option value="'+i+'">'+o[0]+'</option>').join(''));
+$('objSel').onchange=e=>objSel(e.target.value===''?-1:+e.target.value);
+$('bOrb').onclick=()=>{if(orb.i<0)objSel(0);orbSet(!orb.on)};
+$('bOrbDir').onclick=()=>{orb.dir*=-1;$('bOrbDir').textContent='Chiều: '+(orb.dir<0?'thuận':'ngược')+' kim đồng hồ';orb.ar.rotation.x=Math.PI/2*orb.dir*-1;orbSet(orb.on)};
+$('objSpd').onchange=()=>orbSet(orb.on);$('bObjX').onclick=()=>objSel(-1);
+$('bOrbStep').onclick=()=>{if(orb.i<0)objSel(0);const a=orb.dir*-Math.PI/4,o=cam.position.clone().sub(ctl.target);o.applyAxisAngle(new THREE.Vector3(0,1,0),a);fly(ctl.target.clone().add(o),ctl.target.clone(),700)};
+// mũi tên chỉ chiều xoay chạy vòng quanh trục; khi tự xoay thì tâm nhìn giữ trên trục (không trôi khi kéo)
+function orbTick(dt){if(!orb.g.visible)return;orb.ring.rotation.z+=0;const t=performance.now()/1000*orb.dir*-.6,r=orb.ring.scale.x;orb.ar.position.set(Math.cos(t)*r,1,-Math.sin(t)*r);orb.ar.rotation.set(0,t+(orb.dir<0?0:Math.PI),Math.PI/2);
+ if(orb.on){const [n,px,py,h]=OBJS[orb.i],[x,z]=P(px,py);ctl.target.lerp(new THREE.Vector3(x,h,z),Math.min(1,dt*3))}}
+// bảng điều khiển máy quay: giữ nút = giữ phím W A S D Q E R F
+document.querySelectorAll('#pad button[data-k]').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();keys.add(k);idle=false;anim=null;stopTour();if(k!=='q'&&k!=='e')orbSet(false);b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(x){}},off=()=>{keys.delete(k);b.classList.remove('on')};
+ b.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,off));b.addEventListener('contextmenu',e=>e.preventDefault())});
+$('padFast').onclick=()=>{const f=!keys.has('shift');if(f)keys.add('shift');else keys.delete('shift');$('padFast').classList.toggle('on',f);$('padFast').setAttribute('aria-pressed',f)};
+$('padC').onclick=()=>{stopTour();idle=false;if(orb.i>=0)objView(orb.i,1000);else $('bAll').click()};
 // ---- giao diện: thu gọn menu, hướng dẫn, ẩn toàn bộ (lưu lựa chọn)
 {const B=document.body,mob=matchMedia('(max-width:700px)'),st=k=>localStorage.getItem('ui.'+k),sv=(k,v)=>{try{localStorage.setItem('ui.'+k,v)}catch(e){}};
  const setM=o=>{B.classList.toggle('mclosed',!o);$('bMenu').setAttribute('aria-expanded',o);sv('menu',o?1:0)},setH=o=>{B.classList.toggle('hclosed',!o);$('bHelp').classList.toggle('on',o);sv('help',o?1:0)};
  setM(st('menu')!==null?st('menu')==='1':!mob.matches);setH(st('help')!==null?st('help')==='1':!mob.matches);
  $('bMenu').onclick=()=>setM(true);$('bMin').onclick=()=>setM(false);$('bHelp').onclick=()=>setH(B.classList.contains('hclosed'));
- $('bClean').onclick=()=>B.classList.add('clean');$('showUI').onclick=()=>B.classList.remove('clean');
+ $('bClean').onclick=()=>B.classList.add('clean');
+ const setP=o=>{B.classList.toggle('padoff',!o);$('bPad').classList.toggle('on',o);sv('pad',o?1:0)};setP(st('pad')!==null?st('pad')==='1':!mob.matches);$('bPad').onclick=()=>setP(B.classList.contains('padoff'));
+ new MutationObserver(()=>B.classList.toggle('pho',$('photo').style.display==='block')).observe($('photo'),{attributes:true,attributeFilter:['style']});$('showUI').onclick=()=>B.classList.remove('clean');
  // điện thoại: bấm nút chức năng xong thì tự thu gọn menu để thấy mô hình
  $('head').addEventListener('click',e=>{const b=e.target.closest('button');if(mob.matches&&b&&b.id!=='bMin'&&b.closest('.btns'))setTimeout(()=>setM(false),250)});
  addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='m'||e.key==='M')setM(B.classList.contains('mclosed'));if(e.key==='h'||e.key==='H')B.classList.toggle('clean')})}
@@ -1360,7 +1408,7 @@ addEventListener('resize',resize);resize();
 cam.position.set(-260,300,420);ctl.target.set(-10,0,10);
 const ez=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
 let lastT=0;
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;keyMove(dt);
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;keyMove(dt);orbTick(dt);
  if(anim){const t=Math.max(0,Math.min(1,(now-anim.st)/anim.ms)),k=ez(t);cam.position.lerpVectors(anim.p0,anim.pos,k);ctl.target.lerpVectors(anim.t0,anim.tg,k);if(t>=1)anim=null}
  else if(idle){const a=0.0008,x=cam.position.x-ctl.target.x,z=cam.position.z-ctl.target.z;cam.position.x=ctl.target.x+x*Math.cos(a)-z*Math.sin(a);cam.position.z=ctl.target.z+x*Math.sin(a)+z*Math.cos(a)}
  const d=cam.position.distanceTo(ctl.target);[...mk.children,...camA.children.flatMap(G=>G.visible?G.children:[])].forEach(g=>{const s=Math.max(.35,Math.min(1.6,cam.position.distanceTo(g.position)/300));g.scale.setScalar(s)});
