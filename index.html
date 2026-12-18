@@ -58,10 +58,14 @@ body.hclosed #help{display:none}
 #pad button{min-width:0;width:44px;height:44px;padding:0;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
 #pad button small{display:block;font-size:9px;font-weight:600;line-height:1;margin-top:1px}#pad .w3{grid-column:span 3;width:auto;height:32px;font-size:12px}
 #pad .pt{grid-column:span 3;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--mut);text-align:center}
-body.padoff #pad{display:none}body:not(.padoff) #photo{right:174px;width:min(440px,calc(100% - 198px))}
+#pad .sls{grid-column:4;grid-row:1/span 6;width:170px;padding-left:8px;border-left:1px solid var(--line)}#pad .sls .pt{grid-column:auto}
+#pad .sl{font-size:11px;color:var(--mut);display:flex;flex-direction:column;gap:2px;margin-top:2px}#pad .sl b{color:var(--ink);font-weight:700;float:right}
+#pad input[type=range]{width:100%;margin:0;height:24px;accent-color:var(--acc);touch-action:none}
+body.padoff #pad{display:none}
+body.nostrip #strip,body.nostrip #photo{display:none!important}body.nostrip #tl{bottom:12px}body.nostrip #pad{bottom:72px}body:not(.padoff) #photo{right:362px;width:min(440px,calc(100% - 386px))}
 body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!important}body.clean #showUI{display:block}
 #info{z-index:5}
-@media(max-width:700px){html,body{font-size:14px}#pad{right:8px;top:56px;bottom:auto;grid-template-columns:repeat(3,38px);gap:4px;padding:6px}#pad button{width:38px;height:38px;font-size:16px}#pad .w3{height:30px}body:not(.padoff) #photo{right:8px;width:calc(100% - 16px)}body:not(.padoff).pho #pad{display:none}
+@media(max-width:700px){html,body{font-size:14px}#pad .sls{grid-column:1/span 3;grid-row:auto;width:auto;padding-left:0;border-left:0}body.nostrip #tl{bottom:8px}#pad{right:8px;top:56px;bottom:auto;grid-template-columns:repeat(3,38px);gap:4px;padding:6px}#pad button{width:38px;height:38px;font-size:16px}#pad .w3{height:30px}body:not(.padoff) #photo{right:8px;width:calc(100% - 16px)}body:not(.padoff).pho #pad{display:none}
  #head{top:52px;left:8px;right:8px;max-width:none;max-height:calc(100% - 245px);overflow:hidden;padding:10px 12px;z-index:5}
  #head p{display:none}h1{font-size:16px}
  #head .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#head .btns button{padding:0 4px;font-size:12px;min-height:38px;line-height:1.15;white-space:normal}
@@ -85,7 +89,10 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 <button data-k="q" aria-label="Xoay trái (Q)" title="Xoay trái quanh tâm nhìn (Q)">⟲<small>Q</small></button><button data-k="w" aria-label="Đi tới (W)" title="Đi tới (W)">▲<small>W</small></button><button data-k="e" aria-label="Xoay phải (E)" title="Xoay phải quanh tâm nhìn (E)">⟳<small>E</small></button>
 <button data-k="a" aria-label="Sang trái (A)" title="Sang trái (A)">◀<small>A</small></button><button id="padC" aria-label="Quay về công trình đang chọn" title="Quay về công trình đang chọn (hoặc toàn cảnh)">◎</button><button data-k="d" aria-label="Sang phải (D)" title="Sang phải (D)">▶<small>D</small></button>
 <button data-k="r" aria-label="Nâng độ cao (R)" title="Nâng máy quay lên (R)">⤒<small>R</small></button><button data-k="s" aria-label="Lùi (S)" title="Lùi lại (S)">▼<small>S</small></button><button data-k="f" aria-label="Hạ độ cao (F)" title="Hạ máy quay xuống (F)">⤓<small>F</small></button>
-<button class="w3" id="padFast" aria-pressed="false" title="Di chuyển nhanh ×3 (giữ Shift)">Nhanh ×3</button></div>
+<button class="w3" id="padFast" aria-pressed="false" title="Di chuyển nhanh ×3 (giữ Shift)">Nhanh ×3</button>
+<div class="sls"><label class="sl">Góc chúc <span><b id="vTilt"></b></span><input type="range" id="sTilt" min="1" max="90" step="1" aria-label="Góc chúc máy quay (độ so với phương ngang)"></label>
+<label class="sl">Hướng nhìn <span><b id="vHead"></b></span><input type="range" id="sHead" min="0" max="359" step="1" aria-label="Hướng nhìn của máy quay (độ, 0 = Bắc)"></label>
+<label class="sl">Góc rộng ống kính <span><b id="vFov"></b></span><input type="range" id="sFov" min="15" max="90" step="1" aria-label="Góc rộng ống kính (độ)"></label><div class="pt" style="text-transform:none;font-weight:600;margin-top:4px">Máy quay đứng yên, chỉ đổi góc nhìn</div></div></div>
 <button class="ib" id="showUI" aria-label="Hiện giao diện">☰ Hiện giao diện</button>
 <div class="card" id="head">
 <div class="hrow"><h1>Nhà máy bao bì Cheng Loong Ninh Bình</h1><button class="ib" id="bMin" aria-label="Thu gọn menu" title="Thu gọn menu">✕</button></div>
@@ -100,6 +107,7 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 <button id="bAll">Toàn cảnh</button>
 <button id="bTour">Tham quan tự động</button>
 <button id="bCam" class="on">Vị trí chụp</button>
+<button id="bStrip" class="on" title="Ẩn/hiện dải ảnh flycam phía dưới và khung xem ảnh">Ảnh flycam</button>
 </div><div class="sec">Lớp hiển thị</div><div class="btns">
 <button id="bBld" class="on">Mô hình khối</button>
 <button id="bTag" class="on">Tên hạng mục</button>
@@ -1236,12 +1244,29 @@ document.querySelectorAll('#pad button[data-k]').forEach(b=>{const k=b.dataset.k
  b.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,off));b.addEventListener('contextmenu',e=>e.preventDefault())});
 $('padFast').onclick=()=>{const f=!keys.has('shift');if(f)keys.add('shift');else keys.delete('shift');$('padFast').classList.toggle('on',f);$('padFast').setAttribute('aria-pressed',f)};
 $('padC').onclick=()=>{stopTour();idle=false;if(orb.i>=0)objView(orb.i,1000);else $('bAll').click()};
+// thanh kéo góc máy quay (giữ nguyên vị trí + độ cao máy quay, chỉ xoay hướng nhìn): góc chúc, hướng nhìn (độ theo la bàn, Bắc = 0), góc rộng ống kính
+const NB=new THREE.Vector2(Math.sin(FA),-Math.cos(FA)),EB=new THREE.Vector2(Math.cos(FA),Math.sin(FA)),DIRS=['B','ĐB','Đ','ĐN','N','TN','T','TB'];
+let slAct=false,slN=0;
+function camSph(){const o=cam.position.clone().sub(ctl.target),d=o.length(),tilt=Math.asin(Math.max(-1,Math.min(1,o.y/d)))*180/Math.PI,v=new THREE.Vector2(-o.x,-o.z);
+ const h=(Math.atan2(v.dot(EB),v.dot(NB))*180/Math.PI+360)%360;return {o,d,tilt,h}}
+function lookSet(tilt,h,d){const t=tilt*Math.PI/180,a=h*Math.PI/180,dir=NB.clone().multiplyScalar(Math.cos(a)).add(EB.clone().multiplyScalar(Math.sin(a)));
+ const gy=ugMode?-60:0,hh=cam.position.y-gy;if(t>.05&&hh>0)d=hh/Math.sin(t);d=Math.max(ctl.minDistance+.5,Math.min(ctl.maxDistance-1,d));   // tâm nhìn mới = điểm tia nhìn chạm mặt đất
+ ctl.target.set(cam.position.x+dir.x*d*Math.cos(t),cam.position.y-d*Math.sin(t),cam.position.z+dir.y*d*Math.cos(t))}
+function slShow(){const c=camSph();$('vTilt').textContent=Math.round(c.tilt)+'°';$('vHead').textContent=Math.round(c.h)+'° '+DIRS[Math.round(c.h/45)%8];$('vFov').textContent=Math.round(cam.fov)+'°';return c}
+function slSync(){if(slAct||document.body.classList.contains('padoff')||(++slN%6))return;const c=slShow();$('sTilt').value=Math.round(c.tilt);$('sHead').value=Math.round(c.h);$('sFov').value=Math.round(cam.fov)}
+['sTilt','sHead','sFov'].forEach(id=>{const el=$(id);el.addEventListener('pointerdown',()=>{slAct=true});['pointerup','pointercancel','change','blur'].forEach(t=>el.addEventListener(t,()=>{slAct=false}));
+ el.addEventListener('input',()=>{stopTour();idle=false;anim=null;slAct=true;const c=camSph();
+  if(id==='sFov'){cam.fov=+el.value;cam.updateProjectionMatrix()}
+  else{const tl=id==='sTilt'?+el.value:c.tilt;const mx=90-ctl.minPolarAngle*180/Math.PI,mn=90-ctl.maxPolarAngle*180/Math.PI;
+   orbSet(false);lookSet(Math.max(mn+.1,Math.min(mx-.1,tl)),id==='sHead'?+el.value:c.h,c.d)}
+  slShow()})});
 // ---- giao diện: thu gọn menu, hướng dẫn, ẩn toàn bộ (lưu lựa chọn)
 {const B=document.body,mob=matchMedia('(max-width:700px)'),st=k=>localStorage.getItem('ui.'+k),sv=(k,v)=>{try{localStorage.setItem('ui.'+k,v)}catch(e){}};
  const setM=o=>{B.classList.toggle('mclosed',!o);$('bMenu').setAttribute('aria-expanded',o);sv('menu',o?1:0)},setH=o=>{B.classList.toggle('hclosed',!o);$('bHelp').classList.toggle('on',o);sv('help',o?1:0)};
  setM(st('menu')!==null?st('menu')==='1':!mob.matches);setH(st('help')!==null?st('help')==='1':!mob.matches);
  $('bMenu').onclick=()=>setM(true);$('bMin').onclick=()=>setM(false);$('bHelp').onclick=()=>setH(B.classList.contains('hclosed'));
  $('bClean').onclick=()=>B.classList.add('clean');
+ const setS=o=>{B.classList.toggle('nostrip',!o);$('bStrip').classList.toggle('on',o);sv('strip',o?1:0)};setS(st('strip')!=='0');$('bStrip').onclick=()=>setS(B.classList.contains('nostrip'));
  const setP=o=>{B.classList.toggle('padoff',!o);$('bPad').classList.toggle('on',o);sv('pad',o?1:0)};setP(st('pad')!==null?st('pad')==='1':!mob.matches);$('bPad').onclick=()=>setP(B.classList.contains('padoff'));
  new MutationObserver(()=>B.classList.toggle('pho',$('photo').style.display==='block')).observe($('photo'),{attributes:true,attributeFilter:['style']});$('showUI').onclick=()=>B.classList.remove('clean');
  // điện thoại: bấm nút chức năng xong thì tự thu gọn menu để thấy mô hình
@@ -1408,7 +1433,7 @@ addEventListener('resize',resize);resize();
 cam.position.set(-260,300,420);ctl.target.set(-10,0,10);
 const ez=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
 let lastT=0;
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;keyMove(dt);orbTick(dt);
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;keyMove(dt);orbTick(dt);slSync();
  if(anim){const t=Math.max(0,Math.min(1,(now-anim.st)/anim.ms)),k=ez(t);cam.position.lerpVectors(anim.p0,anim.pos,k);ctl.target.lerpVectors(anim.t0,anim.tg,k);if(t>=1)anim=null}
  else if(idle){const a=0.0008,x=cam.position.x-ctl.target.x,z=cam.position.z-ctl.target.z;cam.position.x=ctl.target.x+x*Math.cos(a)-z*Math.sin(a);cam.position.z=ctl.target.z+x*Math.sin(a)+z*Math.cos(a)}
  const d=cam.position.distanceTo(ctl.target);[...mk.children,...camA.children.flatMap(G=>G.visible?G.children:[])].forEach(g=>{const s=Math.max(.35,Math.min(1.6,cam.position.distanceTo(g.position)/300));g.scale.setScalar(s)});
