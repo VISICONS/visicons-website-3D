@@ -62,10 +62,11 @@ body.hclosed #help{display:none}
 #pad .sl{font-size:11px;color:var(--mut);display:flex;flex-direction:column;gap:2px;margin-top:2px}#pad .sl b{color:var(--ink);font-weight:700;float:right}
 #pad input[type=range]{width:100%;margin:0;height:24px;accent-color:var(--acc);touch-action:none}
 body.padoff #pad{display:none}
+#strip .sbt,#tl .sbt{flex:none;min-width:58px;padding:0 6px;font-size:16px;line-height:1.1}.sbt small{display:block;font-size:10px;font-weight:600}#tl #stripS{display:none}body.nostrip #tl #stripS{display:block}
 body.nostrip #strip,body.nostrip #photo{display:none!important}body.nostrip #tl{bottom:12px}body.nostrip #pad{bottom:72px}body:not(.padoff) #photo{right:362px;width:min(440px,calc(100% - 386px))}
 body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!important}body.clean #showUI{display:block}
 #info{z-index:5}
-@media(max-width:700px){html,body{font-size:14px}#pad .sls{grid-column:1/span 3;grid-row:auto;width:auto;padding-left:0;border-left:0}body.nostrip #tl{bottom:8px}#pad{right:8px;top:56px;bottom:auto;grid-template-columns:repeat(3,38px);gap:4px;padding:6px}#pad button{width:38px;height:38px;font-size:16px}#pad .w3{height:30px}body:not(.padoff) #photo{right:8px;width:calc(100% - 16px)}body:not(.padoff).pho #pad{display:none}
+@media(max-width:700px){html,body{font-size:14px}#strip .sbt,#tl .sbt{min-width:34px;padding:0 4px}.sbt small{display:none}#pad .sls{grid-column:1/span 3;grid-row:auto;width:auto;padding-left:0;border-left:0}body.nostrip #tl{bottom:8px}#pad{right:8px;top:56px;bottom:auto;grid-template-columns:repeat(3,38px);gap:4px;padding:6px}#pad button{width:38px;height:38px;font-size:16px}#pad .w3{height:30px}body:not(.padoff) #photo{right:8px;width:calc(100% - 16px)}body:not(.padoff).pho #pad{display:none}
  #head{top:52px;left:8px;right:8px;max-width:none;max-height:calc(100% - 245px);overflow:hidden;padding:10px 12px;z-index:5}
  #head p{display:none}h1{font-size:16px}
  #head .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#head .btns button{padding:0 4px;font-size:12px;min-height:38px;line-height:1.15;white-space:normal}
@@ -153,8 +154,8 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 </ul><p class="src">Kích thước lưới trục lấy từ mặt bằng cọc: X1–X38 dài 374,5 m, Y1–Y15 rộng 140 m. Chiều cao mái ước lượng theo ảnh.</p></div>
 <div class="card" id="dleg" hidden><b>Bản thiết kế</b> <span class="mut">(bản vẽ toạ độ VN2000 A-MA-02)</span><br><i style="background:#29b6f6"></i>Khối nhà <i style="background:#ff4f9a"></i>Tường, cột <i style="background:#ffc107"></i>Cửa <i style="background:#fff;border:1px solid #999"></i>Đường, bó vỉa <i style="background:#43a047"></i>Cây xanh <i style="background:#ff1744"></i>Rào lô đất <i style="background:#ff9100"></i>Rào tạm <span class="mut">· số trắng: cao độ thiết kế (m). Chiều cao khối nhà ước lượng, nhà phụ trợ là giả định.</span></div>
 <div class="card" id="photo"><img id="pimg" alt="Ảnh flycam"><div class="cap"><span><b id="ptit"></b> <span id="pinf"></span></span><span class="pbt"><a id="pdl" class="pdl" target="_blank" rel="noopener" title="Ảnh flycam gốc, đủ kích cỡ (4000 × 2250): mở ảnh gốc trong kho ảnh công khai GitHub VISICONS/visicons-image để xem và tải về">⬇ Tải ảnh gốc</a><button id="pclose">Đóng</button></span></div></div>
-<div class="card" id="tl"><button id="tlPlay" aria-label="Phát tiến độ theo ngày">▶ Play</button><select id="tlSpd" aria-label="Tốc độ phát" title="Tốc độ phát: 1× = 3 giây mỗi ngày"><option value="6000">0,5×</option><option value="3000" selected>1×</option><option value="1500">2×</option><option value="750">4×</option></select><div id="tlTrack"><input type="range" id="tlR" min="0" max="1" step="1" aria-label="Thanh tiến độ theo ngày"><div id="tlTicks"></div></div><span id="tlLbl"></span></div>
-<div class="card" id="strip"><button class="nav" id="prev" aria-label="Ảnh trước">‹</button><div id="thumbs"></div><button class="nav" id="next" aria-label="Ảnh sau">›</button></div>
+<div class="card" id="tl"><button id="stripS" class="sbt" aria-label="Hiện hàng ảnh flycam" title="Hiện hàng ảnh flycam">▴<small>Hiện ảnh</small></button><button id="tlPlay" aria-label="Phát tiến độ theo ngày">▶ Play</button><select id="tlSpd" aria-label="Tốc độ phát" title="Tốc độ phát: 1× = 3 giây mỗi ngày"><option value="6000">0,5×</option><option value="3000" selected>1×</option><option value="1500">2×</option><option value="750">4×</option></select><div id="tlTrack"><input type="range" id="tlR" min="0" max="1" step="1" aria-label="Thanh tiến độ theo ngày"><div id="tlTicks"></div></div><span id="tlLbl"></span></div>
+<div class="card" id="strip"><button id="stripH" class="sbt" aria-label="Ẩn hàng ảnh flycam" title="Ẩn hàng ảnh flycam">▾<small>Ẩn ảnh</small></button><button class="nav" id="prev" aria-label="Ảnh trước">‹</button><div id="thumbs"></div><button class="nav" id="next" aria-label="Ảnh sau">›</button></div>
 <div id="lb"><img id="lbimg" alt="Ảnh flycam phóng to"></div>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
@@ -1267,7 +1268,7 @@ function slSync(){if(slAct||document.body.classList.contains('padoff')||(++slN%6
  setM(st('menu')!==null?st('menu')==='1':!mob.matches);setH(st('help')!==null?st('help')==='1':!mob.matches);
  $('bMenu').onclick=()=>setM(true);$('bMin').onclick=()=>setM(false);$('bHelp').onclick=$('bHelp2').onclick=()=>setH(B.classList.contains('hclosed'));$('hX').onclick=()=>setH(false);
  $('bClean').onclick=()=>B.classList.add('clean');
- const setS=o=>{B.classList.toggle('nostrip',!o);$('bStrip').classList.toggle('on',o);sv('strip',o?1:0)};setS(st('strip')!=='0');$('bStrip').onclick=()=>setS(B.classList.contains('nostrip'));
+ const setS=o=>{B.classList.toggle('nostrip',!o);$('bStrip').classList.toggle('on',o);sv('strip',o?1:0)};setS(st('strip')!=='0');$('bStrip').onclick=()=>setS(B.classList.contains('nostrip'));$('stripH').onclick=()=>setS(false);$('stripS').onclick=()=>setS(true);
  const setP=o=>{B.classList.toggle('padoff',!o);$('bPad').classList.toggle('on',o);sv('pad',o?1:0)};setP(st('pad')!==null?st('pad')==='1':!mob.matches);$('bPad').onclick=()=>setP(B.classList.contains('padoff'));
  new MutationObserver(()=>B.classList.toggle('pho',$('photo').style.display==='block')).observe($('photo'),{attributes:true,attributeFilter:['style']});$('showUI').onclick=()=>B.classList.remove('clean');
  // điện thoại: bấm nút chức năng xong thì tự thu gọn menu để thấy mô hình
