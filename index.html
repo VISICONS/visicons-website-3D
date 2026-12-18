@@ -111,7 +111,7 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 <button id="bHelp2" title="Ẩn/hiện bảng hướng dẫn điều khiển (cũng là nút ? góc phải, phím H…)">Hướng dẫn</button>
 <button id="bStrip" class="on" title="Ẩn/hiện dải ảnh flycam phía dưới và khung xem ảnh">Ảnh flycam</button>
 </div><div class="sec">Lớp hiển thị</div><div class="btns">
-<button id="bBld" class="on">Mô hình khối</button>
+<button id="bBld" class="on" title="Ẩn/hiện đồng loạt mọi khối 3D, cả trong công trường (nhà xưởng, lán trại, máy móc, móng cọc, cột… theo mốc đang chọn) và ngoài hàng rào (nhà máy XGIMI, nhà dân phía Bắc)">Mô hình khối</button>
 <button id="bTag" class="on">Tên hạng mục</button>
 <button id="bRoad" class="on">Đường, cổng</button>
 <button id="bDsg">Bản thiết kế</button>
@@ -896,7 +896,7 @@ const NA_F=[[151094,38183,153194,39083,4],[151094,41033,153194,41933,4],[135294,
  {const [x,z]=W(1901,665,5);ann(x,z,-7,'Móng nhà xe (giả định)','chưa có bản vẽ móng: đài 2 cọc dưới 18 cột')}}
 // ---- chế độ xem dưới đất: mặt đất trong suốt, camera xuống dưới cốt ±0,000
 let ugMode=false;
-function setUnder(on){ugMode=on;under.visible=on;satG.visible=!on;xg.visible=!on;const m=gnd.material;m.transparent=on;m.opacity=on?.28:1;m.depthWrite=!on;m.needsUpdate=true;
+function setUnder(on){ugMode=on;under.visible=on;satG.visible=!on;xg.visible=!on&&bOut3;const m=gnd.material;m.transparent=on;m.opacity=on?.28:1;m.depthWrite=!on;m.needsUpdate=true;
  ctl.maxPolarAngle=on?Math.PI*.97:Math.PI*.495;$('bUg').classList.toggle('on',on);if(on)setInside(true)}
 // ---- camera markers from GPS (GPS -> nadir photo pixels, fitted on 5 recognisable shots)
 const FS=4.2935,FA=-24.726*Math.PI/180,Fa=FS*Math.cos(FA),Fb=FS*Math.sin(FA),FX=1032.2,FY=587.4;
@@ -977,7 +977,12 @@ const goIn=(u0,v0,u1,v1)=>{stopTour();idle=false;setInside(true);const a=G.pt(u0
 $('bIn1').onclick=()=>goIn(4,70,100,70);$('bIn2').onclick=()=>goIn(152,45,250,62);
 $('bGrid').onclick=e=>{grid.visible=!grid.visible;e.target.classList.toggle('on',grid.visible)};
 $('bInfo').onclick=e=>{const i=$('info');i.hidden=!i.hidden;e.target.classList.toggle('on',!i.hidden)};$('iclose').onclick=()=>{$('info').hidden=true;$('bInfo').classList.remove('on')};
-$('bBld').onclick=e=>{blds.visible=!blds.visible;e.target.classList.toggle('on',blds.visible)};
+// nút Mô hình khối bật/tắt đồng loạt khối trong công trình (bIn3) và ngoài hàng rào (bOut3), giữ đúng theo mốc thời gian (18/12/2026)
+let bIn3=true,bOut3=true;
+function applyBld(){const isA=curDate!=='1214';blds.children.forEach(o=>o.visible=o.userData.common?bOut3:(!isA&&bIn3));
+ Object.keys(DATES).forEach(k=>{if(DATES[k].m)DATES[k].m.visible=curDate===k&&bIn3});aprG.children.forEach(o=>{if(!o.isSprite&&!o.userData.dm&&o!==CK)o.visible=bIn3});if(CK)CK.visible=bIn3&&curDate<'0416';
+ xg.visible=bOut3&&!(typeof ugMode!=='undefined'&&ugMode)}
+$('bBld').onclick=e=>{bIn3=bOut3=!bIn3;e.target.classList.toggle('on',bIn3);applyBld()};
 function stopTour(){if(tour){clearInterval(tour);tour=null;$('bTour').classList.remove('on');$('bTour').textContent='Tham quan tự động'}}
 // ===== MỐC THỜI GIAN: ảnh flycam 07/04/2026 và 08/04/2026 (giai đoạn san lấp mặt bằng), ghép cùng toạ độ ảnh 14/12 =====
 let curDate='1214';
@@ -1039,7 +1044,7 @@ function camAShow(){Object.values(DATES).forEach(D=>D.cs&&D.cs.forEach(q=>{q.con
    for(let k=0;k<nl;k++)for(let i=0;i<n-k;i++){const l=Ln*(.85+.15*rnd()),x=cx+(i-(n-k-1)/2)*(2*rr+.03),y=rr+k*rr*1.73,z=cz+(rnd()-.5)*(Ln-l);list.push([x,y,z,l])}}
   const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(rr,rr,1,10),mPile,list.length),m4=new THREE.Matrix4(),q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2),v=new THREE.Vector3(),sc=new THREE.Vector3();
   list.forEach(([x,y,z,l],i)=>{m4.compose(v.set(x,y,z),q,sc.set(1,l,1));im.setMatrixAt(i,m4)});im.castShadow=im.receiveShadow=true;g.add(im)};
- const M7=DATES['0407'].m,M8=DATES['0408'].m,M10=DATES['0410'].m,M11=DATES['0411'].m,M13=DATES['0413'].m,M14=DATES['0414'].m,M15=DATES['0415'].m,M16=DATES['0416'].m,M17=DATES['0417'].m,M18=DATES['0418'].m,M20=DATES['0420'].m,M21=DATES['0421'].m,M22=DATES['0422'].m,M24=DATES['0424'].m,M25=DATES['0425'].m,M26=DATES['0426'].m,M27=DATES['0427'].m,M28=DATES['0428'].m,M29=DATES['0429'].m,M30=DATES['0430'].m,M0502=DATES['0502'].m,M0503=DATES['0503'].m,M0504=DATES['0504'].m,M0505=DATES['0505'].m,M0506=DATES['0506'].m,M0507=DATES['0507'].m,M0510=DATES['0510'].m,M0511=DATES['0511'].m,M0512=DATES['0512'].m,M0514=DATES['0514'].m,M0515=DATES['0515'].m,M0518=DATES['0518'].m,M0519=DATES['0519'].m,M0524=DATES['0524'].m,M0605=DATES['0605'].m,M0611=DATES['0611'].m,M0612=DATES['0612'].m,M0618=DATES['0618'].m,M0622=DATES['0622'].m,M0623=DATES['0623'].m,M0625=DATES['0625'].m,M0702=DATES['0702'].m,M0704=DATES['0704'].m,M0705=DATES['0705'].m,M0706=DATES['0706'].m,M0711=DATES['0711'].m,M0713=DATES['0713'].m,M0714=DATES['0714'].m,M0715=DATES['0715'].m,M0716=DATES['0716'].m,M0717=DATES['0717'].m,M0718=DATES['0718'].m;A.add(M0718,M0717,M0716,M0702,M0704,M0705,M0706,M0711,M0713,M0714,M0715,M0605,M0611,M0612,M0618,M0622,M0623,M0625,M0524,M0518,M0519,M0515,M0507,M0510,M0511,M0512,M0514,M7,M8,M10,M11,M13,M14,M15,M16,M17,M18,M20,M21,M22,M24,M25,M26,M27,M28,M29,M30,M0502,M0503,M0504,M0505,M0506);
+ const M7=DATES['0407'].m,M8=DATES['0408'].m,M10=DATES['0410'].m,M11=DATES['0411'].m,M13=DATES['0413'].m,M14=DATES['0414'].m,M15=DATES['0415'].m,M16=DATES['0416'].m,M17=DATES['0417'].m,M18=DATES['0418'].m,M20=DATES['0420'].m,M21=DATES['0421'].m,M22=DATES['0422'].m,M24=DATES['0424'].m,M25=DATES['0425'].m,M26=DATES['0426'].m,M27=DATES['0427'].m,M28=DATES['0428'].m,M29=DATES['0429'].m,M30=DATES['0430'].m,M0502=DATES['0502'].m,M0503=DATES['0503'].m,M0504=DATES['0504'].m,M0505=DATES['0505'].m,M0506=DATES['0506'].m,M0507=DATES['0507'].m,M0510=DATES['0510'].m,M0511=DATES['0511'].m,M0512=DATES['0512'].m,M0514=DATES['0514'].m,M0515=DATES['0515'].m,M0518=DATES['0518'].m,M0519=DATES['0519'].m,M0524=DATES['0524'].m,M0605=DATES['0605'].m,M0611=DATES['0611'].m,M0612=DATES['0612'].m,M0618=DATES['0618'].m,M0622=DATES['0622'].m,M0623=DATES['0623'].m,M0625=DATES['0625'].m,M0702=DATES['0702'].m,M0704=DATES['0704'].m,M0705=DATES['0705'].m,M0706=DATES['0706'].m,M0711=DATES['0711'].m,M0713=DATES['0713'].m,M0714=DATES['0714'].m,M0715=DATES['0715'].m,M0716=DATES['0716'].m,M0717=DATES['0717'].m,M0718=DATES['0718'].m;[M0718,M0717,M0716,M0702,M0704,M0705,M0706,M0711,M0713,M0714,M0715,M0605,M0611,M0612,M0618,M0622,M0623,M0625,M0524,M0518,M0519,M0515,M0507,M0510,M0511,M0512,M0514,M7,M8,M10,M11,M13,M14,M15,M16,M17,M18,M20,M21,M22,M24,M25,M26,M27,M28,M29,M30,M0502,M0503,M0504,M0505,M0506].forEach(g=>g.userData.dm=1);A.add(M0718,M0717,M0716,M0702,M0704,M0705,M0706,M0711,M0713,M0714,M0715,M0605,M0611,M0612,M0618,M0622,M0623,M0625,M0524,M0518,M0519,M0515,M0507,M0510,M0511,M0512,M0514,M7,M8,M10,M11,M13,M14,M15,M16,M17,M18,M20,M21,M22,M24,M25,M26,M27,M28,M29,M30,M0502,M0503,M0504,M0505,M0506);
  [['dao',702,262,90],['lu',334,838,0],['san',466,801,0],['ui',1282,422,30],['lu',1249,452,0],['lu',1249,687,0],['xe',1626,544,0],['xe',1790,898,0]].forEach(([t,x,y,d])=>mach(M13,t,x,y,d));
  [['lu',433,363,0],['dao',793,286,90],['san',858,893,0],['dao',988,888,0],['xe',1629,306,0],['san',1342,651,30],['lu',1379,720,0],['lu',1435,615,0],['ui',1462,323,0]].forEach(([t,x,y,d])=>mach(M14,t,x,y,d));
  [['dao',431,231,120],['dao',587,321,60],['dao',670,414,90],['ui',655,590,0],['lu',543,715,0],['xe',766,792,30],['lu',1214,581,0],['ui',1307,759,0],['xe',1705,319,40],['ui',1660,356,0],['dao',1466,922,0]].forEach(([t,x,y,d])=>mach(M15,t,x,y,d));
@@ -1186,7 +1191,7 @@ function setDate(d){if(d===curDate)return;const isA=d!=='1214',wasA=curDate!=='1
  curDate=d;const m=gnd.material;
  if(isA){if(!texC[d]){texC[d]=ldT(DATES[d].tex);texC[d].encoding=THREE.sRGBEncoding;texC[d].anisotropy=R.capabilities.getMaxAnisotropy()}m.map=texC[d]}else m.map=gtex;m.needsUpdate=true;
  gndE.visible=isA;gndE.material.map=eastTex(isA?(DATES[d].east||d):'0413');gndE.material.needsUpdate=true;
- blds.children.forEach(o=>o.visible=!isA||!!o.userData.common);aprG.visible=isA;Object.keys(DATES).forEach(k=>{if(DATES[k].m)DATES[k].m.visible=d===k});if(CK)CK.visible=d<'0416';[].forEach(k=>DATES[k].m.visible=d===k);
+ aprG.visible=isA;applyBld();
  tags.visible=!isA&&$('bTag').classList.contains('on');infra.visible=!isA&&$('bRoad').classList.contains('on');mk.visible=!isA&&$('bCam').classList.contains('on');camAShow();grid.visible=$('bGrid').classList.contains('on');
  document.querySelectorAll('#dates button[data-d]').forEach(b=>b.classList.toggle('on',b.dataset.d===d));openMonth(d.slice(0,2));
  $('photo').style.display='none';cur=-1;
