@@ -162,7 +162,7 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 <script src="lib/design.js"></script>
 <script>
 {
-const IMGV='20261218j20';   // đổi mỗi khi thay ảnh nền cùng tên, để trình duyệt không dùng ảnh cũ trong bộ nhớ đệm
+const IMGV='20261218j21';   // đổi mỗi khi thay ảnh nền cùng tên, để trình duyệt không dùng ảnh cũ trong bộ nhớ đệm
 const U=p=>(window.EMB&&EMB[p])||(/^(img|thumb)\//.test(p)?p+'?v='+IMGV:p);
 // Trang Claude (artifact) đầy 512 tệp và không xoá được tệp: ảnh mới được ghi đè vào chỗ của tệp cũ đã bỏ dùng (SLOT).
 // Tải theo tên thật trước (GitHub Pages, offline, máy chạy thử); nếu lỗi (trên artifact) thì tải tên chỗ cũ.
@@ -647,39 +647,44 @@ buildFence(blds,1745,1840,mFenceG);
  const sA=P(x0,y1),sB=P(x1,y1),eA=P(x1,y0),eB=P(x1,y1),dS=-Math.atan2(sB[1]-sA[1],sB[0]-sA[0]),dE=-Math.atan2(eB[1]-eA[1],eB[0]-eA[0]);
  for(let n=1;n<=38;n++){const p=G.pt(G.xs[38-n],140),[X,Z]=proj(p,sA,sB);if(Math.abs(X-P(1790,y1)[0])<16)continue;lab('X'+n,X,Z-.12,dS+Math.PI)}
  for(let n=1;n<=15;n++){const p=G.pt(374.5,(15-n)*10),[X,Z]=proj(p,eA,eB);if(Z>P(0,y1-30)[1]||Z<P(0,y0+30)[1])continue;lab('Y'+n,X-.12,Z,dE+Math.PI)}
- // cổng tạm hiện trạng (ảnh 14/12): khung thép 2 trụ + giàn, cánh xếp, 2 vách biển tôn/tấm nhựa xanh 2 bên, chòi bảo vệ, mái che
- const GY=956,mFr=new THREE.MeshLambertMaterial({color:0x8c959c}),mPan=new THREE.MeshLambertMaterial({color:0x6f9a86,transparent:true,opacity:.7,side:THREE.DoubleSide});
+ // cổng tạm hiện trạng — dựng lại 18/12/2026 theo 5 ảnh mặt đất Kiệt gửi (chụp tháng 12, cùng cổng với ảnh 17/12):
+ // khung cổng thép hộp xám 2 trụ cao ~8 m + dầm ngang, băng rôn tên công trình nằm TRÊN dầm (logo VISICONS trái, logo CLC phải);
+ // cánh cổng xếp mở gập về 2 bên trụ, mỗi bên 4 cánh cao ~5 m (dưới xanh dương, sọc vàng, trên tôn đột lỗ xám) + 4 thanh đứng mảnh phía trên cánh tới dầm;
+ // cánh Tây (xòe ra phía Tây Nam): biển phối cảnh + "Cổng kiểm soát an ninh" sát trụ, trụ biển "Cổng 1 / An toàn là trên hết / Nội quy" ở đầu ngoài;
+ // cánh Đông (xòe ra phía Đông Nam): biển lớn "Tổng thầu thi công VISICONS" (trên) + "10 nguyên tắc an toàn" (dưới), dài ~12 m cao ~11 m.
+ // Chòi bảo vệ xanh trong lòng cổng phía Tây, cổng soát vé (barie xoay) bên trái chòi, mái che tôn xanh phía sau biển Tây, nhà vệ sinh di động xanh lá.
+ // Vị trí trụ đo trên ảnh nền 14/12 (đường qua cổng x 1776–1795) + tỷ lệ ảnh mặt đất (chòi cao 2,6 m, cánh 5 m) — kích thước cao là ước tính ±0,5 m.
+ const GY=954,mFr=new THREE.MeshLambertMaterial({color:0x7d868d});
  const at=(x,y)=>P(x,y),bx3=(X,Y,Z,sx,sy,sz,m,ry=0)=>{const b=new THREE.Mesh(bgeo,m);b.scale.set(sx,sy,sz);b.position.set(X,Y,Z);b.rotation.y=ry;b.castShadow=true;blds.add(b);return b};
- const ga=at(1776,GY),gb=at(1801,GY),gw=Math.hypot(gb[0]-ga[0],gb[1]-ga[1]),gr=-Math.atan2(gb[1]-ga[1],gb[0]-ga[0]);
- // cập nhật theo 3 ảnh hiện trường ngoài cổng 17/12/2026 (iPhone, cầm tay): khung thép 2 trụ + băng rôn tên công trình, cánh xếp tôn (trên lưới xám, sọc vàng, dưới xanh dương),
- // biển phối cảnh + "Cổng kiểm soát an ninh" và trụ biển "Cổng 1 / An toàn là trên hết" phía Tây, biển "Tổng thầu thi công VISICONS" + tranh an toàn phía Đông.
- // Ảnh biển được nắn phối cảnh từ ảnh chụp (gate_b*.jpg); kích thước biển ước tính theo chòi bảo vệ cao ~2,6 m (giả định).
- for(const [X,Z] of [ga,gb])bx3(X,3.3,Z,.35,6.6,.35,mFr);
+ const ga=at(1772,GY),gb=at(1806,GY),gw=Math.hypot(gb[0]-ga[0],gb[1]-ga[1]),gr=-Math.atan2(gb[1]-ga[1],gb[0]-ga[0]),gmX=(ga[0]+gb[0])/2,gmZ=(ga[1]+gb[1])/2;
  const tl2=f=>{const t=tl.load(U(f));t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
- const ban=cv(1024,128,(g,w,h)=>{g.fillStyle='#f4f5f6';g.fillRect(0,0,w,h);g.fillStyle='#2b4a8b';g.fillRect(0,h-10,w,10);g.textAlign='center';const fit=(t,px,y,c,b)=>{g.font=(b?'bold ':'')+px+'px Arial';const k=Math.min(1,(w-40)/g.measureText(t).width);g.font=(b?'bold ':'')+Math.floor(px*k)+'px Arial';g.fillStyle=c;g.fillText(t,w/2,y)};
-  fit('CÔNG TRÌNH: NHÀ MÁY SẢN XUẤT BAO BÌ CHẤT LƯỢNG CAO',44,52,'#d23b3b',1);fit('CHENG LOONG NINH BÌNH · LÔ CN-19, KCN MỸ THUẬN, P. MỸ LỘC, NINH BÌNH',40,100,'#33475e',0)},true);
- const mBan=new THREE.MeshLambertMaterial({map:ban}),mBoardBk=new THREE.MeshLambertMaterial({color:0xd9dde0});
+ for(const [X,Z] of [ga,gb])bx3(X,4,Z,.5,8,.5,mFr,gr);                                                            // 2 trụ thép hộp
+ bx3(gmX,7.7,gmZ,gw+.5,.6,.5,mFr,gr);                                                                                 // dầm ngang
+ // ảnh gate_bE.jpg là ảnh ghép: 1024 dòng trên = biển Đông, 192 dòng dưới = băng rôn (tiết kiệm 1 tệp cho artifact đầy 512 tệp)
+ const tBan=tl2('img/gate_bE.jpg');tBan.repeat.set(1,192/1216);const mBan=new THREE.MeshLambertMaterial({map:tBan}),mBoardBk=new THREE.MeshLambertMaterial({color:0xd9dde0});
+ {const m=new THREE.Mesh(bgeo,[mFr,mFr,mBoardBk,mFr,mBan,mBan]);m.scale.set(gw+.6,1.35,.14);m.position.set(gmX,8.68,gmZ);m.rotation.y=gr;m.castShadow=true;blds.add(m)}
  const board=(a,b,t0,t1,h0,h1,mFront)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),r=-Math.atan2(b[1]-a[1],b[0]-a[0]),u0=L*t0,u1=L*t1,uc=(u0+u1)/2,X=a[0]+(b[0]-a[0])*uc/L,Z=a[1]+(b[1]-a[1])*uc/L;
   const m=new THREE.Mesh(bgeo,[mBoardBk,mBoardBk,mBoardBk,mBoardBk,mFront,mBoardBk]);m.scale.set(u1-u0,h1-h0,.12);m.position.set(X,(h0+h1)/2,Z);m.rotation.y=r;m.castShadow=true;blds.add(m);
   for(const u of [u0+.15,u1-.15]){const px=a[0]+(b[0]-a[0])*u/L,pz=a[1]+(b[1]-a[1])*u/L;bx3(px,h1/2,pz,.18,h1,.18,mFr)}return m};
- {const m=new THREE.Mesh(bgeo,[mFr,mFr,mFr,mFr,mBan,mBan]);m.scale.set(gw+.4,1.5,.15);m.position.set((ga[0]+gb[0])/2,5.65,(ga[1]+gb[1])/2);m.rotation.y=gr;m.castShadow=true;blds.add(m);
-  bx3((ga[0]+gb[0])/2,6.5,(ga[1]+gb[1])/2,gw+.4,.25,.35,mFr,gr)}
- const leafT=cv(128,256,(g,w,h)=>{g.fillStyle='#8f989f';g.fillRect(0,0,w,h*.6);g.fillStyle='#6d767d';for(let y=4;y<h*.6;y+=7)for(let x=(y%14?3:0);x<w;x+=7)g.fillRect(x,y,2,2);
-  g.strokeStyle='#7a838a';g.lineWidth=3;g.beginPath();g.moveTo(0,0);g.lineTo(w,h*.6);g.moveTo(w,0);g.lineTo(0,h*.6);g.stroke();
-  g.fillStyle='#e9b51c';g.fillRect(0,h*.6,w,h*.06);g.fillStyle='#1f55b8';g.fillRect(0,h*.66,w,h*.34);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(w-6,0,6,h)},true);
+ const leafT=cv(128,256,(g,w,h)=>{g.fillStyle='#9aa2a8';g.fillRect(0,0,w,h*.52);g.fillStyle='#6f777d';for(let y=6;y<h*.5;y+=6)for(let x=(y%12?4:1);x<w-3;x+=6)g.fillRect(x,y,2,2);
+  g.fillStyle='#868e94';g.fillRect(0,0,w,4);g.fillRect(0,0,4,h*.52);g.fillRect(w-4,0,4,h*.52);
+  g.fillStyle='#f0b818';g.fillRect(0,h*.52,w,h*.08);g.fillStyle='#1d5fc4';g.fillRect(0,h*.6,w,h*.4);g.fillStyle='rgba(0,0,0,.2)';g.fillRect(w-5,h*.52,5,h*.48)},true);
  const mLeaf=new THREE.MeshLambertMaterial({map:leafT,side:THREE.DoubleSide});
- for(const side of [0,1]){const n=8,w=gw/2/n;for(let i=0;i<n;i++){const t=(side?.5:0)+(i+.5)/n/2,X=ga[0]+(gb[0]-ga[0])*t,Z=ga[1]+(gb[1]-ga[1])*t,ry=gr+(i%2?.35:-.35);
-   bx3(X,2.35,Z,w*1.06,4.5,.04,mLeaf,ry)}}
- const wW=[at(1745,y1),at(1776,GY)],wE=[at(1801,GY),at(1840,y1)],Lw=Math.hypot(wW[1][0]-wW[0][0],wW[1][1]-wW[0][1]),Le=Math.hypot(wE[1][0]-wE[0][0],wE[1][1]-wE[0][1]);
- const kP=2.2/Lw;board(wW[0],wW[1],0,kP,.3,7.6,new THREE.MeshLambertMaterial({map:tl2('img/gate_bP.jpg')}));            // trụ biển "Cổng 1 / An toàn là trên hết" + nội quy
- board(wW[0],wW[1],kP,1,2.8,7.2,new THREE.MeshLambertMaterial({map:tl2('img/gate_bW.jpg')}));                           // biển phối cảnh + "Cổng kiểm soát an ninh"
- board(wE[0],wE[1],0,Math.min(1,7.5/Le),.2,7.7,new THREE.MeshLambertMaterial({map:tl2('img/gate_bE.jpg')}));            // "Tổng thầu thi công VISICONS" + tranh an toàn
- {const a=wE[0],b=wE[1],t0=Math.min(1,7.5/Le);if(t0<1){const A=[a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0],L=Math.hypot(b[0]-A[0],b[1]-A[1]),r=-Math.atan2(b[1]-A[1],b[0]-A[0]);
-  bx3((A[0]+b[0])/2,1.05,(A[1]+b[1])/2,L,2.1,.06,mF,r)}}                                                                    // đoạn tôn xanh lá nối ra rào
- {const [X,Z]=at(1773,951);bx3(X,1.2,Z,1.3,2.4,1.3,new THREE.MeshLambertMaterial({color:0x2f6fc0}));bx3(X,2.5,Z,1.6,.18,1.6,mWhite)}           // chòi bảo vệ
- {const [X,Z]=at(1763,944);for(const [dx,dz] of [[-2.4,-1.6],[2.4,-1.6],[-2.4,1.6],[2.4,1.6]])bx3(X+dx,1.3,Z+dz,.08,2.6,.08,mFr);
-  const r=bx3(X,2.7,Z,5.2,.08,3.6,mBlue);r.rotation.x=.08}                                                                                    // mái che tôn xanh
- {const [X,Z]=at(1752,948);bx3(X,1.15,Z,1.1,2.3,1.1,new THREE.MeshLambertMaterial({color:0x2f8a55}))}                                            // nhà vệ sinh di động
+ // cánh xếp đang mở: gập thành 2 chồng zíc zắc sát trụ (4 cánh × rộng 0,95 m, lệch ±55° so với tuyến cổng), thanh đứng 0,1 m từ đỉnh cánh (5 m) lên dầm (7,4 m)
+ {const ux=(gb[0]-ga[0])/gw,uz=(gb[1]-ga[1])/gw;for(const side of [0,1]){const o=side?gb:ga,sg=side?-1:1;for(let i=0;i<4;i++){const d=.35+.27+i*.55,X=o[0]+ux*d*sg,Z=o[1]+uz*d*sg;
+   bx3(X,2.5,Z,.95,5,.05,mLeaf,gr+(i%2?.96:-.96));bx3(X,6.2,Z,.1,2.4,.1,mFr)}}}
+ const wW=[at(1747,962),at(1772,GY)],wE=[at(1806,GY),at(1857,968)],Lw=Math.hypot(wW[1][0]-wW[0][0],wW[1][1]-wW[0][1]);
+ const kP=2.6/Lw;board(wW[0],wW[1],0,kP,.3,8,new THREE.MeshLambertMaterial({map:tl2('img/gate_bP.jpg')}));             // trụ biển "Cổng 1 / An toàn là trên hết" + nội quy
+ board(wW[0],wW[1],kP,1,4,8.9,new THREE.MeshLambertMaterial({map:tl2('img/gate_bW.jpg')}));                           // biển phối cảnh + "Cổng kiểm soát an ninh"
+ {const tE=tl2('img/gate_bE.jpg');tE.repeat.set(1,1024/1216);tE.offset.set(0,192/1216);board(wE[0],wE[1],0,1,.3,11,new THREE.MeshLambertMaterial({map:tE}))}  // "Tổng thầu thi công VISICONS" + 10 nguyên tắc an toàn
+ for(const [A,B] of [[at(1738,y1),wW[0]],[wE[1],at(1866,y1)]]){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),r=-Math.atan2(B[1]-A[1],B[0]-A[0]);bx3((A[0]+B[0])/2,1.05,(A[1]+B[1])/2,L,2.1,.06,mF,r)}  // đoạn tôn xanh lá nối ra rào
+ {const [X,Z]=at(1780,959),mB=new THREE.MeshLambertMaterial({color:0x2a8fe0});bx3(X,.1,Z,2.3,.2,2.1,new THREE.MeshLambertMaterial({color:0xb5b2aa}),gr);
+  bx3(X,1.35,Z,1.8,2.3,1.6,mB,gr);bx3(X,2.58,Z,2,.18,1.8,mWhite,gr);                                                  // chòi bảo vệ: vách xanh, mái viền trắng
+  const fx=X+Math.sin(gr)*.81,fz=Z+Math.cos(gr)*.81;bx3(fx,1.5,fz,1.1,1,.04,mWhite,gr);bx3(fx,1.5,fz,.95,.85,.05,new THREE.MeshLambertMaterial({color:0x5d6f7c}),gr)}  // cửa sổ khung trắng mặt Nam
+ {const [X,Z]=at(1776,960);bx3(X,.5,Z,.3,1,.3,new THREE.MeshLambertMaterial({color:0xa9adb0}),gr)}                       // barie xoay soát người
+ {const [X,Z]=at(1767,945);for(const [dx,dz] of [[-4,-2],[4,-2],[-4,2],[4,2]])bx3(X+dx,1.75,Z+dz,.08,3.5,.08,mFr);
+  const r=bx3(X,3.55,Z,8.6,.08,4.6,mBlue);r.rotation.x=.08}                                                                                    // mái che tôn xanh
+ {const [X,Z]=at(1762,951);bx3(X,1.15,Z,1.1,2.3,1.1,new THREE.MeshLambertMaterial({color:0x2f8a55}))}                                            // nhà vệ sinh di động
  const [t,w,h]=tagTex('Hàng rào tôn tạm + cổng tạm','tôn sóng xanh xám, cao ~2,1 m (đo ảnh 14/12)','rgba(70,80,90,.9)');
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(w*.09,h*.09,1);sp.userData.base=[w*.09,h*.09];sp.center.set(.5,0);
  const [X,Z]=at(1788,GY);sp.position.set(X,9,Z);sp.renderOrder=5;tags.add(sp)}
