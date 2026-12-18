@@ -103,7 +103,7 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 <select id="objSel" aria-label="Chọn công trình để xoay quanh"><option value="">— Chọn công trình để xoay quanh —</option></select>
 <div class="btns"><button id="bOrb" title="Máy quay tự xoay quanh trục ảo của công trình đang chọn">⟳ Tự xoay quanh</button><button id="bOrbDir" title="Đổi chiều xoay">Chiều: thuận kim đồng hồ</button>
 <select id="objSpd" aria-label="Tốc độ xoay" title="Tốc độ xoay quanh"><option value="1">Chậm</option><option value="2.5" selected>Vừa</option><option value="5">Nhanh</option></select>
-<button id="bOrbStep" title="Xoay 45° quanh công trình">↻ 45°</button><button id="bObjX" title="Bỏ chọn, tắt trục quay ảo">Bỏ chọn</button></div>
+<button id="bOrbStep" title="Xoay 45° quanh công trình">↻ 45°</button><button id="bAxis" class="on" title="Ẩn/hiện vòng tròn, trục và mũi tên quay ảo (vẫn xoay được khi ẩn)">Trục quay ảo: hiện</button><button id="bObjX" title="Bỏ chọn, tắt trục quay ảo">Bỏ chọn</button></div>
 <div class="sec">Xem</div><div class="btns">
 <button id="bAll">Toàn cảnh</button>
 <button id="bTour">Tham quan tự động</button>
@@ -1221,14 +1221,14 @@ ctl.addEventListener('start',()=>{anim=null});
 const OBJS=[['Toàn bộ công trường',1000,600,0,260],['Xưởng 1',420,560,12,95],['Xưởng 2',1200,420,12,140],['Khu 2 tầng xưởng 2',1745,660,8,32],['Nhà nghỉ + ăn ca',1902,388,8,30],['Nhà xe',1906,665,6,26],
  ['Nhà bảo vệ',1872,890,3,12],['Cổng chính',1810,975,3,24],['Trạm cân',1440,935,1,16],['Nhà điều hành công trường',1955,830,3,20],['Lán trại, kho vật tư',1100,930,3,20],['Kho dầu',70,345,3,15],
  ['Bể XLNT + nhà rác',60,460,3,18],['Bể PCCC + phòng bơm',72,640,3,18],['Phòng máy nén khí, máy phát',790,330,5,20],['Phòng nồi hơi',540,300,5,18],['Nhà máy XGIMI (đối diện)',1730,1400,10,140]];
-const orb={i:-1,on:false,dir:-1,g:new THREE.Group()};scene.add(orb.g);orb.g.visible=false;
+const orb={i:-1,on:false,dir:-1,show:true,g:new THREE.Group()};try{orb.show=localStorage.getItem('ui.axis')!=='0'}catch(e){}scene.add(orb.g);orb.g.visible=false;
 {const m=new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.75,depthTest:false,side:THREE.DoubleSide});
  orb.ring=new THREE.Mesh(new THREE.RingGeometry(.97,1,96),m);orb.ring.rotation.x=-Math.PI/2;orb.ring.renderOrder=4;orb.g.add(orb.ring);
  orb.ax=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,1,8),new THREE.MeshBasicMaterial({color:0xff7a1a,transparent:true,opacity:.85,depthTest:false}));orb.ax.renderOrder=4;orb.g.add(orb.ax);
  orb.ar=new THREE.Mesh(new THREE.ConeGeometry(1,2.4,12),m);orb.ar.renderOrder=4;orb.g.add(orb.ar)}
 function objView(i,ms=1600){const [n,px,py,h,r]=OBJS[i],[x,z]=P(px,py),tg=new THREE.Vector3(x,h,z),off=cam.position.clone().sub(ctl.target);off.y=0;
  if(off.lengthSq()<1)off.set(0,0,1);off.setLength(r*1.6);off.y=r*.9+h;fly(tg.clone().add(off),tg,ms)}
-function objSel(i){stopTour();idle=false;orb.i=i;$('objSel').value=i<0?'':String(i);orb.g.visible=i>=0;if(i<0){orbSet(false);return}
+function objSel(i){stopTour();idle=false;orb.i=i;$('objSel').value=i<0?'':String(i);orb.g.visible=i>=0&&orb.show;if(i<0){orbSet(false);return}
  const [n,px,py,h,r]=OBJS[i],[x,z]=P(px,py);orb.g.position.set(x,.4,z);orb.ring.scale.set(r*1.15,r*1.15,1);orb.ax.scale.set(1,h+r*.5+10,1);orb.ax.position.y=(h+r*.5+10)/2;
  orb.ar.scale.setScalar(Math.max(1.2,r*.04));orb.ar.position.set(r*1.15,1,0);orb.ar.rotation.set(Math.PI/2*orb.dir*-1,0,0);objView(i)}
 function orbSet(on){orb.on=on&&orb.i>=0;ctl.autoRotate=orb.on;ctl.autoRotateSpeed=orb.dir*-1*+$('objSpd').value;$('bOrb').classList.toggle('on',orb.on);if(orb.on){stopTour();idle=false}}
@@ -1236,10 +1236,12 @@ $('objSel').insertAdjacentHTML('beforeend',OBJS.map((o,i)=>'<option value="'+i+'
 $('objSel').onchange=e=>objSel(e.target.value===''?-1:+e.target.value);
 $('bOrb').onclick=()=>{if(orb.i<0)objSel(0);orbSet(!orb.on)};
 $('bOrbDir').onclick=()=>{orb.dir*=-1;$('bOrbDir').textContent='Chiều: '+(orb.dir<0?'thuận':'ngược')+' kim đồng hồ';orb.ar.rotation.x=Math.PI/2*orb.dir*-1;orbSet(orb.on)};
-$('objSpd').onchange=()=>orbSet(orb.on);$('bObjX').onclick=()=>objSel(-1);
+$('objSpd').onchange=()=>orbSet(orb.on);
+function axisSet(o){orb.show=o;orb.g.visible=o&&orb.i>=0;$('bAxis').classList.toggle('on',o);$('bAxis').textContent='Trục quay ảo: '+(o?'hiện':'ẩn');try{localStorage.setItem('ui.axis',o?1:0)}catch(e){}}
+axisSet(orb.show);$('bAxis').onclick=()=>axisSet(!orb.show);$('bObjX').onclick=()=>objSel(-1);
 $('bOrbStep').onclick=()=>{if(orb.i<0)objSel(0);const a=orb.dir*-Math.PI/4,o=cam.position.clone().sub(ctl.target);o.applyAxisAngle(new THREE.Vector3(0,1,0),a);fly(ctl.target.clone().add(o),ctl.target.clone(),700)};
 // mũi tên chỉ chiều xoay chạy vòng quanh trục; khi tự xoay thì tâm nhìn giữ trên trục (không trôi khi kéo)
-function orbTick(dt){if(!orb.g.visible)return;orb.ring.rotation.z+=0;const t=performance.now()/1000*orb.dir*-.6,r=orb.ring.scale.x;orb.ar.position.set(Math.cos(t)*r,1,-Math.sin(t)*r);orb.ar.rotation.set(0,t+(orb.dir<0?0:Math.PI),Math.PI/2);
+function orbTick(dt){if(orb.i<0)return;if(orb.g.visible){orb.ring.rotation.z+=0;const t=performance.now()/1000*orb.dir*-.6,r=orb.ring.scale.x;orb.ar.position.set(Math.cos(t)*r,1,-Math.sin(t)*r);orb.ar.rotation.set(0,t+(orb.dir<0?0:Math.PI),Math.PI/2)}
  if(orb.on){const [n,px,py,h]=OBJS[orb.i],[x,z]=P(px,py);ctl.target.lerp(new THREE.Vector3(x,h,z),Math.min(1,dt*3))}}
 // bảng điều khiển máy quay: giữ nút = giữ phím W A S D Q E R F
 document.querySelectorAll('#pad button[data-k]').forEach(b=>{const k=b.dataset.k,on=e=>{e.preventDefault();keys.add(k);idle=false;anim=null;stopTour();if(k!=='q'&&k!=='e')orbSet(false);b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(x){}},off=()=>{keys.delete(k);b.classList.remove('on')};
