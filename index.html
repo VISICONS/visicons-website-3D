@@ -950,8 +950,9 @@ const NA_F=[[151094,38183,153194,39083,4],[151094,41033,153194,41933,4],[135294,
  {const [x,z]=W(1901,665,5);ann(x,z,-7,'Móng nhà xe (giả định)','chưa có bản vẽ móng: đài 2 cọc dưới 18 cột')}}
 // ---- chế độ xem dưới đất: mặt đất trong suốt, camera xuống dưới cốt ±0,000
 let ugMode=false;
-function setUnder(on){ugMode=on;under.visible=on;satG.visible=!on;xg.visible=!on&&bOut3;const m=gnd.material;m.transparent=on;m.opacity=on?.28:1;m.depthWrite=!on;m.needsUpdate=true;
- ctl.maxPolarAngle=on?Math.PI*.97:Math.PI*.495;$('bUg').classList.toggle('on',on);if(on)setInside(true)}
+// 19/12/2026 (chủ dự án): xem dưới đất dùng được ở MỌI mốc — mặt đất ảnh nền của mốc (và nền phụ phía Đông) trong suốt, thấy hố, đài, đầu cọc của mốc đó + móng cọc thiết kế (nhóm under)
+function setUnder(on){ugMode=on;under.visible=on;satG.visible=!on;xg.visible=!on&&bOut3;for(const g of [gnd,gndE]){const m=g.material;m.transparent=on;m.opacity=on?.28:1;m.depthWrite=!on;m.needsUpdate=true}
+ ctl.maxPolarAngle=on?Math.PI*.97:Math.PI*.495;$('bUg').classList.toggle('on',on);if(on&&curDate==='1214')setInside(true)}
 // ---- camera markers from GPS (GPS -> nadir photo pixels, fitted on 5 recognisable shots)
 const FS=4.2935,FA=-24.726*Math.PI/180,Fa=FS*Math.cos(FA),Fb=FS*Math.sin(FA),FX=1032.2,FY=587.4;
 const gps2px=m=>{const u=(m.lon-lon0)*kx,v=-(m.lat-lat0)*kz;return [Fa*u-Fb*v+FX,Fb*u+Fa*v+FY]};
@@ -1433,7 +1434,7 @@ function spCut(d,i,w){const D=DATES[d],k=d+'_'+i+'_'+w;if(spC[k])return spC[k];
   cv.toBlob(b=>ok(b?URL.createObjectURL(b):cv.toDataURL('image/jpeg',.85)),'image/jpeg',.88)}))}
 function dNote(d,isA){return isA?'Mặt bằng ngày '+DATES[d].lbl+': '+(DATES[d].note||'đang san lấp, chưa có công trình')+'. '+(DATES[d].gn?DATES[d].gn:!DATES[d].cs.some(q=>q.nadir)?'Ảnh nền ghép từ 5 ảnh chụp xiên đã nắn về mặt bằng (vùng xa hơi mờ), '+DEV+', cao ~'+Math.min(...DATES[d].cs.map(q=>q.agl))+'–'+Math.max(...DATES[d].cs.map(q=>q.agl))+' m so với điểm cất cánh.':'Ảnh nền là ảnh '+DEV+' chụp thẳng đứng ngày đó, cao ~'+DATES[d].cs.find(q=>q.nadir).agl+' m so với điểm cất cánh.'):'Ảnh nền 14/12/2026: ghép ảnh '+DEV+' chụp thẳng đứng, cao ~'+shots[0].agl+' m (ước tính). Vành đai xung quanh: 4 ảnh xiên cùng máy (cao ~'+shots[2].agl+' m) + ảnh vệ tinh Esri World Imagery (ảnh vệ tinh, không có độ cao chụp).'}
 function setDate(d){if(d===curDate)return;const isA=d!=='1214',wasA=curDate!=='1214';
- if(isA){if(typeof ugMode!=='undefined'&&ugMode)setUnder(false);if(inMode)setInside(false)}
+ if(isA){if(inMode)setInside(false)}
  curDate=d;const m=gnd.material;
  if(isA){if(!texC[d]){texC[d]=ldT(DATES[d].tex);texC[d].encoding=THREE.sRGBEncoding;texC[d].anisotropy=R.capabilities.getMaxAnisotropy()}m.map=texC[d]}else m.map=gtex;m.needsUpdate=true;
  gndE.visible=isA;gndE.material.map=eastTex(isA?(DATES[d].east||d):'0413');gndE.material.needsUpdate=true;
@@ -1470,7 +1471,7 @@ $('tlR').oninput=()=>{tlStop();setDate(TL[+$('tlR').value])};
 document.querySelectorAll('#tlTicks span').forEach((s,i)=>s.onclick=()=>{tlStop();setDate(TL[i])});
 tlSync(curDate);
 $('dnote').textContent=dNote('1214',false);
-['bIn','bIn1','bIn2','bUg'].forEach(id=>$(id).addEventListener('click',()=>{if(curDate!=='1214')setDate('1214')},true));
+['bIn','bIn1','bIn2'].forEach(id=>$(id).addEventListener('click',()=>{if(curDate!=='1214')setDate('1214')},true));
 ['bTag','bRoad'].forEach(id=>$(id).addEventListener('click',e=>{if(curDate!=='1214'){e.stopImmediatePropagation();}},true));
 $('bTour').onclick=()=>{if(tour)return stopTour();$('bTour').classList.add('on');$('bTour').textContent='Dừng tham quan';go(cur+1);tour=setInterval(()=>go(cur+1),6000)};
 // ---- kéo thả để di chuyển (mặc định) / xoay
