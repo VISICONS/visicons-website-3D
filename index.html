@@ -131,7 +131,7 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 <button id="bDsg">Bản thiết kế</button>
 <button id="bMep" title="Lớp cơ điện (MEP) từ DWG: ống gió, nước lạnh và nước ngưng điều hoà, ống gas, thiết bị điều hoà – thông gió (nhà xưởng + VP tầng 1, 2), thiết bị xử lý khí thải. Cao độ treo là ước lượng">Cơ điện</button>
 <button id="bKc" title="Lớp bản vẽ kết cấu móng và nền tầng 1 (2026.10.21, S-01-FO) đặt đúng lưới trục: đài móng biên, cổ cột, giằng/dầm móng, đài nền, hố móng máy, mương, pit">Kết cấu móng</button>
-<button id="bKt" title="Lớp bản vẽ kiến trúc/shop xây đặt đúng lưới trục: tường xây tầng 1, tầng 2 (shop 2026.12.10), ranh lát nền tầng 1 (MB lát gạch v2), mặt bằng nhà ăn + nghỉ ca và nhà bảo vệ">Kiến trúc</button>
+<button id="bKt" title="Lớp bản vẽ kiến trúc/shop xây đặt đúng lưới trục: tường xây tầng 1, tầng 2 (shop 2026.12.10), ranh lát nền tầng 1 (MB lát gạch v2), mặt bằng nhà ăn + nghỉ ca và nhà bảo vệ">Kiến trúc</button><button id="bShd" class="on" title="Bật/tắt bóng đổ của các mô hình 3D (nhớ lựa chọn)">Đổ bóng: bật</button><button id="bShdDir" title="Hướng nắng chiếu: theo hướng xoay camera (nắng chiếu từ sau lưng, chếch trái người xem; bóng ngả ra xa) hoặc cố định theo nắng trên ảnh flycam">Hướng bóng: theo camera</button>
 </div><details class="isel" id="selT"><summary>Chọn / bỏ chọn từng tên hạng mục</summary><div class="ilist"></div></details><details class="isel" id="selR"><summary>Chọn / bỏ chọn từng đường, cổng</summary><div class="ilist"></div></details><div class="sec">Khám phá</div><div class="btns">
 <button id="bIn">Xem bên trong</button>
 <button id="bIn1">Vào xưởng 1</button>
@@ -1315,7 +1315,32 @@ function camAShow(){Object.values(DATES).forEach(D=>D.cs&&D.cs.forEach(q=>{q.con
     const ih=new THREE.InstancedMesh(gScH,mSc,hm.length);hm.forEach(([p,r,l],i)=>ih.setMatrixAt(i,M4.compose(p,r,new THREE.Vector3(l,1,1))));ih.castShadow=true;Mg.add(ih);
    });
    {const CC=[];COLC.forEach(([X,Y,f])=>{if(di<f)return;const ds=PDS[X+','+Y],u=G.xs[38-X]+(ds?ds[0]:0)/G.ks,v=(15-Y)*10+(ds?ds[1]:0)/G.ks,[cw,ch]=ds&&ds[5]||[.6,.6];CC.push([loc(u,v,0,0).setY(4.5),new THREE.Vector3(cw,1,ch)])});inst(gCol,mCol,CC)}
-   holes(Mg,T.hole);inst(gMd,mMd,T.md);inst(gPl,mPl,T.pl);inst(gCap,mCap,T.cap);inst(gCapR,mCap,T.capR);inst(bgeo,mCap,T.capU);inst(gRb,mRb,T.rb)})}
+   holes(Mg,T.hole);inst(gMd,mMd,T.md);inst(gPl,mPl,T.pl);inst(gCap,mCap,T.cap);inst(gCapR,mCap,T.capR);inst(bgeo,mCap,T.capU);inst(gRb,mRb,T.rb)})
+  // 19/12/2026 (chủ dự án): KHU BỂ PHỤ TRỢ phía Tây từ 25/07 — đọc trên ảnh nền đã nắn (px khung thật 2000×1125, đo lưới 10 px):
+  // Bể nước PCCC + sinh hoạt: vòng cừ Larsen px x 80–140, y 596–717 (~14,4 × 28,7 m, rộng hơn khối bể thiết kế vì gồm khoảng thao tác).
+  //  25–28/07 định vị; 29/07 tập kết cừ + máy ép; 31/07–01/08 ép cừ cạnh Tây/Bắc/Nam; 02/08 kín 4 cạnh; 03/08 bắt đầu đào trong vòng cừ;
+  //  06/08 lộ đầu cọc; 08/08 lắp hệ chống (khung vây + 2 thanh chống Đông–Tây + chống chéo góc).
+  //  Độ sâu (GIẢ ĐỊNH, ảnh thẳng đứng không đo được vách đứng): 03/08 1,0 m; 04–05/08 1,5 m; 06–07/08 4,0 m; từ 08/08 6,2 m = đáy bể −6,1 (bộ 03–10) + lót, so với mặt đất ≈ −0,2.
+  // Trạm XLNT + nhà rác: 08/08 định vị vôi; 09–10/08 ép cừ cạnh Tây (y 383–480), Bắc (x 51–110), một đoạn cạnh Đông (y 383–410); chưa đào.
+  {const BW=(px,py)=>new THREE.Vector3((px-1000)*SX,0,(py-562.5)*SY),mSp=new THREE.MeshLambertMaterial({color:0x4b5157}),mSt=new THREE.MeshLambertMaterial({color:0xa8352c});
+   const beam=(M,a,b,y0,y1,t,m)=>{const A=BW(a[0],a[1]),B=BW(b[0],b[1]),l=A.distanceTo(B),o=new THREE.Mesh(bgeo,m);o.scale.set(l+t,y1-y0,t);
+    o.position.set((A.x+B.x)/2,(y0+y1)/2,(A.z+B.z)/2);o.rotation.y=-Math.atan2(B.z-A.z,B.x-A.x);o.castShadow=o.receiveShadow=true;M.add(o)};
+   const cu=(M,pts,d)=>{for(let i=0;i+1<pts.length;i++)beam(M,pts[i],pts[i+1],-Math.max(d,.3)-.3,.6,.45,mSp)};
+   const pit=(M,x0,y0,x1,y1,d)=>{const c=[BW(x0,y0),BW(x1,y0),BW(x1,y1),BW(x0,y1)],tri=(arr,uv,y)=>{for(const k of [0,1,2,0,2,3]){const p=c[k];arr.push(p.x,y,p.z);if(uv)uv.push(.5+p.x/GW,.5-p.z/GH)}};
+    const mv=[];tri(mv,null,.01);const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.Float32BufferAttribute(mv,3));const mk=new THREE.Mesh(gm,mMask);mk.renderOrder=-0.5;M.add(mk);
+    const fv=[],fu=[];tri(fv,fu,-d);const gf=new THREE.BufferGeometry();gf.setAttribute('position',new THREE.Float32BufferAttribute(fv,3));gf.setAttribute('uv',new THREE.Float32BufferAttribute(fu,2));
+    gf.setAttribute('normal',new THREE.Float32BufferAttribute(new Array(fv.length).fill(0).map((_,i)=>i%3===1?1:0),3));
+    const fl=new THREE.Mesh(gf,mFloor.clone());fl.receiveShadow=true;fl.onBeforeRender=()=>{const mp=gnd.material.map,F=fl.material;if(F.map!==mp){F.map=mp;F.color.set(0xffffff);F.needsUpdate=true}};M.add(fl)};
+   const BE={'0731':[0,'WS'],'0801':[0,'WNS'],'0802':[0,'WNSE'],'0803':[1],'0804':[1.5],'0805':[1.5],'0806':[4],'0807':[4],'0808':[6.2,'','c'],'0809':[6.2,'','c'],'0810':[6.2,'','c']};
+   const X0=80,X1=140,Y0=596,Y1=717;
+   PD.forEach(d=>{const Mg=DATES[d]&&DATES[d].m;if(!Mg)return;const r=BE[d];
+    if(r){const [dd,sd='WNSE',ch]=r,S={W:[[X0,Y1],[X0,Y0]],N:[[X0,Y0],[X1,Y0]],S:[[X0,Y1],[X1,Y1]],E:[[X1,Y0],[X1,Y1]]};
+     if(dd>0)pit(Mg,X0+.9,Y0+.9,X1-.9,Y1-.9,dd);for(const k of sd)cu(Mg,S[k],dd);
+     if(ch){const y=-1.0,yy=y-.35,i=1.9;beam(Mg,[X0+i,Y0+i],[X1-i,Y0+i],yy,y,.4,mSt);beam(Mg,[X0+i,Y1-i],[X1-i,Y1-i],yy,y,.4,mSt);beam(Mg,[X0+i,Y0+i],[X0+i,Y1-i],yy,y,.4,mSt);beam(Mg,[X1-i,Y0+i],[X1-i,Y1-i],yy,y,.4,mSt);
+      for(const yv of [642,668])beam(Mg,[X0+i,yv],[X1-i,yv],yy,y,.4,mSt);
+      for(const [ax,ay,sx,sy] of [[X0,Y0,1,1],[X1,Y0,-1,1],[X0,Y1,1,-1],[X1,Y1,-1,-1]])beam(Mg,[ax+sx*(i+12),ay+sy*i],[ax+sx*i,ay+sy*(i+12)],yy,y,.35,mSt)}}
+    if(d==='0809'||d==='0810'){cu(Mg,[[51,480],[51,383],[110,383],[110,410]],0)}})}
+}
 
 
  // container phụ trợ sát rào Nam (X20–X18) từ 16/04: chân nhà đo trên ảnh thẳng đứng 16/04 (x 990–1019, y 914–940 ≈ 7 × 6,2 m), màu theo ảnh cận DJI_0154 (18/04):
@@ -1744,7 +1769,17 @@ function shadeAll(){scene.traverse(o=>{if(!o.isMesh||o.userData.sh||skip.has(o))
 shadeAll();setInterval(shadeAll,1500);
 function sunFollow(d){const T=ctl.target,S=Math.max(30,Math.min(340,d*.8)),c=sun.shadow.camera;
  if(Math.abs(S-(sun.userData.S||0))>S*.1){sun.userData.S=S;c.left=-S;c.right=S;c.top=S;c.bottom=-S;c.updateProjectionMatrix()}
- const tx=Math.round(T.x/(S/512))*(S/512),tz=Math.round(T.z/(S/512))*(S/512);sun.target.position.set(tx,0,tz);sun.position.set(tx,0,tz).addScaledVector(SUND,800)}
+ const tx=Math.round(T.x/(S/512))*(S/512),tz=Math.round(T.z/(S/512))*(S/512);sun.target.position.set(tx,0,tz);sun.position.set(tx,0,tz).addScaledVector(SHD.cam?shdDir():SUND,800)}
+// 19/12/2026 (chủ dự án): cài đặt ĐỔ BÓNG — bật/tắt bóng của mọi mô hình 3D, và hướng nắng theo hướng xoay camera
+// (nắng chiếu từ sau lưng người xem, lệch trái 35°, cao 50° → bóng luôn ngả ra xa, thấy rõ khi xoay) hoặc cố định theo nắng ảnh flycam (SUND). Nhớ ở localStorage ui.shd / ui.shdcam.
+const SHD={on:true,cam:true};try{SHD.on=localStorage.getItem('ui.shd')!=='0';SHD.cam=localStorage.getItem('ui.shdcam')!=='0'}catch(e){}
+const _sd=new THREE.Vector3();
+function shdDir(){const x=cam.position.x-ctl.target.x,z=cam.position.z-ctl.target.z,a=Math.atan2(z,x)+35*Math.PI/180,e=50*Math.PI/180;
+ return _sd.set(Math.cos(a)*Math.cos(e),Math.sin(e),Math.sin(a)*Math.cos(e))}
+function shdSet(){sun.castShadow=SHD.on;$('bShd').classList.toggle('on',SHD.on);$('bShd').textContent='Đổ bóng: '+(SHD.on?'bật':'tắt');
+ $('bShdDir').classList.toggle('on',SHD.cam);$('bShdDir').textContent='Hướng bóng: '+(SHD.cam?'theo camera':'theo nắng ảnh');$('bShdDir').disabled=!SHD.on;
+ try{localStorage.setItem('ui.shd',SHD.on?1:0);localStorage.setItem('ui.shdcam',SHD.cam?1:0)}catch(e){}}
+$('bShd').onclick=()=>{SHD.on=!SHD.on;shdSet()};$('bShdDir').onclick=()=>{SHD.cam=!SHD.cam;shdSet()};shdSet();
 function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 cam.position.set(-260,300,420);ctl.target.set(-10,0,10);
