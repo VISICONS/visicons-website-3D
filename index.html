@@ -1081,12 +1081,16 @@ const camA=new THREE.Group();scene.add(camA);const pickA=[];
 // px = vị trí đứng (ghi đè GPS khi GPS lệch vào trong nhà), h = độ cao thật (m, cho phép < 15 m), tg = điểm nhìn [px,py], ty = độ cao điểm nhìn (m), near = bay sát vị trí chụp.
 const CAMFIX={jul22_:{19:{px:[988,858],h:3.5,tg:[988,899],ty:2.6,near:1}},   // 22/07 ảnh 20: mặt tiền + biển "Ban Điều Hành Công Trình" nhìn về phía Nam (~3 m)
  jul23_:{18:{px:[986,884],h:2,tg:[986,899],ty:1.5,near:1}},                    // 23/07 ảnh 19: cửa "Văn phòng Ban Điều Hành" cận cảnh (~2 m)
- jul25_:{1:{tg:[1000,862]}},                                                    // 25/07 ảnh 2: cất cánh trên nóc BĐH, nhìn xuống bãi vật tư phía Bắc đường nội bộ (~40 m)
- jul30_:{1:{tg:[960,880]}},                                                     // 30/07 ảnh 2: nhìn xuống cụm nhà BĐH + bãi vật tư (~37 m)
+ jul25_:{1:{tg:[1000,820]}},                                                    // 25/07 ảnh 2: cất cánh trên nóc BĐH, nhìn xuống bãi vật tư phía Bắc đường nội bộ (~40 m)
+ jul30_:{1:{tg:[983,892]}},                                                     // 30/07 ảnh 2: nhìn xuống cụm nhà BĐH + bãi vật tư (~37 m)
  aug06_:{1:{tg:[1000,640],ty:3}},                                               // 06/08 ảnh 2: đứng trên BĐH nhìn ngang về phía Bắc vào công trường (~14 m)
- aug10_:{1:{tg:[992,905]}}};                                                    // 10/08 ảnh 2: gần thẳng đứng trên nóc BĐH (~29 m)
+ aug10_:{1:{tg:[984,890]}},                                                     // 10/08 ảnh 2: gần thẳng đứng trên nóc BĐH (~29 m)
+ // ảnh THẲNG ĐỨNG chụp trên nóc BĐH lúc cất cánh (bắc lên trên ảnh; tâm ảnh đo theo mái xanh BĐH 960–1015 + đường nội bộ cong ngay phía Bắc + rào Nam):
+ jul18_:{0:{px:[994,788],nad:1}},jul19_:{0:{px:[1020,773],nad:1}},jul31_:{1:{px:[987,747],nad:1}},aug04_:{1:{px:[1004,731],nad:1}},aug07_:{1:{px:[1011,758],nad:1}},   // 140–186 m
+ jul26_:{1:{px:[975,867],nad:1}},jul28_:{1:{px:[985,867],nad:1}},aug01_:{1:{px:[985,893],nad:1}},aug05_:{1:{px:[982,860],nad:1}}};   // 57–69 m
+CAMFIX.jul23_[1]={px:[998,864],nad:1};                                          // 23/07 ảnh 2 (chủ dự án chỉ ra): thẳng đứng trên nóc BĐH ~89 m
 Object.keys(DATES).forEach(d=>{const D=DATES[d],L=D.ph&&APRCAM[D.ph];if(!L)return;const G=new THREE.Group();G.visible=false;G.userData.d=d;camA.add(G);D.cg=G;D.cs=[];
- L.forEach(([lat,lon,agl,tg,t,dv],i)=>{const dvs=dv||DEVS,fx=(CAMFIX[D.ph]||{})[i];if(fx&&fx.tg)tg=fx.tg;const [px,py]=fx&&fx.px?fx.px:gps2px({lat,lon}),[x,z]=P(px,py),p=new THREE.Vector3(x,fx&&fx.h?fx.h:Math.max(agl,15),z);
+ L.forEach(([lat,lon,agl,tg,t,dv],i)=>{const dvs=dv||DEVS,fx=(CAMFIX[D.ph]||{})[i];if(fx&&fx.tg)tg=fx.tg;if(fx&&fx.nad)tg=null;const [px,py]=fx&&fx.px?fx.px:gps2px({lat,lon}),[x,z]=P(px,py),p=new THREE.Vector3(x,fx&&fx.h?fx.h:Math.max(agl,15),z);
   const tv=tg?(([a,b])=>new THREE.Vector3(a,fx&&fx.ty||0,b))(P(...tg)):new THREE.Vector3(x,0,z-1);
   if(fx&&fx.near){const v=tv.clone().sub(p);tv.copy(p).add(v.setLength(Math.max(16,v.length())))}   // giữ hướng nhìn, đủ xa minDistance 15 của OrbitControls
   const g=new THREE.Group();g.position.copy(p);const cone=new THREE.Mesh(new THREE.ConeGeometry(3.2,6,4),mkMat);cone.userData={i,d};
