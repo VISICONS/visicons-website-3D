@@ -1804,9 +1804,21 @@ function shadeAll(){scene.traverse(o=>{if(!o.isMesh||o.userData.sh||skip.has(o))
   const m0=Array.isArray(o.material)?o.material[0]:o.material,tr=m0.transparent&&m0.opacity<.9;
   if(!tr){o.castShadow=true;o.receiveShadow=true}})}
 shadeAll();setInterval(shadeAll,1500);
-function sunFollow(d){const T=ctl.target,S=Math.max(30,Math.min(340,d*.8)),c=sun.shadow.camera;
- if(Math.abs(S-(sun.userData.S||0))>S*.1){sun.userData.S=S;c.left=-S;c.right=S;c.top=S;c.bottom=-S;c.updateProjectionMatrix()}
- const tx=Math.round(T.x/(S/512))*(S/512),tz=Math.round(T.z/(S/512))*(S/512);sun.target.position.set(tx,0,tz);sun.position.set(tx,0,tz).addScaledVector(SHD.cam?shdDir():SUND,800)}
+// 19/12/2026 (chủ dự án: đổ bóng theo hướng máy quay không đủ trên web): khung bóng trước đây là hình vuông ±S quanh tâm xoay,
+// nhìn xiên/thấp thì phần xa trong khung nhìn nằm ngoài khung bóng → không có bóng. Nay khung bóng ôm trọn vùng mặt đất máy quay
+// đang thấy (giao 4 góc + tâm màn hình với mặt đất, xa nhất 900 m, cộng chiều cao khối 40 m), tính trong hệ toạ độ của nắng.
+const _fr=[[-1,-1],[1,-1],[1,1],[-1,1],[0,0],[0,-1],[0,1],[-1,0],[1,0]],_fv=new THREE.Vector3(),_fp=[],_lm=new THREE.Matrix4(),_up=new THREE.Vector3(0,1,0);
+for(let i=0;i<_fr.length*2+2;i++)_fp.push(new THREE.Vector3());
+function sunFollow(d){const c=sun.shadow.camera,L=SHD.cam?shdDir():SUND,cp=cam.position,MX=900;let n=0;
+ for(const [x,y] of _fr){_fv.set(x,y,.5).unproject(cam).sub(cp).normalize();let t=_fv.y<-1e-3?Math.min(MX,-cp.y/_fv.y):MX;
+  const p=_fp[n++].copy(cp).addScaledVector(_fv,t);p.y=0;_fp[n++].copy(p).setY(40)}
+ _fp[n++].set(cp.x,0,cp.z);_fp[n++].set(ctl.target.x,0,ctl.target.z);
+ let cx=0,cz=0;for(let i=0;i<n;i++){cx+=_fp[i].x;cz+=_fp[i].z}cx/=n;cz/=n;
+ sun.target.position.set(cx,0,cz);sun.position.set(cx,0,cz).addScaledVector(L,800);
+ _lm.lookAt(sun.position,sun.target.position,Math.abs(L.y)>.99?_fv.set(0,0,1):_up).setPosition(sun.position).invert();
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<n;i++){const q=_fv.copy(_fp[i]).applyMatrix4(_lm);x0=Math.min(x0,q.x);x1=Math.max(x1,q.x);y0=Math.min(y0,q.y);y1=Math.max(y1,q.y)}
+ const m=Math.max(4,(x1-x0)*.02);x0-=m;x1+=m;y0-=m;y1+=m;
+ if(Math.abs(c.left-x0)+Math.abs(c.right-x1)+Math.abs(c.bottom-y0)+Math.abs(c.top-y1)>.5){c.left=x0;c.right=x1;c.bottom=y0;c.top=y1;c.near=1;c.far=1700;c.updateProjectionMatrix()}}
 // 19/12/2026 (chủ dự án): cài đặt ĐỔ BÓNG — bật/tắt bóng của mọi mô hình 3D, và hướng nắng theo hướng xoay camera
 // (nắng chiếu từ sau lưng người xem, lệch trái 35°, cao 50° → bóng luôn ngả ra xa, thấy rõ khi xoay) hoặc cố định theo nắng ảnh flycam (SUND). Nhớ ở localStorage ui.shd / ui.shdcam.
 const SHD={on:true,cam:true};try{SHD.on=localStorage.getItem('ui.shd')!=='0';SHD.cam=localStorage.getItem('ui.shdcam')!=='0'}catch(e){}
