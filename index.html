@@ -67,7 +67,9 @@ body.padoff #pad{display:none}
 #cmp svg{width:100%;height:100%;display:block}#cmp b{position:absolute;left:0;right:0;bottom:-16px;font-size:10px;color:#fff;text-shadow:0 0 3px #000;text-align:center;font-weight:700}
 #geo{position:fixed;left:50%;transform:translateX(-50%);top:12px;padding:8px 12px;font-size:12px;max-width:min(520px,calc(100% - 24px));z-index:4}#geo .btns{margin-top:6px}#geo .gi{color:var(--ink);line-height:1.45}
 body.clean #cmp{display:none}
-@media (max-width:700px){#cmp{top:8px;right:132px;width:46px;height:46px}#geo{top:60px}}
+#bLoc{position:fixed;top:20px;right:214px;width:40px;height:40px;border-radius:50%;padding:0;z-index:4;font-size:20px;line-height:40px;text-align:center;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.25);border:1px solid var(--line);cursor:pointer}#bLoc.on{background:#1e6fd9;border-color:#1e6fd9}
+body.clean #bLoc{display:none}
+@media (max-width:700px){#cmp{top:8px;right:132px;width:46px;height:46px}#bLoc{top:12px;right:184px;width:38px;height:38px;line-height:38px;font-size:18px}#geo{top:60px}}
 .isel{margin:4px 0;font-size:12px}.isel summary{cursor:pointer;color:var(--mut);padding:3px 0}.isel .ilist{max-height:220px;overflow:auto;padding:2px 4px;border:1px solid var(--line);border-radius:6px}.isel label{display:block;padding:2px 0}.isel .btns{margin:2px 0 4px}
 body.slsoff #pad .sls{display:none}body.slsoff:not(.padoff):not(.nostrip) #photo{right:180px;width:min(440px,calc(100% - 204px))}
 #strip .sbt,#tl .sbt{flex:none;min-width:58px;padding:0 6px;font-size:16px;line-height:1.1}.sbt small{display:block;font-size:10px;font-weight:600}#tl #stripS{display:none}body.nostrip #tl #stripS{display:block}
@@ -94,7 +96,7 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 <div id="load">Đang tải mô hình 3D…</div>
 <div id="fab"><button class="ib" id="bMenu" aria-label="Mở menu" aria-expanded="false">☰ Menu</button></div>
 <div id="tools"><button class="ib" id="bHelp" aria-label="Hướng dẫn điều khiển" title="Hướng dẫn điều khiển">?</button><button class="ib" id="bPad" aria-label="Bảng điều khiển máy quay" title="Bảng điều khiển máy quay: đi tới/lùi, sang trái/phải, xoay, nâng/hạ độ cao">✥</button><button class="ib" id="bClean" aria-label="Ẩn toàn bộ giao diện" title="Ẩn toàn bộ giao diện, chỉ xem mô hình">⤢</button></div>
-<button id="cmp" aria-label="La bàn: hướng nhìn hiện tại; bấm để quay về hướng Bắc" title="La bàn: kim đỏ chỉ hướng Bắc thật. Bấm để quay máy quay nhìn về hướng Bắc"><svg viewBox="-50 -50 100 100"><g id="cmpR"><circle r="46" fill="none" stroke="#9aa5b1" stroke-width="2"/><path d="M0-40L8 0H-8Z" fill="#e0242e"/><path d="M0 40L8 0H-8Z" fill="#3a4654"/><text y="-28" text-anchor="middle" font-size="13" font-weight="700" fill="#e0242e" dy="-4">B</text><text x="33" y="5" text-anchor="middle" font-size="11" fill="#3a4654">Đ</text><text y="40" text-anchor="middle" font-size="11" fill="#3a4654">N</text><text x="-33" y="5" text-anchor="middle" font-size="11" fill="#3a4654">T</text></g><circle r="4" fill="#fff" stroke="#3a4654"/></svg><b id="cmpT">0°</b></button>
+<button id="bLoc" aria-label="Vị trí của tôi" title="Vị trí của tôi: định vị thời gian thực bằng GPS của thiết bị (bấm lần nữa để tắt)">📍</button><button id="cmp" aria-label="La bàn: hướng nhìn hiện tại; bấm để quay về hướng Bắc" title="La bàn: kim đỏ chỉ hướng Bắc thật. Bấm để quay máy quay nhìn về hướng Bắc"><svg viewBox="-50 -50 100 100"><g id="cmpR"><circle r="46" fill="none" stroke="#9aa5b1" stroke-width="2"/><path d="M0-40L8 0H-8Z" fill="#e0242e"/><path d="M0 40L8 0H-8Z" fill="#3a4654"/><text y="-28" text-anchor="middle" font-size="13" font-weight="700" fill="#e0242e" dy="-4">B</text><text x="33" y="5" text-anchor="middle" font-size="11" fill="#3a4654">Đ</text><text y="40" text-anchor="middle" font-size="11" fill="#3a4654">N</text><text x="-33" y="5" text-anchor="middle" font-size="11" fill="#3a4654">T</text></g><circle r="4" fill="#fff" stroke="#3a4654"/></svg><b id="cmpT">0°</b></button>
 <div class="card" id="geo" hidden aria-live="polite"><b>📍 Vị trí của tôi (thời gian thực)</b> <span class="mut" id="geoS"></span><div class="gi" id="geoI">Đang xin quyền định vị…</div>
 <div class="btns"><button id="geoGo">Bay tới</button><button id="geoFol" title="Máy quay luôn bám theo vị trí của tôi">Bám theo</button><button id="geoDir" title="Máy quay xoay theo hướng thiết bị đang chỉ (la bàn của điện thoại/máy tính bảng)">Định hướng theo máy</button><button id="geoZ" title="Lấy độ cao GPS hiện tại làm mặt đất ±0 (đứng trên mặt đất công trường rồi bấm), sau đó chương trình hiện độ cao so với mặt đất">Đặt độ cao 0 tại đây</button><button id="geoX">Tắt</button></div></div>
 <div class="card" id="pad" aria-label="Điều khiển máy quay ảo"><div class="pt">Máy quay</div>
@@ -1482,12 +1484,12 @@ function geoShow(){const f=geo.fix;if(!f)return;const [px,py,x,z]=geoXZ(f.lat,f.
 function geoGo(ms=1400){const f=geo.fix;if(!f)return;stopTour();idle=false;orbSet(false);const p=geo.dot.position,c=camSph(),h=geo.head!=null?geo.head:c.h,v=hdgVec(h);
  fly(new THREE.Vector3(p.x-v.x*45,p.y+30,p.z-v.y*45),new THREE.Vector3(p.x+v.x*10,0,p.z+v.y*10),ms)}
 function geoErr(e){const m={1:'Bạn chưa cho phép định vị, hoặc trang nhúng (artifact) bị trình duyệt chặn quyền định vị. Hãy cho phép quyền vị trí, hoặc mở bản web https://visicons.github.io/visicons-website-3D/ trên điện thoại.',2:'Không lấy được vị trí (mất tín hiệu GPS).',3:'Hết thời gian chờ GPS, đang thử lại…'};$('geoI').textContent=m[e.code]||('Lỗi định vị: '+e.message)}
-function geoStart(){$('geo').hidden=false;$('bGeo').classList.add('on');geo.on=true;geoG.visible=true;
+function geoStart(){$('geo').hidden=false;$('bGeo').classList.add('on');geo.on=true;geoG.visible=true;$('bLoc').classList.add('on');
  if(!('geolocation' in navigator)){$('geoI').textContent='Trình duyệt này không hỗ trợ định vị.';return}
  if(!window.isSecureContext&&location.protocol!=='file:'){$('geoI').textContent='Định vị cần trang https.';return}
  geo.id=navigator.geolocation.watchPosition(p=>{const c=p.coords;geo.fix={lat:c.latitude,lon:c.longitude,acc:c.accuracy||0,alt:c.altitude,altAcc:c.altitudeAccuracy,hdg:c.heading,t:p.timestamp};
   $('geoS').textContent='· đang cập nhật';geoShow();if(geo.fol||!geo.last)geoGo(geo.last?600:1600);geo.last=Date.now()},geoErr,{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}
-function geoStop(){if(geo.id!=null)navigator.geolocation.clearWatch(geo.id);geo.id=null;geo.on=false;geo.last=0;geoG.visible=false;$('geo').hidden=true;$('bGeo').classList.remove('on');dirSet(false);geo.fol=false;$('geoFol').classList.remove('on')}
+function geoStop(){if(geo.id!=null)navigator.geolocation.clearWatch(geo.id);geo.id=null;geo.on=false;geo.last=0;geoG.visible=false;$('geo').hidden=true;$('bGeo').classList.remove('on');$('bLoc').classList.remove('on');dirSet(false);geo.fol=false;$('geoFol').classList.remove('on')}
 // định hướng: la bàn thiết bị (iOS webkitCompassHeading; Android deviceorientationabsolute: hướng = 360 − alpha, bù góc xoay màn hình)
 let dirLast=0;
 function onOri(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=(360-e.alpha)%360;if(h==null)return;
@@ -1498,7 +1500,7 @@ async function dirSet(o){geo.dir=o;$('geoDir').classList.toggle('on',o);if(!o){w
  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r==='denied'){$('geoI').textContent='Chưa cho phép dùng la bàn của thiết bị.';geo.dir=false;$('geoDir').classList.remove('on');return}}}catch(e){}
  if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',onOri);else window.addEventListener('deviceorientation',onOri);
  setTimeout(()=>{if(geo.dir&&geo.head==null)$('geoS').textContent='· thiết bị không có la bàn (máy tính thường không có)'},2500)}
-$('bGeo').onclick=()=>geo.on?geoStop():geoStart();$('geoX').onclick=geoStop;$('geoGo').onclick=()=>geoGo();
+$('bGeo').onclick=()=>geo.on?geoStop():geoStart();$('bLoc').onclick=$('bGeo').onclick;$('geoX').onclick=geoStop;$('geoGo').onclick=()=>geoGo();
 $('geoFol').onclick=()=>{geo.fol=!geo.fol;$('geoFol').classList.toggle('on',geo.fol);if(geo.fol)geoGo(800)};
 $('geoDir').onclick=()=>dirSet(!geo.dir);
 $('geoZ').onclick=()=>{const f=geo.fix;if(!f||f.alt==null){$('geoS').textContent='· thiết bị chưa báo độ cao';return}geo.ref=f.alt;try{localStorage.setItem('ui.georef',f.alt)}catch(e){};geoShow()};
