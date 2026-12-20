@@ -1107,7 +1107,7 @@ $('bInfo').onclick=e=>{const i=$('info');i.hidden=!i.hidden;e.target.classList.t
 // nút Mô hình khối bật/tắt đồng loạt khối trong công trình (bIn3) và ngoài hàng rào (bOut3), giữ đúng theo mốc thời gian (18/12/2026)
 let bIn3=true,bOut3=true;
 function applyBld(){const isA=curDate!=='1214';blds.children.forEach(o=>o.visible=o.userData.common?bOut3:(!isA&&bIn3));
- Object.keys(DATES).forEach(k=>{if(DATES[k].m)DATES[k].m.visible=curDate===k&&bIn3});aprG.children.forEach(o=>{if(!o.isSprite&&!o.userData.dm&&o!==CK)o.visible=bIn3});if(CK)CK.visible=bIn3&&curDate<'0416';
+ Object.keys(DATES).forEach(k=>{if(DATES[k].m)DATES[k].m.visible=curDate===k&&bIn3});aprG.children.forEach(o=>{if(!o.isSprite&&!o.userData.dm&&o!==CK)o.visible=bIn3});if(CK)CK.visible=false;/* 20/12/2026: container cũ dựng chi tiết trong buildSom */
  xg.visible=bOut3&&!(typeof ugMode!=='undefined'&&ugMode)}
 $('bBld').onclick=e=>{bIn3=bOut3=!bIn3;e.target.classList.toggle('on',bIn3);applyBld()};
 function stopTour(){if(tour){clearInterval(tour);tour=null;$('bTour').classList.remove('on');$('bTour').textContent='Tham quan tự động'}}
@@ -1265,7 +1265,7 @@ function camAShow(){Object.values(DATES).forEach(D=>D.cs&&D.cs.forEach((q,j)=>{q
    const [cx,cz]=P(1789,930),ar=new THREE.Mesh(new THREE.TorusGeometry(5.5,.7,10,28,Math.PI),L(0xd8262e));ar.position.set(cx,0,cz);ar.castShadow=true;M.add(ar)};
   const shed=M=>{const [ax,az]=P(975,914),[bx,bz]=P(1031,966);const r=new THREE.Mesh(bgeo,L(0x1f5fd6));r.scale.set(bx-ax,.3,bz-az);r.position.set((ax+bx)/2,4.6,(az+bz)/2);r.castShadow=r.receiveShadow=true;M.add(r);
    for(const x of [ax+.2,(ax+bx)/2,bx-.2])for(const z of [az+.2,bz-.2]){const p=new THREE.Mesh(bgeo,L(0x8d959c));p.scale.set(.2,4.5,.2);p.position.set(x,2.25,z);M.add(p)}};
-  cer(M0622);cer(M0623);shed(M0622);shed(M0623);shed(M0625);[M0702,M0704,M0705,M0706,M0711,M0713,M0714,M0715,M0716,M0717,M0718,M0719,M0720,M0721,M0722,M0723,M0724,M0725,M0726,M0727,M0728,M0729,M0730,M0731,M0801,M0802,M0803,M0804,M0805,M0806,M0807,M0808,M0809,M0810,M0811].forEach(shed)}
+  cer(M0622);cer(M0623);/* 20/12/2026: bỏ mái xanh thô (shed) – khối BĐH dựng chi tiết từ 22/06 */}
  [['dao',1263,779,0],['dao',932,884,30]].forEach(([t,x,y,d])=>mach(M0625,t,x,y,d));
  // tháng 7/2026: vị trí máy đọc từ ảnh nền (px)
  [['dao',575,312,0],['z',870,872,60],['z',1730,815,0]].forEach(([t,x,y,d])=>mach(M0702,t,x,y,d));
@@ -1332,7 +1332,7 @@ function camAShow(){Object.values(DATES).forEach(D=>D.cs&&D.cs.forEach((q,j)=>{q
    const tp=[],tu=[],sp=[],sc=[],col=new THREE.Color();
    const at=(x,y)=>x<0||y<0||x>=GWc||y>=GHc?0:g[y*GWc+x];
    const bdhZ=d>='0622';/* 19/12/2026: từ 22/06 khu Ban Điều Hành dựng chi tiết riêng → bỏ ô vật tư trong vùng BĐH (lối đi bê tông sáng màu bị nhận nhầm) */
-for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*CS>=848&&x*CS<=1036&&y*CS>=872&&y*CS<=980))continue;const h=HT[c],x0=x*CS,y0=y*CS,x1=x0+CS,y1=y0+CS;
+for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*CS>=848&&x*CS<=1036&&y*CS>=872&&y*CS<=980)||(x*CS>=916&&x*CS<=1032&&y*CS>=904&&y*CS<=972&&!(x*CS>=944&&x*CS<=964&&y*CS<=936)))continue;const h=HT[c],x0=x*CS,y0=y*CS,x1=x0+CS,y1=y0+CS;
     const [ax,az]=P(x0,y0),[bx,bz]=P(x1,y1);
     tp.push(ax,h,az,ax,h,bz,bx,h,bz,ax,h,az,bx,h,bz,bx,h,az);
     const u0=x0/2000,u1=x1/2000,v0=1-y0/1125,v1=1-y1/1125;tu.push(u0,v0,u0,v1,u1,v1,u0,v0,u1,v1,u1,v0);
@@ -1450,7 +1450,7 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
    bx(989.8,913.8,1019.2,940.6,3,.32,L(0x1f5fd6));bx(1000,939.6,1005,940.2,.4,1.6,L(0x6c7884));
    for(const x of [993.5,1011])bx(x,939.6,x+3.2,941.4,.15,.65,L(0xf4f4f4));
    };
-  hut(M16);hut(M17,1);hut(M18,1);hut(M20,1);hut(M21,1);hut(M22,1);hut(M24,1);hut(M25,1);hut(M26,1);hut(M27,1);hut(M28,1);hut(M29,1);hut(M30,1);hut(M0502,1);hut(M0503,1);hut(M0504,1);hut(M0505,1);hut(M0506,1);hut(M0507,1);hut(M0510,1);hut(M0511,1);hut(M0512,1);hut(M0514,1);hut(M0515,1);hut(M0518,1);hut(M0519,1);hut(M0524,1);hut(M0605,1);hut(M0611,1);hut(M0612,1);hut(M0618,1);/* 19/12/2026: từ 22/06 container văn phòng được thay bằng khu Ban Điều Hành dựng chi tiết (khối dưới) */}
+  /* 20/12/2026: container tháng 4–6 nay dựng chi tiết trong buildSom (khối BĐH dưới) */}
  // ===== 19/12/2026 (chủ dự án): BAN ĐIỀU HÀNH CÔNG TRÌNH VISICONS – dựng CHI TIẾT theo THỜI GIAN THỰC (bdh_chi_tiet, A.I Brain 02 mục 20) =====
  // Nguồn: ảnh nền thẳng đứng 07/04–11/08 + 14/12 (đo chân nhà, px ảnh nền), ảnh cận DJI_FLY_0025 (23/07, ~40 m), ảnh xiên DJI_0756 (13/07), ảnh cửa DJI_FLY_0044 (23/07, DJI Mini 3 FC3682, ~1,5 m).
  // Giai đoạn: 22/06 khối văn phòng chính; 25/06 + mái sảnh Bắc, mái phụ xanh ngọc phía Nam; 02/07 nhà để xe lưới đen (x 898–959) + sân bê tông; 05/07 + nhà tôn xanh giữa + hành lang nối;
@@ -1546,7 +1546,42 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
   };
   ['0622','0623','0625','0702','0704','0705','0706','0711','0713','0714','0715','0716','0717','0718','0719','0720','0721','0722','0723','0724','0725','0726','0727','0728','0729','0730','0731',
    '0801','0802','0803','0804','0805','0806','0807','0808','0809','0810','0811'].forEach(d=>{if(DATES[d]&&DATES[d].m){const g=new THREE.Group();g.name='bdh_'+d;build(g,d);DATES[d].m.add(g)}});
-  {const g=new THREE.Group();g.name='bdh_1214';build(g,'1214');blds.add(g)}}
+  {const g=new THREE.Group();g.name='bdh_1214';build(g,'1214');blds.add(g)}
+  // ===== 20/12/2026 (chủ dự án): khu BĐH THÁNG 4–6 dựng chi tiết theo ngày (trước khi có khối văn phòng 22/06) — px ảnh nền (Q), đo trên ảnh thẳng đứng từng mốc + ảnh xiên
+  // Anh_4 (10/04), DJI_0084 (14/04), DJI_0097 (15/04), DJI_0142 (18/04), DJI_0314 (29/04), DJI_0682 (15/05), DJI_0871 (19/05), DJI_0952 (24/05), DJI_0248 (11/06), DJI_0374 (18/06) — DJI Mini 3 (FC3682).
+  // Mốc: 07–15/04 container cũ mái tôn gỉ (x 1016–1027 × y 909–941) + container 20 ft xám nằm phía Tây (x 920–945 × y 943–955, tới 14/04); 14/04 dựng khung thép;
+  // 15/04 mái tôn xanh trên cột phủ container cũ; từ 16/04 nhà tôn xanh kín (x 1001–1027 × y 909–942,5, mái đơn dốc Bắc 3,4 → Nam 3,0 m), cửa + mái hắt + cửa sổ mặt Nam, cục nóng mặt Đông;
+  // từ 15/05 thêm nhà container dài mái trắng tường Tây xanh (x 978–991 × y 907–970) + container xanh phía Nam (x 1016–1027 × y 944–968); 18/06 cuộn cáp gỗ. Chiều cao: ƯỚC TÍNH.
+  const mRust=MM(0xa0684a,{sh:20,ds:1}),mWhiteR=MM(0xeceef0,{sh:30,ds:1}),mGreyR=MM(0x9aa1a7,{sh:20,ds:1});
+  const doorS=cvT(128,256,(g,w,h)=>{g.fillStyle='#d9dcde';g.fillRect(0,0,w,h);g.fillStyle='#6b7680';g.fillRect(10,10,w-20,h-10);g.fillStyle='#8a96a0';g.fillRect(18,18,w-36,90);g.fillStyle='#c9a227';g.fillRect(w-32,h/2+10,8,18)});
+  const flatRoof=(G,x0,y0,x1,y1,hN,hS,mat,ov=.25)=>{const o=ov/.239;corrRoof(G,Q(x0-o,y1+o),Q(x1+o,y1+o),hS,Q(x0-o,y0-o),Q(x1+o,y0-o),hN,mat)};
+  const buildSom=(G,d)=>{
+   if(d<'0416'){// container cũ: tường tôn xám, đầu Nam xanh (cửa), mái tôn gỉ
+    const x0=1016,x1=1027,y0=909,y1=941;wallP(G,x0,y1,x1,y1,0,2.6,tBlue,corB);wallP(G,x1,y0,x0,y0,0,2.6,tGrey,corB);wallP(G,x0,y0,x0,y1,0,2.6,tGrey,corB);wallP(G,x1,y1,x1,y0,0,2.6,tGrey,corB);
+    flatRoof(G,x0,y0,x1,y1,2.75,2.6,mRust,.1);const [dx,dz]=Q(1021.5,y1);plane(G,doorS,.9,2.0,dx,1.0,dz+.03,0)}
+   if(d<'0415'){walls4(G,920,943,945,955,0,2.6,tGrey,corB);bx(G,920,943,945,955,2.6,.06,mGreyR);bx(G,927,945,935,953,2.66,.08,mSteel)}   // container 20 ft xám nằm phía Tây
+   if(d==='0414'){for(const x of [1001,1014,1027])for(const y of [909,925,942.5])bx(G,x-.3,y-.3,x+.3,y+.3,0,3.3,mSteel);for(const y of [909,942.5])bx(G,1001,y-.2,1027,y+.2,3.2,.12,mSteel)}  // khung thép đang dựng
+   if(d==='0415'){for(const x of [1001,1014,1027])for(const y of [909,942.5])bx(G,x-.3,y-.3,x+.3,y+.3,0,3.2,mSteel);flatRoof(G,1001,909,1027,942.5,3.4,3.0,mRoofB)}  // mái xanh trên cột
+   if(d>='0416'){// nhà tôn xanh kín: tường tôn sóng xanh, chân tôn xanh đậm, mái đơn dốc
+    const x0=1001,x1=1027,y0=909,y1=942.5;
+    wallP(G,x0,y1,x1,y1,0,3.0,tBlue,corB);wallP(G,x1,y0,x0,y0,0,3.4,tBlue,corB);wallP(G,x0,y0,x0,y1,0,3.0,tBlue,corB);wallP(G,x1,y1,x1,y0,0,3.0,tBlue,corB);
+    for(const x of [x0,x1]){const [ax,az]=Q(x,y0),[,cz]=Q(x,y1),s=new THREE.Shape([new THREE.Vector2(az,3.0),new THREE.Vector2(cz,3.0),new THREE.Vector2(az,3.4)]);   // tam giác đầu hồi mái đơn
+     const m=new THREE.Mesh(new THREE.ShapeGeometry(s),MM(0x2456c4,{ds:1}));m.rotation.y=-Math.PI/2;m.position.x=ax;G.add(m)}
+    bx(G,x0-.1,y0-.1,x1+.1,y1+.1,0,.3,MM(0x1f3a8a));flatRoof(G,x0,y0,x1,y1,3.45,3.05,mRoofB,.3);
+    const [sx,sz]=Q(0,y1),zs=sz+.03,[dx]=Q(1018.5,0),[wx]=Q(1006,0);
+    plane(G,doorS,.95,2.05,dx,1.03,zs,0);plane(G,winT,1.5,1.0,wx,1.7,zs,0);plane(G,winT,1.2,.9,Q(1023.5,0)[0],1.7,zs,0);
+    corrRoof(G,Q(1013.5,y1+5),Q(1025,y1+5),2.15,Q(1013.5,y1),Q(1025,y1),2.45,mGreyR);                       // mái hắt tôn xám trên cửa (ảnh 18/04, 29/04)
+    for(const x of [1013.8,1024.7])bx(G,x-.15,y1+4.6,x+.15,y1+5,0,2.15,mSteel);bx(G,1015,y1+1,1022,y1+2.6,0,.45,MM(0xb9bec4)); // cột đỡ + ghế
+    const [ex]=Q(x1,0),[,ez]=Q(0,938);const ac=bx(G,x1+.2,936,x1+3.5,940.5,.3,.7,MM(0xf2f2f2));                // cục nóng điều hoà mặt Đông
+   }
+   if(d>='0515'){// nhà container dài mái trắng (tường Tây xanh) + container xanh phía Nam
+    const x0=978,x1=991,y0=907,y1=970;wallP(G,x0,y0,x0,y1,0,2.8,tBlue,corB);wallP(G,x1,y1,x1,y0,0,2.8,tWhite,corB);wallP(G,x0,y1,x1,y1,0,2.8,tWhite,corB);wallP(G,x1,y0,x0,y0,0,2.8,tWhite,corB);
+    flatRoof(G,x0,y0,x1,y1,3.0,2.85,mWhiteR,.2);const [ex]=Q(x1,0);for(const y of [918,934,952]){const [,z]=Q(0,y);plane(G,doorS,.9,2.0,ex+.03,1.0,z,Math.PI/2);plane(G,winT,1.2,.9,ex+.03,1.75,z+1.6,Math.PI/2)}
+    walls4(G,1016,944,1027,968,0,2.6,tBlue,corB);flatRoof(G,1016,944,1027,968,2.7,2.65,mRoofB,.1);const [cx,cz]=Q(1021.5,968);plane(G,doorS,.9,2.0,cx,1.0,cz+.03,0)}
+   if(d>='0618'){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.9,20),MM(0x9b7a52));const [x,z]=Q(948,965);sp.position.set(x,.45,z);sp.castShadow=true;G.add(sp)}   // cuộn cáp gỗ
+  };
+  Object.keys(DATES).filter(d=>/^\d{4}$/.test(d)&&d<'0622'&&DATES[d].m).forEach(d=>{const g=new THREE.Group();g.name='bdh_'+d;buildSom(g,d);DATES[d].m.add(g)});
+ }
  [['san',330,429,90],['xe',413,377,0],['dao',498,732,0],['xe',574,724,0],['lu',494,831,0],['dao',1167,314,250],['lu',1233,438,60],['ui',1169,576,30]].forEach(([t,x,y,d])=>mach(M11,t,x,y,d));
  {const wm=L(0xf2f2ee),sg=(a,b,c,d,M=M11)=>{const [x1,z1]=P(a,b),[x2,z2]=P(c,d),l=Math.hypot(x2-x1,z2-z1),m=new THREE.Mesh(new THREE.BoxGeometry(l+1,.25,6),wm);m.position.set((x1+x2)/2,.13,(z1+z2)/2);m.rotation.y=-Math.atan2(z2-z1,x2-x1);M.add(m)};
   sg(160,300,153,735);sg(844,905,952,855);sg(950,855,1335,852);sg(150,273,153,730,M13);sg(1810,319,1808,796,M13);sg(157,272,154,730,M14);sg(1810,332,1809,546,M14);sg(145,274,146,298,M15);sg(152,715,153,735,M15);sg(1806,329,1806,351,M15);sg(130,725,132,745,M16);sg(1805,332,1805,355,M16);sg(154,726,161,932,M17);sg(157,925,739,922,M17);sg(1805,323,1805,353,M17);sg(1806,332,1804,362,M18)}  // dải vật liệu phủ bạt trắng (ảnh 11/04)
