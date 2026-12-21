@@ -379,14 +379,14 @@ function frame(x0,y0,x1,y1,{n=4,e=7,r=8.5,along='y',t=.35,purl=3,mono=false}={})
  for(let j=0;j<=purl;j++){const v=j/purl/2,h=e+(r-e)*2*v;beam(P(0,v,h),P(1,v,h),t*.6);beam(P(0,1-v,h),P(1,1-v,h),t*.6)}}
 // ===== chi tiết: vật liệu bổ sung =====
 const texLouv=cv(128,64,(g,w,h)=>{g.fillStyle='#1f5f93';g.fillRect(0,0,w,h);g.fillStyle='#9fc9e6';for(let x=0;x<w;x+=16)g.fillRect(x+3,6,9,h-12)},true);
-const texScaf=cv(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(30,110,200,.55)';g.fillRect(0,0,w,h);g.fillStyle='rgba(220,225,230,.95)';
- for(let x=0;x<w;x+=32)g.fillRect(x,0,3,h);for(let y=0;y<h;y+=32)g.fillRect(0,y,w,3)});
+const texScaf=cv(128,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(200,205,210,1)';   // 21/12/2026 (chủ dự án): giàn giáo RỖNG giữa các thanh — chỉ vẽ ống đứng, thanh ngang, giằng chéo; ô giữa trong suốt
+ for(let x=0;x<w;x+=64)g.fillRect(x,0,4,h);for(let y=0;y<h;y+=42)g.fillRect(0,y,w,3);g.strokeStyle='rgba(200,205,210,1)';g.lineWidth=2;g.beginPath();g.moveTo(2,h);g.lineTo(66,0);g.stroke()});
 const texShed=cv(256,128,(g,w,h)=>{g.fillStyle='#2b6fb8';g.fillRect(0,0,w,h);g.fillStyle='#1f5a99';for(let x=0;x<w;x+=6)g.fillRect(x,0,1.5,h);
  g.fillStyle='#e8eef3';for(let x=20;x<w;x+=80)g.fillRect(x,h*.3,26,h*.22);g.fillStyle='#14385f';g.fillRect(w*.42,h*.35,34,h*.65)},true);
 const texHouse=cv(128,128,(g,w,h)=>{g.fillStyle='#ece5d6';g.fillRect(0,0,w,h);g.fillStyle='#4f6c86';for(let f=0;f<3;f++)for(let x=12;x<w;x+=40)g.fillRect(x,8+f*42,20,22)},true);
 const texWin=cv(256,128,(g,w,h)=>{g.fillStyle='#f0f1ef';g.fillRect(0,0,w,h);g.fillStyle='#55708a';for(let x=18;x<w;x+=64)g.fillRect(x,h*.3,34,h*.35);g.fillStyle='#8a5a3a';g.fillRect(w*.45,h*.35,26,h*.65)},true);
 const mLouv=Mt(texLouv),mShed=Mt(texShed),mHouse=Mt(texHouse),mWin=Mt(texWin);
-const mScaf=new THREE.MeshLambertMaterial({map:texScaf,transparent:true,side:THREE.DoubleSide,depthWrite:false});
+const mScaf=new THREE.MeshLambertMaterial({map:texScaf,alphaTest:.5,side:THREE.DoubleSide});
 const mConcB=new THREE.MeshLambertMaterial({color:0xc4c1b9}),mDark=new THREE.MeshLambertMaterial({color:0x3a4048});
 const col=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide});
 const rRed=col(0xa4503a),rBrown=col(0x8a5a44),rBlue=col(0x3a73b8),rGrey=col(0x8e959b),rGreen=col(0x2f5a4a);
@@ -458,7 +458,7 @@ flat(1860,300,1945,475,13.2,mOff,{tile:20});
 for(const h of [4.4,8.8])blk(1858,298,1947,477,h-.25,h+.15,mConcB);
 flat(1858,298,1947,477,14.2,mWhite,{base:13.2,noRoof:true,tile:6});
 flat(1876,422,1917,475,16.6,mWhite,{base:13.2});
-flat(1852,292,1953,483,14.6,mScaf,{noRoof:true,tile:6,skip:[3]});           // giàn giáo bao quanh 3 mặt
+flat(1852,292,1953,483,14.6,mScaf,{noRoof:true,tile:6,skip:[3]}).castShadow=false;           // giàn giáo bao quanh 3 mặt
 for(let i=SH1;i<blds.children.length;i++)SHELL.push(blds.children[i]);
 // ===== nhà khung thép 2 tầng (sàn BTCT, khung mái thép chưa lợp tôn) =====
 {const mSteel=new THREE.MeshLambertMaterial({color:0x8d969f}),mSlab=new THREE.MeshLambertMaterial({color:0xd3d1cb});
