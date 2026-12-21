@@ -1185,7 +1185,10 @@ $('bInfo').onclick=e=>{const i=$('info');i.hidden=!i.hidden;e.target.classList.t
 let bIn3=true,bOut3=true;
 function applyBld(){const isA=curDate!=='1214';blds.children.forEach(o=>o.visible=o.userData.common?bOut3:(!isA&&bIn3));
  Object.keys(DATES).forEach(k=>{if(DATES[k].m)DATES[k].m.visible=curDate===k&&bIn3});aprG.children.forEach(o=>{if(!o.isSprite&&!o.userData.dm&&o!==CK)o.visible=bIn3});if(CK)CK.visible=false;/* 20/12/2026: container cũ dựng chi tiết trong buildSom */
- xg.visible=bOut3&&!(typeof ugMode!=='undefined'&&ugMode)}
+ xg.visible=bOut3&&!(typeof ugMode!=='undefined'&&ugMode);
+ /* 21/12/2026 (chủ dự án): Bản thiết kế tắt "Nền ngoài rào" thì tắt luôn mọi mô hình ngoài hàng rào */
+ if(typeof D2S!=='undefined'&&D2S&&dsg.visible&&!d2St().m)xg.visible=false;
+ if(typeof D2S!=='undefined'&&D2S&&dsg.visible&&!d2St().x){xg.visible=false;blds.children.forEach(o=>{if(o.userData.common)o.visible=false})}}
 $('bBld').onclick=e=>{bIn3=bOut3=!bIn3;e.target.classList.toggle('on',bIn3);applyBld()};
 function stopTour(){if(tour){clearInterval(tour);tour=null;$('bTour').classList.remove('on');$('bTour').textContent='Tham quan tự động'}}
 // ===== MỐC THỜI GIAN: ảnh flycam 07/04/2026 và 08/04/2026 (giai đoạn san lấp mặt bằng), ghép cùng toạ độ ảnh 14/12 =====
@@ -2217,7 +2220,7 @@ const RAO2D=[[59.3,975],[30,945.4],[30,313.7],[37.5,292.6],[80.1,240.1],[105.7,2
 const H2=()=>[blds,aprG,mk,camA,tags,tagsD,infra,bdh,xg];var h2Prev=null,D2S={2:{m:false,n:false,x:false},3:{m:true,n:true,x:true}};   // 21/12/2026 (chủ dự án): 2D và 3D đều có tuỳ chọn ẩn/hiện mô hình, nền trong rào, nền ngoài rào; mỗi chế độ nhớ riêng (2D mặc định ẩn, 3D mặc định hiện)
 function d2St(){return D2S[dsg2D?2:3]}function d2Btn(){const st=d2St();$('bD2M').classList.toggle('on',st.m);$('bD2N').classList.toggle('on',st.n);$('bD2X').classList.toggle('on',st.x)}
 function hide2D(){const st=d2St();if(!h2Prev)h2Prev=H2().map(g=>g.visible);H2().forEach((g,i)=>g.visible=st.m&&h2Prev[i]);paper.visible=!st.n;paperX.visible=!st.x;d2Btn()}
-function dsgOpt(){const st=d2St();if(!dsg.visible||(st.m&&st.n&&st.x)){show2D();d2Btn()}else hide2D()}
+function dsgOpt(){const st=d2St();if(!dsg.visible||(st.m&&st.n&&st.x)){show2D();d2Btn()}else hide2D();applyBld();if(dsg.visible&&!st.m)xg.visible=false}
 function show2D(){paper.visible=false;paperX.visible=false;if(h2Prev){H2().forEach((g,i)=>g.visible=h2Prev[i]);h2Prev=null}}
 var dsg2D=false;function setDsg2D(on){dsg2D=on;dsg.children.forEach(o=>{if(o.userData.d3)o.visible=!on;if(o.userData.d2)o.visible=on;if(o.userData.h3!==undefined)o.position.y=on?1.5:o.userData.h3});dsgOpt();
  $('bD2').classList.toggle('on',on);$('bD3').classList.toggle('on',!on);
