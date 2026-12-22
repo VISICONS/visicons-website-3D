@@ -515,28 +515,37 @@ function officeDetail(G,LW,MB,apr,dx=0,dy=0){const T=.4,B=(x0,y0,x1,y1,b,h,c)=>{
  for(const f of [.3])win(onX,LW.x1,LW.y0,LW.y1,f,3.6,1.3,.9,1);win(onX,LW.x1,LW.y0,LW.y1,.72,1.2,1.3,.9,1);
  for(const f of [.08,.5,.93])ac(onX,LW.x1,LW.y0,LW.y1,f,1);
  for(const f of [.2,.62])onX(LW.x1,LW.y0,LW.y1,f,.09,0,LW.e,FR,1,.35);
- for(const f of [.18,.42,.85])win(onX,LW.x0,LW.y0,LW.y1,f,1.2,1.1,1.1,-1);onX(LW.x0,LW.y0,LW.y1,.65,.9,0,2.1,DR,-1);
- B(LW.xr-.25,LW.y0-.6,LW.xr+.25,LW.y1+.6,LW.r+.02,.12,0xdfe6ee);                      // nẹp nóc
+ // mặt Tây khối Bắc (ảnh 09–12/10, Bắc → Nam): cửa đi, dải cửa sổ dài, cửa đi, cửa sổ; khe nối panel
+ onX(LW.x0,LW.y0,LW.y1,.05,.9,.15,2.1,DR,-1);win(onX,LW.x0,LW.y0,LW.y1,.27,3.6,1.1,.75,-1);onX(LW.x0,LW.y0,LW.y1,.5,.9,.15,2.1,DR,-1);win(onX,LW.x0,LW.y0,LW.y1,.66,1.8,1.1,.75,-1);
+ for(const f of [.15,.38,.6,.8,.95])onX(LW.x0,LW.y0,LW.y1,f,.05,.15,LW.e-.1,0xdde1e4,-1,.12);
+ if(!LW.mono)B(LW.xr-.25,LW.y0-.6,LW.xr+.25,LW.y1+.6,LW.r+.02,.12,0xdfe6ee);                      // nẹp nóc (khối Bắc mái 1 dốc: không có)
  // khối lớn phía Nam (nóc chạy Đông–Tây)
  for(const f of [.36,.82])win(onX,MB.x1,MB.y0,MB.y1,f,1,1.2,1.1,1);
  for(const f of [.1,.17,.24,.55,.62,.69])ac(onX,MB.x1,MB.y0,MB.y1,f,1);
  for(const f of [.05,.3,.48,.95])onX(MB.x1,MB.y0,MB.y1,f,.09,0,MB.e,FR,1,.35);
  for(const f of [.3,.45])win(onY,MB.y1,MB.x0,MB.x1,f,1.2,1.1,1.1,1);onY(MB.y1,MB.x0,MB.x1,.6,.9,0,2.1,DR,1);
  for(const f of [.14,.2])ac(onY,MB.y1,MB.x0,MB.x1,f,1);
- for(const f of [.25,.75])win(onX,MB.x0,MB.y0,MB.y1,f,1.2,1.1,1.1,-1);onX(MB.x0,MB.y0,MB.y1,.5,1.8,0,2.2,DR,-1);
+ // mặt hồi Tây khối Nam (ảnh 09–12/10): cửa đi 2 bên, cửa kính đôi giữa, 2 cục nóng điều hoà trên cao 2 góc, thang sắt góc Nam, diềm xanh đậm dưới mái, gân dọc panel
+ onX(MB.x0,MB.y0,MB.y1,.27,.9,.15,2.1,DR,-1);win(onX,MB.x0,MB.y0,MB.y1,.5,2.0,.15,2.2,-1);onX(MB.x0,MB.y0,MB.y1,.5,.06,.15,2.3,FR,-1,.4);onX(MB.x0,MB.y0,MB.y1,.76,.9,.15,2.1,DR,-1);
+ for(const f of [.06,.94]){onX(MB.x0,MB.y0,MB.y1,f,.85,2.2,.62,AC,-1,.5);onX(MB.x0,MB.y0,MB.y1,f,.5,2.3,.42,0x4a5058,-1,.55)}
+ for(const k of [-.18,.18])onX(MB.x0,MB.y0,MB.y1,.985+k*.02,.05,.15,MB.e,0x6b737a,-1,.3);for(let h=.5;h<MB.e;h+=.4)onX(MB.x0,MB.y0,MB.y1,.985,.4,h,.04,0x6b737a,-1,.3);
+ onX(MB.x0,MB.y0,MB.y1,.5,(MB.y1-MB.y0)*SY+.6,MB.e-.4,.4,0x1b2f7a,-1,.18);
+ for(let f=.12;f<.95;f+=.11)onX(MB.x0,MB.y0,MB.y1,f,.05,.15,MB.e-.45,0xdde1e4,-1,.12);
  for(const f of [.3,.7])win(onY,MB.y0,MB.x0,(LW.x0+MB.x0)/2+ (LW.x0-MB.x0)/2,f,1.2,1.1,1.1,-1);
  B(MB.x0-.6,MB.yr-.25,MB.x1+.6,MB.yr+.25,MB.r+.02,.12,0xdfe6ee);
- B(LW.x0,MB.y0-5,LW.x0+11,MB.y0+3,LW.e-.3,.12,0x2f63b8);                                  // mái nối 2 khối
+ B(LW.x0-4,MB.y0-5,LW.x0+11,MB.y0+3,LW.e-.3,.1,0x8fb3dd);for(const y of [MB.y0-4.5])B(LW.x0-4,y,LW.x0-3.6,y+.4,0,LW.e-.3,0x9aa2a8);   // mái nối 2 khối: tôn nhựa lấy sáng xanh nhạt (ảnh 12/10), cột thép góc Tây
  if(!apr)return;const A_=(x0,y0,x1,y1,b,h,c)=>B(x0+dx,y0+dy,x1+dx,y1+dy,b,h,c),C_=(x,y,r,h,b,c)=>cyl(x+dx,y+dy,r,h,b,c);
  // container phụ góc Đông Nam: bồn nước trên mái, cửa chớp trắng, mái hắt xanh 4 cột
- C_(1984,904,.75,1.25,2.78,0x1e63c8);A_(1974,925,1993,925.5,1.55,.55,0xf0f0f0);A_(1974,925,1980,925.5,.3,1.9,DR);
+ C_(1984,904,.75,1.25,2.78,0x1e63c8);C_(1988.5,904,.75,1.25,2.78,0x1e63c8);A_(1959,754,1962.5,756.5,.5,1.3,0xc9cdd0);A_(1960.5,755,1961,755.5,0,.5,0x6b737a);   // 2 bồn nước (ảnh 12/10), tủ điện góc Tây BắcA_(1974,925,1993,925.5,1.55,.55,0xf0f0f0);A_(1974,925,1980,925.5,.3,1.9,DR);
  A_(1967,925,1999,938,2.4,.1,0x2f63b8);for(const [x,y] of [[1967,937],[1998,937]])A_(x,y,x+.5,y+.5,0,2.4,0x9aa2a8);
  C_(1997,921,.55,1.05,.15,0x1e63c8);
  // máy phát điện xanh (đo trên ảnh thẳng đứng) + 2 phuy dầu
  A_(1921,921,1930,928,.15,1.5,0x2f7a4e);A_(1922,921.5,1929,927.5,1.65,.08,0x2a2e33);C_(1933,923,.3,.9,.15,0x2a2e33);C_(1933,926,.3,.9,.15,0x2a2e33)}
 // nhà điều hành công trường: CÙNG MỘT mô hình cho mọi ngày (Kiệt xác nhận 17/12: nhà không đổi từ 04/2026 tới 12/2026).
 // Kích thước đo trên ảnh thẳng đứng 07–08/04 và 16/04; ảnh 14/12 từng lệch ~15 px về phía Bắc ở góc này; từ 18/12 ảnh đã nắn nên mọi ngày dùng (0,0).
-function officeBody(G,dx,dy){const L=c=>new THREE.MeshLambertMaterial({color:c}),mWallC=L(0xc2c7cc),mRoofB=L(0x1d48a8);
+function officeBody(G,dx,dy){const L=c=>new THREE.MeshLambertMaterial({color:c}),mWallC=L(0xb9bec3),
+  rib=(c1,c2,vert)=>{const t=cv(256,256,(g,w,h)=>{g.fillStyle=c1;g.fillRect(0,0,w,h);g.fillStyle=c2;for(let k=0;k<64;k++)vert?g.fillRect(k*4,0,1.6,h):g.fillRect(0,k*4,w,1.6)});return t},   // 23/12/2026: tôn sóng (vạch sóng chạy theo chiều dốc)
+  mRoofB=window.__mRoofB||(window.__mRoofB=Mt(rib('#2148a6','#163579',1))),mRoofM=window.__mRoofM||(window.__mRoofM=Mt(rib('#3a6fc9','#2a559f',0)));
  const hut=(x0,y0,x1,y1,e,r,ax2)=>{const [ax,az]=P(x0+dx,y0+dy),[bx,bz]=P(x1+dx,y1+dy),w=Math.abs(bx-ax),d=Math.abs(bz-az),cx=(ax+bx)/2,cz=(az+bz)/2;
   const b=new THREE.Mesh(bgeo,mWallC);b.scale.set(w,e,d);b.position.set(cx,e/2+.15,cz);b.castShadow=true;G.add(b);
   for(const s of [-1,1]){const rf=new THREE.Mesh(bgeo,mRoofB);
@@ -547,16 +556,25 @@ function officeBody(G,dx,dy){const L=c=>new THREE.MeshLambertMaterial({color:c})
   if(!ax2)for(const zz of [cz-d/2,cz+d/2])v.push(cx-w/2,e+.15,zz,cx+w/2,e+.15,zz,cx,r+.15,zz);
   else for(const xx of [cx-w/2,cx+w/2])v.push(xx,e+.15,cz-d/2,xx,e+.15,cz+d/2,xx,r+.15,cz);
   gm.geometry.setAttribute('position',new THREE.Float32BufferAttribute(v,3));gm.geometry.computeVertexNormals();gm.material=new THREE.MeshLambertMaterial({color:0xc9ced2,side:THREE.DoubleSide});G.add(gm)};
- hut(1962,759,2001,840,3.2,4.4);hut(1922,840,2001,892,3.4,4.9,1);                         // đo lại từ ảnh thẳng đứng 07–08/04 (17/12)
+ // 23/12/2026 (chủ dự án: làm chi tiết như BĐH) — theo ảnh bay thấp DJI Mini 3 FC3682 ~25 m nhìn từ phía Tây 09/10 và 12/10/2026: khối Bắc mái 1 DỐC (thấp phía Tây ~3,0 m, cao phía Đông ~3,7 m), tôn xanh nhạt;
+ // khối Nam mái 2 dốc nóc Đông–Tây, tôn xanh đậm, diềm xanh đậm; tường panel xám có gân dọc.
+ const mono=(x0,y0,x1,y1,eW,eE)=>{const [ax,az]=P(x0+dx,y0+dy),[bx,bz]=P(x1+dx,y1+dy),w=bx-ax,d=bz-az,cx=(ax+bx)/2,cz=(az+bz)/2;
+  const b=new THREE.Mesh(bgeo,mWallC);b.scale.set(w,eW,d);b.position.set(cx,eW/2+.15,cz);b.castShadow=b.receiveShadow=true;G.add(b);
+  const be=new THREE.Mesh(bgeo,mWallC);be.scale.set(.2,eE-eW,d);be.position.set(bx-.1,eW+(eE-eW)/2+.15,cz);G.add(be);
+  const v=[];for(const zz of [az,bz])v.push(ax,eW+.15,zz,bx,eW+.15,zz,bx,eE+.15,zz);const gm=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshLambertMaterial({color:0xc9ced2,side:THREE.DoubleSide}));
+  gm.geometry.setAttribute('position',new THREE.Float32BufferAttribute(v,3));gm.geometry.computeVertexNormals();G.add(gm);
+  const sl=Math.hypot(w+.8,eE-eW),rf=new THREE.Mesh(bgeo,mRoofM);rf.scale.set(sl,.12,d+.8);rf.position.set(cx,(eW+eE)/2+.2,cz);rf.rotation.z=Math.atan2(eE-eW,w);rf.castShadow=true;G.add(rf);
+  for(const zz of [az-.4,bz+.4]){const t=new THREE.Mesh(bgeo,L(0xe8ecef));t.scale.set(sl,.18,.08);t.position.set(cx,(eW+eE)/2+.22,zz);t.rotation.z=rf.rotation.z;G.add(t)}};
+ mono(1962,759,2001,840,3.0,3.7);hut(1922,840,2001,892,3.4,4.9,1);                         // đo lại từ ảnh thẳng đứng 07–08/04 (17/12)
  {const [ax,az]=P(1972+dx,896+dy),[bx,bz]=P(1995+dx,925+dy);const o=new THREE.Mesh(bgeo,L(0x9aa2a8));o.scale.set(bx-ax,2.6,bz-az);o.position.set((ax+bx)/2,.15+1.3,(az+bz)/2);G.add(o)}                                              // container văn phòng
- {const g=new THREE.Group();officeDetail(g,{x0:1962+dx,y0:759+dy,x1:2001+dx,y1:840+dy,e:3.35,xr:1981.5+dx,r:4.55},{x0:1922+dx,y0:840+dy,x1:2001+dx,y1:892+dy,e:3.55,yr:866+dy,r:5.05},1,dx,dy);G.add(g)}}
+ {const g=new THREE.Group();officeDetail(g,{x0:1962+dx,y0:759+dy,x1:2001+dx,y1:840+dy,e:3.0,xr:1981.5+dx,r:3.7,mono:1},{x0:1922+dx,y0:840+dy,x1:2001+dx,y1:892+dy,e:3.55,yr:866+dy,r:5.05},1,dx,dy);G.add(g)}}
 // ===== khu nhà điều hành công trường (góc đông nam) =====
 const texCab=cv(256,128,(g,w,h)=>{g.fillStyle='#c9ccce';g.fillRect(0,0,w,h);g.fillStyle='#b3b7ba';for(let x=0;x<w;x+=16)g.fillRect(x,0,1,h);
  g.fillStyle='#3d4650';for(let x=24;x<w;x+=72)g.fillRect(x,h*.3,30,h*.25);g.fillStyle='#55606a';g.fillRect(w*.55,h*.3,18,h*.7)},true);
 const texBrick=cv(128,128,(g,w,h)=>{g.fillStyle='#9b6a55';g.fillRect(0,0,w,h);g.fillStyle='#7f5443';for(let y=0;y<h;y+=8){g.fillRect(0,y,w,1);for(let x=(y/8%2)*8;x<w;x+=16)g.fillRect(x,y,1,8)}
  g.fillStyle='#c9c6be';g.fillRect(0,0,w,14);g.fillStyle='#3a3f45';g.fillRect(20,40,26,88);g.fillRect(80,40,26,88)},true);
 const mCab=Mt(texCab),mBrick=Mt(texBrick);
-blk(1903,788,1985,922,0,.12,new THREE.MeshLambertMaterial({color:0xcfccc3}));            // sân bê tông
+blk(1903,788,1985,922,0,.12,new THREE.MeshLambertMaterial({color:0xb3b1aa}));            // sân bê tông (23/12/2026: dịu màu theo ảnh 09–12/10)
 {const g=new THREE.Mesh(bgeo,new THREE.MeshLambertMaterial({color:0x8e8b84}));const [a,b]=W(1880,760,0),[c,d]=W(2000,960,0);g.scale.set(c-a,.06,d-b);g.position.set((a+c)/2,.03,(b+d)/2);blds.add(g)}   // nền đá dăm
 // nhà điều hành: tường + mái tôn xanh dương (ảnh hiện trường 17/12), bồn nước trên mái
 const texBlueW=cv(256,128,(g,w,h)=>{g.fillStyle='#1f4fb0';g.fillRect(0,0,w,h);g.fillStyle='#183f90';for(let x=0;x<w;x+=10)g.fillRect(x,0,3,h);g.fillStyle='#2a5fc8';for(let x=5;x<w;x+=10)g.fillRect(x,0,1,h);g.fillStyle='#b9b4aa';g.fillRect(0,h-6,w,6)},true);
@@ -1330,7 +1348,7 @@ function camAShow(){Object.values(DATES).forEach(D=>D.cs&&D.cs.forEach((q,j)=>{q
  const L=c=>new THREE.MeshLambertMaterial({color:c});
  buildFence(A,1790,1830,mFenceGreen);                                                     // rào phía nam tôn xanh lá (ảnh 04/2026), các phía còn lại tôn xám
  // nhà điều hành công trường (2 khối nhà tôn mái xanh hình chữ L) + sân bê tông
- const mWallC=L(0xc9ced2),mRoofB=L(0x2f63b8),mSlabC=L(0xd8d6cf);
+ const mWallC=L(0xc9ced2),mRoofB=L(0x2f63b8),mSlabC=L(0xb3b1aa);   // 23/12/2026: sân BT dịu màu theo ảnh 09–12/10
  bxA(1945,750,2001,790,0,.15,mSlabC);bxA(1902,790,2001,927,0,.15,mSlabC);bxA(1863,848,1903,862,0,.12,mSlabC);
  officeBody(A,0,0);bxA(1986,955,1991,960,0,2.3,L(0x2f8a55));      // máy phát, nhà vệ sinh di động
  bxA(1770,934,1777,941,0,2.4,L(0x2f6fc0));bxA(1769,933,1778,942,2.4,.15,L(0xf1f2f2));       // chòi bảo vệ cổng
