@@ -1611,7 +1611,8 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
    '0917':[[38,26,15,7],[38,36,7,2]],'0918':[[38,26,15,4.5],[38,34,4.5,2]],'0919':[[38,26,15,2]],'0920':[[38,26,15,1]]};
   // 21/12/2026 (chủ dự án: mái tháng 9 sai): mảng tối X38–X30 × Y15–Y12,5 trên ảnh nền 26–30/09 là NỀN SÀN (nhìn xuyên khung, thấy chân cột trắng), KHÔNG phải tôn mái; ảnh xiên 30/09 không có tôn → bỏ bảng MAI1. Tháng 9 chưa lợp mái, chưa dựng mái trích M1.
   // khung thép mái XƯỞNG 2 khu 2 tầng X6–X1 (kèo theo trục X, cột thép tại Y3/6/9/12/15 đặt trên sàn tầng 2 cao 6 m): [X tây, X đông, Y bắc, Y nam]
-  const KT2={'0921':[[2,1,15,9]],'0923':[[3,1,15,11.5]],'0925':[[3,1,15,5]],'0926':[[6,1,15,3]]};
+  // 23/12/2026 (chủ dự án: rà mái xưởng 2 tháng 9–10, đo lại trên ảnh nền có lưới trục): xà gồ (lưới sọc trắng) chỉ ở X2–X1 từ 22/09, lan xuống Nam dần; 26/09 xà gồ X3–X1, X6–X3 mới có kèo (vệt dài sẫm); 28/09 kín X6–X1. Phần tử thứ 5 'r' = chỉ kèo, chưa xà gồ.
+  const KT2={'0921':[[2,1,15,12]],'0922':[[2,1,15,10.5]],'0923':[[2,1,15,9]],'0924':[[2,1,15,7]],'0925':[[2,1,15,6.5]],'0926':[[3,1,15,4],[6,3,15,3,'r']],'0928':[[6,1,15,3]]};
   // 22/12/2026 tháng 10: 4 hố X10 Y7/8/10/11 (còn nước tới 30/09) đã khô, lấp trên ảnh 04–08/10 → PCAP s2 = 05/10.
   // 22/12/2026 THÁNG 10 (ảnh nền thẳng đứng từng ngày, đo vùng tôn xanh theo lưới trục bằng máy, khung thép đọc tay):
   // MAI1 = tôn mái xưởng 1, chạy suốt X38–X26: [Y bắc, Y nam]; dải tôn đầu tiên quanh Y8,6 từ 05/10, lợp dần về Bắc (kín Y15 ngày 14/10) rồi về Nam (kín Y1 ngày 27/10); hộp thông gió mái X32,9–X31,7 × Y14,3–Y13,4 từ 13/10.
@@ -1621,7 +1622,7 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
   const MAI2={'1021':[[3,1,15,10.5]],'1023':[[3.3,1,15,9.4]],'1024':[[4.4,1,15,9.4]],'1025':[[5.6,1,15,9.4]],'1026':[[6,1,15,9.4]],'1028':[[6,1,15,9.4],[1.2,1,8.7,2.8]],'1029':[[6,1,15,9.4],[3,1,8.7,2.85]],'1030':[[6,1,15,9.4],[3.4,1,8.7,2.8]]};
   // KTG = khung thép mái xưởng 2 phần giữa X25–X7 (kèo theo trục X như KT2, xà gồ ngang bước ~1,5 m, đặt trên cột BTCT 9 m của COL2): dựng từ X7 về Tây, tới X24 ngày 22/10.
   const KTG={'1002':[[8,7,15,9]],'1003':[[10,7,15,7]],'1005':[[11,7,15,7]],'1007':[[11,7,15,3]],'1008':[[11,7,15,3],[13,11,15,8.5]],'1009':[[11,7,15,2.5],[15,11,13.3,8.5]],'1013':[[11,7,15,2.5],[15,11,15,6]],'1014':[[15,7,15,2.5]],
-   '1016':[[17,7,15,2.5]],'1017':[[19,7,15,2.5]],'1019':[[21,7,15,2.5]],'1021':[[23,7,15,2.5]],'1022':[[24,7,15,6],[21,7,6,2.5]],'1025':[[24,7,15,2.5]]};
+   '1016':[[15,7,15,2.5],[18,15,15,2.5,'r']],'1017':[[19,7,15,2.5]],'1019':[[21,7,15,2.5]],'1021':[[23,7,15,2.5]],'1022':[[24,7,15,6],[21,7,6,2.5]],'1025':[[24,7,15,2.5]]};
   const tbl=(T,d)=>{let r=null;Object.keys(T).sort().forEach(k=>{if(d>=k)r=T[k]});return d>='1214'?null:r};
     const COL2=[[7,9,'0802','0811'],[8,9,'0802','0811'],[9,9,'0804','0811'],[11,9,'0804','0811'],[12,9,'0804','0816'],[13,9,'0804',null],[10,9,'0818',null],[14,9,'0814',null],[15,9,'0816',null],[16,9,'0829',null],[17,9,'0828',null],
    [7,12,'0731','0811'],[8,12,'0731','0811'],[9,12,'0731','0811'],[10,12,'0816',null],[11,12,'0814',null],[12,12,'0817',null],[13,12,'0819',null],[14,12,'0819',null],[15,12,'0824',null],[16,12,'0824',null],
@@ -1724,10 +1725,16 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
       AX.filter(x=>x>=x0-1&&x<=x1+1).forEach(x=>{const [a,b]=P(x,y0),[c,e]=P(x,y1);BM.push([new THREE.Vector3(a,5.6,(b+e)/2),new THREE.Vector3(.45,.7,Math.abs(e-b))])});
       AY.filter(y=>y>=y0-1&&y<=y1+1).forEach(y=>{const [a,b]=P(x0,y),[c]=P(x1,y);BM.push([new THREE.Vector3((a+c)/2,5.6,b),new THREE.Vector3(Math.abs(c-a),.7,.45)])});
       for(let y=y0+21.1;y<y1;y+=42.22){const [a,b]=P(x0,y),[c]=P(x1,y);BM.push([new THREE.Vector3((a+c)/2,5.65,b),new THREE.Vector3(Math.abs(c-a),.5,.3)])}});
-     (z.c||[]).forEach(r=>slab(r,mSan,.25,6.0));
+     // 23/12/2026 (chủ dự án: rà mái xưởng 2 tháng 9–10): sàn BT tầng 2 màu xám đồng đều nhìn xiên như MÁI KÍN → mặt sàn dán ảnh nền ngày đó (thấy bê tông, vật tư, chân cột như ảnh thật), cạnh sàn xám đậm.
+     const mSanS=window.__mSanS||(window.__mSanS=new THREE.MeshLambertMaterial({color:0x8d8f8b}));
+     (z.c||[]).forEach(r=>{slab(r,mSanS,.25,6.0);const [x0,y0,x1,y1]=r,c=[P(x0,y0),P(x1,y0),P(x1,y1),P(x0,y1)],pv=[],uv=[];
+      for(const k of [0,3,2,0,2,1]){const [X,Z]=c[k];pv.push(X,6.13,Z);uv.push(.5+X/GW,.5-Z/GH)}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pv,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+      const m=window.__mSanT||(window.__mSanT=Object.assign(gnd.material.clone(),{stencilWrite:false,stencilFunc:THREE.AlwaysStencilFunc,side:THREE.DoubleSide})),o=new THREE.Mesh(g,m);o.receiveShadow=true;
+      o.onBeforeRender=()=>{if(m.map!==gnd.material.map)m.map=gnd.material.map};Mg.add(o)});   // vật liệu sao từ mặt đất (đã có map lúc biên dịch) + bỏ stencil hố móng; ảnh nền đổi theo ngày
      [...(z.f||[]),...(z.c||[])].forEach(([x0,y0,x1,y1])=>AX.forEach(x=>AY.forEach(y=>{if(x>=x0-1&&x<=x1+1&&y>=y0-1&&y<=y1+1){const [a,b]=P(x,y);CN.push([new THREE.Vector3(a,2.9,b),new THREE.Vector3(.5,1,.5)])}})));
      inst(bgeo,mBeam2,BM);inst(gCot2,mCol,CN)}}
-    {const K1=tbl(KT1,d);if(K1){const gx=n=>197+G.xs[38-n]*1565.44/374.5,gy=n=>282.86+(15-n)*42.22,M1=[449,497],hk=x=>9.53+.01677*(x-240.47)-.36,BR=[],PU=[],M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0);
+    {const K1=tbl(KT1,d);if(K1){const gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,M1=[449,497],hk=x=>9.53+.01677*(x-240.47)-.36,BR=[],PU=[],M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0);
      const bar=(L,x0,y0,h0,x1,y1,h1,w,t)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1),A=new THREE.Vector3(X0,h0,Z0),B=new THREE.Vector3(X1,h1,Z1),v=B.clone().sub(A),l=v.length();L.push(M4.compose(A.add(B).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(ax,v.normalize()),new THREE.Vector3(l,t,w)).clone())};
      K1.forEach(([Xa,Xb,Ya,Yb])=>{const x0=gx(Xa),x1=gx(Xb),y0=gy(Ya),y1=gy(Yb),st=[x0,x1];
       for(let Y=Math.ceil(Yb);Y<=Ya;Y++){const y=gy(Y);for(let i=0;i+1<st.length;i++)bar(BR,st[i]+.05,y,hk(st[i]+.06),st[i+1]-.05,y,hk(st[i+1]-.06),.3,.6);
@@ -1735,29 +1742,30 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
       for(let X=Xb;X<=Xa;X++){const x=gx(X);if(y1>y0+1)bar(BR,x,y0,hk(x)+.1,x,y1,hk(x)+.1,.25,.5)}   // dầm dọc tại mỗi trục X (thanh trắng đậm chạy theo phương Y trên ảnh thẳng đứng 30/09)
       if(y1>y0+1)for(let x=x0+3;x<x1-1;x+=6.27)bar(PU,x,y0,hk(x)+.35,x,y1,hk(x)+.35,.12,.2)});
      [[BR,mKt1],[PU,mKt1]].forEach(([L,m])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,m,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=true;Mg.add(im)})}}   // khung thép mái xưởng 1 (KT1)
-    {const K2=tbl(KT2,d);if(K2){const gx=n=>197+G.xs[38-n]*1565.44/374.5,gy=n=>282.86+(15-n)*42.22,RY=539.4,h2=y=>{const v=(y-282.86)/4.2204;return Math.min(8.44+.07*v,16.95-.07*v)-.36},BR=[],PU=[],CO=[],M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0);
+    {const K2=tbl(KT2,d);if(K2){const gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,RY=539.4,h2=y=>{const v=(y-282.86)/4.2204;return Math.min(8.44+.07*v,16.95-.07*v)-.36},BR=[],PU=[],CO=[],M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0);
      const bar=(L,x0,y0,h0,x1,y1,h1,w,t)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1),A=new THREE.Vector3(X0,h0,Z0),B=new THREE.Vector3(X1,h1,Z1),v=B.clone().sub(A),l=v.length();L.push(M4.compose(A.add(B).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(ax,v.normalize()),new THREE.Vector3(l,t,w)).clone())};
-     K2.forEach(([Xa,Xb,Ya,Yb])=>{const x0=gx(Xa),x1=gx(Xb),y0=gy(Ya),y1=gy(Yb),st=[y0,RY,y1].filter(v=>v>=y0&&v<=y1);
+     K2.forEach(([Xa,Xb,Ya,Yb,r])=>{const x0=gx(Xa),x1=gx(Xb),y0=gy(Ya),y1=gy(Yb),st=[y0,RY,y1].filter(v=>v>=y0&&v<=y1);
       for(let X=Xb;X<=Xa;X++){const x=gx(X);for(let i=0;i+1<st.length;i++)bar(BR,x,st[i]+.05,h2(st[i]+.06),x,st[i+1]-.05,h2(st[i+1]-.06),.3,.6);
        [3,6,9,12,15].forEach(Y=>{if(Y<=Ya&&Y>=Yb){const y=gy(Y);bar(CO,x,y,6.05,x,y+.001,h2(y),.4,.4)}})}   // cột thép trên sàn tầng 2
-      if(x1>x0+1)for(let y=y0+3;y<y1-1;y+=6.27)bar(PU,x0,y,h2(y)+.35,x1,y,h2(y)+.35,.12,.2)});
-     [BR,PU,CO].forEach(L=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,mKt1,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=true;Mg.add(im)})}}   // khung thép mái xưởng 2 khu 2 tầng (KT2)
-    {const M1=tbl(MAI1,d),M2=tbl(MAI2,d),KG=tbl(KTG,d);if(M1||M2||KG){const gx=n=>197+G.xs[38-n]*1565.44/374.5,gy=n=>282.86+(15-n)*42.22,RY=539.4,h2=y=>{const v=(y-282.86)/4.2204;return Math.min(8.44+.07*v,16.95-.07*v)-.36},hk=x=>9.53+.01677*(x-240.47)-.36,
+      if(!r&&x1>x0+1)for(let y=y0+3;y<y1-1;y+=6.27)bar(PU,x0,y,h2(y)+.35,x1,y,h2(y)+.35,.07,.14)});
+     const mPu=window.__mPu||(window.__mPu=new THREE.MeshLambertMaterial({color:0x8f989f}));   // 23/12/2026: xà gồ mảnh + xám (trắng dày nhìn xiên thành mảng như mái kín)
+     [[BR,mKt1],[PU,mPu],[CO,mKt1]].forEach(([L,mm])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,mm,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=true;Mg.add(im)})}}   // khung thép mái xưởng 2 khu 2 tầng (KT2)
+    {const M1=tbl(MAI1,d),M2=tbl(MAI2,d),KG=tbl(KTG,d);if(M1||M2||KG){const gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,RY=539.4,h2=y=>{const v=(y-282.86)/4.2204;return Math.min(8.44+.07*v,16.95-.07*v)-.36},hk=x=>9.53+.01677*(x-240.47)-.36,
       hg=y=>h2(y)+.95,TO=[],BR=[],PU=[],CO=[],VB=[],M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0);   // 22/12/2026 tháng 10: tôn mái xưởng 1 (MAI1), tôn khu 2 tầng (MAI2), khung thép giữa xưởng 2 (KTG)
      const bar=(L,x0,y0,h0,x1,y1,h1,w,t)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1),A=new THREE.Vector3(X0,h0,Z0),B=new THREE.Vector3(X1,h1,Z1),v=B.clone().sub(A),l=v.length();L.push(M4.compose(A.add(B).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(ax,v.normalize()),new THREE.Vector3(l,t,w)).clone())};
      const segY=(y0,y1,f)=>[y0,RY,y1].filter(v=>v>=y0&&v<=y1).reduce((a,v,i,A)=>{if(i)f(A[i-1],v);return a},0);
      (M1||[]).forEach(([Ya,Yb])=>{const x0=gx(38)-1,x1=gx(26)+1,y0=gy(Math.min(15,Ya))-(Ya>=15?3:0),y1=gy(Math.max(1,Yb))+(Yb<=1?3:0);bar(TO,x0,(y0+y1)/2,hk(x0)+.5,x1,(y0+y1)/2,hk(x1)+.5,(y1-y0)*.23689,.08)});
      if(M1&&d>='1013'){const xa=gx(32.9),xb=gx(31.7),ya=gy(14.3),yb=gy(13.4);bar(VB,xa,(ya+yb)/2,hk((xa+xb)/2)+1.1,xb,(ya+yb)/2,hk((xa+xb)/2)+1.1,(yb-ya)*.23689,1.2)}
      (M2||[]).forEach(([Xa,Xb,Ya,Yb])=>{const x0=gx(Xa),x1=gx(Xb)+(Xb<=1?1.5:0),w=(x1-x0)*.23923;segY(gy(Ya)-(Ya>=15?3:0),gy(Yb),(a,b)=>bar(TO,(x0+x1)/2,a,h2(a)+.5,(x0+x1)/2,b,h2(b)+.5,w,.08))});
-     (KG||[]).forEach(([Xa,Xb,Ya,Yb])=>{const x0=gx(Xa),x1=gx(Xb),y0=gy(Ya),y1=gy(Yb);
+     (KG||[]).forEach(([Xa,Xb,Ya,Yb,r])=>{const x0=gx(Xa),x1=gx(Xb),y0=gy(Ya),y1=gy(Yb);
       for(let X=Math.ceil(Xb);X<=Xa;X++){const x=gx(X);segY(y0,y1,(a,b)=>bar(BR,x,a+.05,hg(a+.06),x,b-.05,hg(b-.06),.3,.6));if(Yb<=3){const y=gy(3);bar(CO,x,y,0,x,y+.001,hg(y),.4,.4)}}   // kèo theo trục X; cột thép hàng Y3
-      if(x1>x0+1)for(let y=y0+3;y<y1-1;y+=6.27)bar(PU,x0,y,hg(y)+.35,x1,y,hg(y)+.35,.12,.2)});
+      if(!r&&x1>x0+1)for(let y=y0+3;y<y1-1;y+=6.27)bar(PU,x0,y,hg(y)+.35,x1,y,hg(y)+.35,.07,.14)});
      const mTon=window.__mTon||(window.__mTon=new THREE.MeshLambertMaterial({color:0x1f6fc4}));
-     [[TO,mTon],[BR,mKt1],[PU,mKt1],[CO,mKt1],[VB,mKt1]].forEach(([L,m])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,m,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=im.receiveShadow=true;Mg.add(im)})}}
+     [[TO,mTon],[BR,mKt1],[PU,window.__mPu||(window.__mPu=new THREE.MeshLambertMaterial({color:0x8f989f}))],[CO,mKt1],[VB,mKt1]].forEach(([L,m])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,m,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=im.receiveShadow=true;Mg.add(im)})}}
     // 21/12/2026 (tháng 9, đọc ảnh nền thẳng đứng từng ngày): xưởng 2 — dầm thép dọc các hàng cột Y15/Y12/Y9/Y6 từ X25 tới X7 (vệt dài thấy từ 26/09, cao ~8,5 m), cột thép X25–X18 trên các hàng đó;
     //  (dầm sẫm màu có bóng đổ, đỉnh cột sáng tại nút trục; ảnh điện thoại 22/09 thấy cột BTCT cao + tháp giáo ở các hàng X18–X25); dải X25–X24 dựng giàn giáo từ 24/09. Nhà nghỉ + ăn ca (px 1850–1919 × 327–494): dầm móng 05/09 → nền 10/09 → giáo + cột tầng 1 19/09 → cốp pha sàn tầng 2 22/09 → giáo tầng 2 24/09.
     //  Nhà xe (px 1832–1934 × 590–755): dầm móng 10/09 → nền BT nửa Nam 24/09, kín 26/09 → khung thép + mái tôn nửa Bắc 28/09, kín 30/09.
-    if(d<'1214'){const M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0),gx=n=>197+G.xs[38-n]*1565.44/374.5,gy=n=>282.86+(15-n)*42.22,BB=[],CB=[],RF=[],DB=[];
+    if(d<'1214'){const M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0),gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,BB=[],CB=[],RF=[],DB=[];
      const bar=(L,x0,y0,h0,x1,y1,h1,w,t)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1),A=new THREE.Vector3(X0,h0,Z0),B=new THREE.Vector3(X1,h1,Z1),v=B.clone().sub(A),l=v.length();L.push(M4.compose(A.add(B).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(ax,v.normalize()),new THREE.Vector3(l,t,w)).clone())};
      const box=(L,x0,y0,x1,y1,b,h)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1);L.push(M4.compose(new THREE.Vector3((X0+X1)/2,b+h/2,(Z0+Z1)/2),q,new THREE.Vector3(Math.abs(X1-X0),h,Math.abs(Z1-Z0))).clone())};
      const grid=(L,x0,y0,x1,y1,nx,ny,b,h,w)=>{for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx;bar(L,x,y0,b+h/2,x,y1,b+h/2,w,h)}for(let j=0;j<=ny;j++){const y=y0+(y1-y0)*j/ny;bar(L,x0,y,b+h/2,x1,y,b+h/2,w,h)}};
