@@ -1795,7 +1795,7 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
    if(D>='0625'){// mái sảnh Bắc (x 979–1023 × y 901,5–911,7): mái tôn xanh nhạt dốc ra ngoài 3,1 → 2,8 m, cột thép hộp + giá đỡ chéo; lối đi bê tông + bậc tam cấp
     corrRoof(G,Q(1023.4,901.3),Q(978.6,901.3),2.8,Q(1023.4,911.7),Q(978.6,911.7),3.1,mRoofL);
     for(const x of [979.5,990,1001,1012,1022.5]){bx(G,x-.4,901.8,x+.4,902.6,0,2.8,mSteel);const [px,pz]=Q(x,911.7),br=new THREE.Mesh(bgeo,mSteel);br.scale.set(.08,.08,1.4);br.position.set(px,2.6,pz-.6);br.rotation.x=-.55;G.add(br)}
-    bx(G,978.6,901.3,1023.4,902,2.75,.12,mTrim);bx(G,980,902,1022,911.7,0,.18,mSlab);bx(G,997,878,1005,902,0,.1,mSlab);bx(G,998,902,1004,904,0,.3,mSlab);
+    bx(G,978.6,901.3,1023.4,902,2.75,.12,mTrim);bx(G,980,902,1022,911.7,0,.18,mSlab);bx(G,997,864,1005,902,0,.1,mSlab);/* 22/12/2026 (chủ dự án: BĐH chưa khớp đường): lối đi bê tông kéo tới mép đường nội bộ y≈864 (đo trên ảnh nền mọi mốc 05/05–30/09) */bx(G,998,902,1004,904,0,.3,mSlab);
     // cờ Tổ quốc trên mép mái sảnh
     const [fx,fz]=Q(1001,902.5),pole=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,2.6,6),mSteel);pole.position.set(fx,4.1,fz);G.add(pole);plane(G,flagT,1.2,.8,fx+.62,4.95,fz,0);
     // mái phụ xanh ngọc sát rào Nam (x 991,8–1025,5 × y 970–977,7) + phần xanh dương (x 1025,5–1033)
@@ -1819,7 +1819,7 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
   };
   ['0622','0623','0625','0702','0704','0705','0706','0711','0713','0714','0715','0716','0717','0718','0719','0720','0721','0722','0723','0724','0725','0726','0727','0728','0729','0730','0731',
    '0801','0802','0803','0804','0805','0806','0807','0808','0809','0810','0811','0812','0813','0814','0815','0816','0817','0818','0819','0820','0824','0825','0826','0827','0828','0829','0830','0831','0901','0903','0904','0905','0906','0907','0908','0909','0910','0911','0912','0915','0917','0918','0919','0920','0921','0922','0923','0924','0925','0926','0928','0929','0930'].forEach(d=>{if(DATES[d]&&DATES[d].m){const g=new THREE.Group();g.name='bdh_'+d;build(g,d);DATES[d].m.add(g)}});
-  {const g=new THREE.Group();g.name='bdh_1214';build(g,'1214');blds.add(g)}
+  {const g=new THREE.Group();g.name='bdh_1214';build(g,'1214');g.position.x=-10*SX;blds.add(g)}   // 22/12/2026: ảnh nền 14/12 ở khu BĐH lệch Tây ~10 px (lối đi x 990,5, mép mái Đông 1019,9 so với 1001/1029,9 ở mọi mốc khác) → dời mô hình theo ảnh
   // ===== 20/12/2026 (chủ dự án): khu BĐH THÁNG 4–6 dựng chi tiết theo ngày (trước khi có khối văn phòng 22/06) — px ảnh nền (Q), đo trên ảnh thẳng đứng từng mốc + ảnh xiên
   // Anh_4 (10/04), DJI_0084 (14/04), DJI_0097 (15/04), DJI_0142 (18/04), DJI_0314 (29/04), DJI_0682 (15/05), DJI_0871 (19/05), DJI_0952 (24/05), DJI_0248 (11/06), DJI_0374 (18/06) — DJI Mini 3 (FC3682).
   // Mốc: 07–15/04 container cũ mái tôn gỉ (x 1016–1027 × y 909–941) + container 20 ft xám nằm phía Tây (x 920–945 × y 943–955, tới 14/04); 14/04 dựng khung thép;
@@ -1851,6 +1851,7 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
     const x0=978,x1=991,y0=907,y1=970;wallP(G,x0,y0,x0,y1,0,2.8,tBlue,corB);wallP(G,x1,y1,x1,y0,0,2.8,tWhite,corB);wallP(G,x0,y1,x1,y1,0,2.8,tWhite,corB);wallP(G,x1,y0,x0,y0,0,2.8,tWhite,corB);
     flatRoof(G,x0,y0,x1,y1,3.0,2.85,mWhiteR,.2);const [ex]=Q(x1,0);for(const y of [918,934,952]){const [,z]=Q(0,y);plane(G,doorS,.9,2.0,ex+.03,1.0,z,Math.PI/2);plane(G,winT,1.2,.9,ex+.03,1.75,z+1.6,Math.PI/2)}
     walls4(G,1016,944,1027,968,0,2.6,tBlue,corB);flatRoof(G,1016,944,1027,968,2.7,2.65,mRoofB,.1);const [cx,cz]=Q(1021.5,968);plane(G,doorS,.9,2.0,cx,1.0,cz+.03,0)}
+   if(d>='0505')bx(G,998.5,864,1006.5,905,0,.1,mSlab);   // 22/12/2026: lối đi bê tông từ đường nội bộ (y≈864) tới sân trước nhà, có trên ảnh nền từ 05/05
    if(d>='0618'){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.9,20),MM(0x9b7a52));const [x,z]=Q(948,965);sp.position.set(x,.45,z);sp.castShadow=true;G.add(sp)}   // cuộn cáp gỗ
   };
   Object.keys(DATES).filter(d=>/^\d{4}$/.test(d)&&d<'0622'&&DATES[d].m).forEach(d=>{const g=new THREE.Group();g.name='bdh_'+d;buildSom(g,d);DATES[d].m.add(g)});
