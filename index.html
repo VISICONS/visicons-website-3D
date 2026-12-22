@@ -129,12 +129,12 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 </div><div class="sec">Lớp hiển thị</div><div class="btns">
 <button id="bBld" class="on" title="Ẩn/hiện đồng loạt mọi khối 3D, cả trong công trường (nhà xưởng, lán trại, máy móc, móng cọc, cột… theo mốc đang chọn) và ngoài hàng rào (nhà máy XGIMI, nhà dân phía Bắc)">Mô hình khối</button>
 <button id="bTag" class="on">Tên hạng mục</button>
-<button id="bRoad" class="on">Đường, cổng</button>
+<button id="bRoad" class="on">Đường, cổng, rào</button>
 <button id="bDsg">Bản thiết kế</button>
 <button id="bMep" title="Lớp cơ điện (MEP) từ DWG: ống gió, nước lạnh và nước ngưng điều hoà, ống gas, thiết bị điều hoà – thông gió (nhà xưởng + VP tầng 1, 2), thiết bị xử lý khí thải. Cao độ treo là ước lượng">Cơ điện</button>
 <button id="bKc" title="Lớp bản vẽ kết cấu móng và nền tầng 1 (2026.10.21, S-01-FO) đặt đúng lưới trục: đài móng biên, cổ cột, giằng/dầm móng, đài nền, hố móng máy, mương, pit">Kết cấu móng</button>
 <button id="bKt" title="Lớp bản vẽ kiến trúc/shop xây đặt đúng lưới trục: tường xây tầng 1, tầng 2 (shop 2026.12.10), ranh lát nền tầng 1 (MB lát gạch v2), mặt bằng nhà ăn + nghỉ ca và nhà bảo vệ">Kiến trúc</button><button id="bShd" class="on" title="Bật/tắt bóng đổ của các mô hình 3D (nhớ lựa chọn)">Đổ bóng: bật</button><button id="bShdDir" title="Hướng nắng chiếu: theo hướng xoay camera (nắng chiếu từ sau lưng, chếch trái người xem; bóng ngả ra xa) hoặc cố định theo nắng trên ảnh flycam">Hướng bóng: theo camera</button>
-</div><details class="isel" id="selT"><summary>Chọn / bỏ chọn từng tên hạng mục</summary><div class="ilist"></div></details><details class="isel" id="selR"><summary>Chọn / bỏ chọn từng đường, cổng</summary><div class="ilist"></div></details><div class="sec">Khám phá</div><div class="btns">
+</div><details class="isel" id="selT"><summary>Chọn / bỏ chọn từng tên hạng mục</summary><div class="ilist"></div></details><details class="isel" id="selR"><summary>Chọn / bỏ chọn từng đường, cổng, đoạn rào</summary><div class="ilist"></div></details><div class="sec">Khám phá</div><div class="btns">
 <button id="bIn">Xem bên trong</button>
 <button id="bIn1">Vào xưởng 1</button>
 <button id="bIn2">Vào xưởng 2</button>
@@ -220,6 +220,7 @@ body.clean .card,body.clean #fab,body.clean #tools,body.clean #pad{display:none!
 <li><b>Trạm cân:</b> đào đất 20/11, hố thu và đài móng 26/11–2/12, đáy 6/12–15/12, Beka cơ khí 16/12–22/12, vách 23/12–29/12.</li>
 <li><b>Nhà nghỉ + ăn ca bên trong</b> (DWG lát nền 11/12): tầng 1 phòng ăn lát PGB-6611 600×600, bếp và rửa bát TSMT-601 600×600, WC-01 KR-308 300×300; tầng 2–3 phòng nghỉ sàn gỗ giả PRIMER 54004 150×800, hành lang TSMT-601, WC phòng lát KR 3655 300×600 và ốp KTCE 3605 300×600 (WC ĐH 01 × 9, WC ĐH 02 × 16).</li>
 <li><b>Đường nội bộ</b> (bản vẽ A-MA-05 "Kế hoạch thi công hạ tầng" V1, 15/12/2026, tô màu trên mô hình, trạng thái tới 21/12/2026): <span style="color:#8a8a80">■</span> đã đổ bê tông: tuyến 1, 2, 3, 3.1, 4 (17/12), 5 (18/12, biên bản họp), 5.1 (20/12 theo kế hoạch); <span style="color:#e0892e">■</span> đang làm: tuyến 4.1, 7.1, 7.2, tuyến cổng; <span style="color:#d8b520">■</span> chưa làm: tuyến 7.3, 6. Biên bản họp 14/12: CĐT yêu cầu đổ bê tông xong TOÀN BỘ các tuyến trước 31/12/2026 (kế hoạch V1 còn tuyến 7.3 ngày 15/01 và tuyến 6 ngày 25/01/2027).<table class="rdt"><tr><th>Tuyến</th><th>Đào đất</th><th>Đá 4×6</th><th>Đá 0×4</th><th>Thép, cốp pha</th><th>Đổ BT</th></tr><tr><td>4</td><td>30/11–02/12</td><td>02–05/12</td><td>06–10/12</td><td>10–15/12</td><td><b>17/12</b></td></tr><tr><td>4.1</td><td>18–21/12</td><td>21–23/12</td><td>23–24/12</td><td>24–26/12</td><td><b>27/12</b></td></tr><tr><td>5</td><td>09–13/12</td><td>10–13/12</td><td>12–14/12</td><td>14–17/12</td><td><b>18/12</b></td></tr><tr><td>5.1</td><td>09–13/12</td><td>10–15/12</td><td>13–16/12</td><td>15–19/12</td><td><b>20/12</b></td></tr><tr><td>6</td><td>07–12/01</td><td>10–16/01</td><td>14–18/01</td><td>19–24/01</td><td><b>25/01/2027</b></td></tr><tr><td>7.1</td><td>16–22/12</td><td>18–24/12</td><td>24–25/12</td><td>25–28/12</td><td><b>29/12</b></td></tr><tr><td>7.2</td><td>18–24/12</td><td>20–25/12</td><td>24–26/12</td><td>27–30/12</td><td><b>31/12</b></td></tr><tr><td>7.3</td><td>31/12–06/01</td><td>03–08/01</td><td>07–10/01</td><td>10–14/01</td><td><b>15/01/2027</b></td></tr><tr><td>cổng</td><td>15–17/12</td><td>18–19/12</td><td>20–21/12</td><td>22–28/12 (thép, cốp pha, BT)</td><td><b>22–28/12</b></td></tr></table></li>
+<li><b>Hàng rào</b> (bản vẽ A-MA-01 "Kế hoạch thi công hàng rào" 20/12/2026, tô dải màu dọc rào trên mô hình, bật/tắt cùng nút "Đường, cổng, rào", trạng thái tới 22/12/2026 theo kế hoạch): 9 đoạn tuyến ở rào phía Tây, phía Nam và góc Đông Nam (rào phía Bắc và phần Bắc rào phía Đông không có trong kế hoạch này). <span style="color:#e0892e">■</span> đang làm: đoạn 02, 01'; <span style="color:#d8b520">■</span> chưa làm: các đoạn còn lại. Hoàn thiện: lắp dựng tường rào 05/01–25/01/2027, sơn bả 10/01–31/01/2027.<table class="rdt"><tr><th>Đoạn</th><th>Vị trí</th><th>Thi công kết cấu</th></tr><tr><td>01</td><td>rào Tây, phía Bắc</td><td>15/01–30/01/2027</td></tr><tr><td>02</td><td>rào Tây, giữa</td><td><b>19/12–28/12</b></td></tr><tr><td>03</td><td>rào Tây, phía Nam</td><td>29/12–05/01/2027</td></tr><tr><td>04</td><td>rào Nam, đầu Tây</td><td>06/01–13/01/2027</td></tr><tr><td>05</td><td>rào Nam</td><td>14/01–20/01/2027</td></tr><tr><td>04'</td><td>rào Nam, giữa</td><td>15/01–21/01/2027</td></tr><tr><td>03'</td><td>rào Nam</td><td>07/01–14/01/2027</td></tr><tr><td>02'</td><td>rào Nam, sát cổng chính</td><td>31/12–06/01/2027</td></tr><tr><td>01'</td><td>góc Đông Nam (sau cổng xe máy)</td><td><b>22/12–30/12</b></td></tr></table></li>
 <li><b>Cổng chính:</b> tường biển tên 12,3 m, cổng trượt 10,5 m, nhà bảo vệ 9,3 m, cổng xe máy 2,5 m + 2,9 m (tổng 38,7 m); lắp cổng 26/12–06/01/2027, trên mô hình vẽ mờ.</li>
 <li><b>Bên trong (bấm "Xem bên trong" hoặc lăn chuột vào mái):</b> dùng được ở MỌI ngày (ngày trước 14/12: đi trong công trường thấy cột, sàn, giàn giáo, hố đúng ngày đó); cột thép, kèo, xà gồ theo lưới trục; sàn nền xưởng 1 đã đổ 3/11–1/12, phần giữa X38–X30 còn lại; sàn nền xưởng 2 đã đổ X25–X7 (1/11–8/12), X7–X1 chưa đổ; ray xưởng 2 đổ BT đáy ray 29/11–15/12, ray 3 ngày 20/12; móng máy combine xưởng 1 đổ BT lần 3 ngày 11/12; văn phòng 2 tầng X8–X1; khe lún trục X10.</li>
 <li><b>Lắp dựng cửa (KH 30/11):</b> xưởng 1 xong (27/11–12/12); X24–X25 đến 18/12; trục Y15 xưởng 2 18/12–28/12; trục X1 29/12–12/01; trục Y3 30/12–15/01; khu văn phòng 08/01–20/01/2027.</li>
@@ -698,6 +699,24 @@ C14=false;   // tuyến đường ống/đường nội bộ: toạ độ theo b
  road('Tuyến 5.1',782,103,1170,127,'xong','BT 20/12 (theo kế hoạch)');
  road('Tuyến 6',1138,130,1172,462,'chua','đào 07–12/01, BT 25/01/2027');
  road('Tuyến cổng',1100,512,1210,548,'dang','cấp phối xong 21/12, thép + BT 22–28/12');
+ // 22/12/2026: KẾ HOẠCH THI CÔNG HÀNG RÀO (bản vẽ A-MA-01, 20/12/2026, chủ dự án gửi): 9 đoạn tuyến rào Tây + Nam + góc Đông Nam, tô dải màu theo trạng thái
+ // toạ độ đo trên PDF (110 dpi): rào Tây x 126,5, rào Đông x 1555, rào Bắc y 160, rào Nam y 691,8 ↔ khung rào A-MA-02 px 30–2003 × 228–975 (mx=30+(x−126,5)·1,381; my=228+(y−160)·1,405)
+ // trạng thái tính tới 22/12/2026 theo kế hoạch (chưa có ảnh flycam sau 14/12); hoàn thiện: lắp dựng tường rào 05–25/01/2027, sơn bả 10–31/01/2027
+ const rao=(n,L,st,lbl,lx,ly)=>{const [c,o]=ST[st];const mm=new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:Math.max(o,.6),depthWrite:false});
+  for(let k=1;k<L.length;k++){const a=P(...L[k-1]),b=P(...L[k]),len=Math.hypot(b[0]-a[0],b[1]-a[1]);const m=new THREE.Mesh(bgeo,mm);
+   m.scale.set(len+.6,.18,1.8);m.position.set((a[0]+b[0])/2,.1,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);infra.add(reg('r:'+n,m))}
+  const [t,w,h]=tagTex(n,lbl,st=='xong'?'rgba(60,70,80,.88)':st=='dang'?'rgba(170,80,20,.9)':'rgba(150,120,10,.9)');
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(w*.07,h*.07,1);s.userData.base=[w*.07,h*.07];s.center.set(.5,0);
+  const [x,z]=P(lx,ly);s.position.set(x,4,z);s.renderOrder=5;infra.add(reg('r:'+n,s))};
+ rao('Rào đoạn 01',[[80.1,240.1],[37.5,292.6],[30,313.7],[30,498]],'chua','kết cấu 15–30/01/2027',95,400);
+ rao('Rào đoạn 02',[[30,498],[30,768]],'dang','kết cấu 19–28/12',95,633);
+ rao('Rào đoạn 03',[[30,768],[30,945.4],[59.3,975]],'chua','kết cấu 29/12–05/01/2027',95,870);
+ rao('Rào đoạn 04',[[59.3,975],[404,975]],'chua','kết cấu 06–13/01/2027',232,950);
+ rao('Rào đoạn 05',[[404,975],[757,975]],'chua','kết cấu 14–20/01/2027',580,950);
+ rao("Rào đoạn 04'",[[757,975],[1110,975]],'chua','kết cấu 15–21/01/2027',934,950);
+ rao("Rào đoạn 03'",[[1110,975],[1461,975]],'chua','kết cấu 07–14/01/2027',1286,950);
+ rao("Rào đoạn 02'",[[1461,975],[1727,975]],'chua','kết cấu 31/12–06/01/2027',1594,950);
+ rao("Rào đoạn 01'",[[1900,975],[1973.7,975],[2003,945.6],[2003,780]],'dang','kết cấu 22–30/12',1975,995);
  // 21/12/2026: cập nhật theo bản vẽ A-MA-05 "Kế hoạch thi công hạ tầng" V1 (15/12/2026): tách tuyến 5 / 5.1 (nửa Tây / nửa Đông rìa Bắc), thêm tuyến 7.3 (dải Nam ngoài cùng); trạng thái tính tới 21/12/2026 theo kế hoạch + biên bản họp
  // cổng chính: tường biển tên 12,3 m + cổng trượt 10,5 m, nhà bảo vệ 9,3 m, cổng xe máy 2,5 m + 2,9 m (tổng 38,7 m); lắp cổng 26/12–06/01/2027
  const GY=917,ghost=(c,o)=>new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:o});
