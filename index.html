@@ -2500,7 +2500,10 @@ function htBuild(){htBuilt=true;const D=window.DESIGN||{B:[],F:{green:[],road:[]
  // 24/12/2026 lần 4 (chủ dự án: "đường nội bộ hiển thị sai", "xem cả khu vực cây cối"): sân trước văn phòng → cổng theo ảnh phối cảnh 1, 6, 7, 20 là SÂN BÊ TÔNG LIỀN từ sảnh tới cổng;
  // bỏ 2 thảm cỏ chữ U của TMB CTN V3 (1498–1674, 1726–1791 × …–971), thay bằng: dải cỏ sát mặt Nam văn phòng (có cây), thảm cỏ góc Đông Nam văn phòng chạy lên mặt Đông, dải cỏ sát rào Nam, bồn cọ cạnh tường biển tên
  const GR=(D.F.green||[]).filter(f=>{const o=f.o||f,xs=o.map(p=>p[0]),ys=o.map(p=>p[1]);return !(Math.min(...xs)>1490&&Math.max(...xs)<1800&&Math.max(...ys)>960)})
-  .map(f=>f.o&&f.o.length>400?{o:f.o.filter(([x,y])=>!(x>1669.5&&x<1729.5&&y>845&&y<926)),h:f.h}:f)   // bỏ lối xe chữ U + 2 dải cỏ nhọn giữa sân (TMB V3), thay bằng sân bê tông
+  .map(f=>{if(!(f.o&&f.o.length>400))return f;let o=f.o.filter(([x,y])=>!(x>1669.5&&x<1729.5&&y>845&&y<926));
+   // sân bãi góc Tây Nam xưởng 1 (ảnh phối cảnh 3 — lần 7): sân bê tông liền từ mái che ra tới dải cỏ sát rào; thảm cỏ phía Tây sân bo tròn góc Đông Nam, bỏ ô cỏ vuông + cung tròn giữa sân
+   const i1=o.findIndex(([x,y])=>Math.abs(x-120.9)<.2&&Math.abs(y-841.4)<.2);let i2=-1;o.forEach(([x,y],k)=>{if(Math.abs(x-70.7)<.2&&Math.abs(y-788.3)<.2)i2=k});
+   if(i1>0&&i2>i1)o=o.slice(0,i1).concat([[62,942.7],[62,875],[63.5,870.5],[67,867],[72,865.5],[87,865.5],[90.6,863],[92,858],[92,788.3]],o.slice(i2+1));return {o,h:f.h}})   // bỏ lối xe chữ U + 2 dải cỏ nhọn giữa sân (TMB V3), thay bằng sân bê tông
   .concat([[[1498,795],[1636,795],[1636,821],[1498,821]],[[1768,661],[1791,661],[1791,832],[1712,832],[1712,796],[1768,796]],[[1605,952],[1688,952],[1688,975],[1605,975]],
    Array.from({length:24},(_,k)=>[1718+26*Math.cos(k/24*6.2832),953+17*Math.sin(k/24*6.2832)])].map(o=>({o,h:[]})));
  const mkT=(w,h,f,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
@@ -2512,6 +2515,9 @@ function htBuild(){htBuilt=true;const D=window.DESIGN||{B:[],F:{green:[],road:[]
   const SITE=[[59.3,975],[30,945.4],[30,313.7],[37.5,292.6],[80.1,240.1],[105.7,228],[1973.8,228],[2003,257.5],[2003,945.6],[1973.7,975]];   // tuyến rào thật (RAO2D)
   {const st=(w,c,dash)=>{q.save();q.beginPath();path(SITE);q.lineJoin='round';q.lineWidth=2*w/SX*K;q.strokeStyle=c;q.setLineDash(dash||[]);q.stroke();q.restore()};   // đường KCN quanh lô (ảnh phối cảnh; vị trí theo ảnh 14/12 — sửa 24/12 lần 4): vỉa hè 3,2 m + mặt đường 2 làn ~8 m + vỉa hè ngoài
    st(14.5,'#d8d9d6');st(12.6,'#bfbdb6');st(12,'#55595d');st(11.6,'#e8e8e4');st(11.45,'#55595d');st(7.85,'#efefe9',[3/SX*K,3/SX*K]);st(7.7,'#55595d');st(3.9,'#e8e8e4');st(3.75,'#55595d');st(3.2,'#bfbdb6');
+   // đường KCN phía Tây chạy tiếp xuống Nam qua góc Tây Nam (ngã ba, ảnh phối cảnh 3 + ảnh 14/12 — lần 7): chỉ vẽ nửa phía Tây của trục x 30, vỉa hè bắt đầu sau mép đường Nam
+   {q.save();q.beginPath();q.rect(0,0,30*K,2304);q.clip();const ex=(w,c,y0,dash)=>{q.save();q.beginPath();q.moveTo(30*K,y0*K);q.lineTo(30*K,1130*K);q.lineWidth=2*w/SX*K;q.strokeStyle=c;q.setLineDash(dash||[]);q.stroke();q.restore()};
+    ex(14.5,'#d8d9d6',1036);ex(12.6,'#bfbdb6',1036);ex(12,'#55595d',985);ex(11.6,'#e8e8e4',1036);ex(11.45,'#55595d',985);ex(7.85,'#efefe9',1036,[3/SX*K,3/SX*K]);ex(7.7,'#55595d',985);ex(3.9,'#e8e8e4',1036);ex(3.75,'#55595d',985);ex(3.2,'#bfbdb6',1036);q.restore()}
    q.save();q.beginPath();path(SITE);q.lineWidth=2*3.2/SX*K;q.strokeStyle='rgba(120,110,100,.25)';q.setLineDash([2,10]);q.stroke();q.restore()}
   q.beginPath();path(SITE);q.fillStyle='#c9cbc6';q.fill();q.save();q.beginPath();path(SITE);q.clip();
   q.strokeStyle='rgba(60,60,60,.10)';q.lineWidth=1.2;for(let x=0;x<4096;x+=6/SX*K){q.beginPath();q.moveTo(x,0);q.lineTo(x,2304);q.stroke()}for(let y=0;y<2304;y+=6/SY*K){q.beginPath();q.moveTo(0,y);q.lineTo(4096,y);q.stroke()}
@@ -2779,8 +2785,8 @@ function htBuild(){htBuilt=true;const D=window.DESIGN||{B:[],F:{green:[],road:[]
   const [Xa,Za]=HQ(2003,200),[,Zb]=HQ(2003,1000),L=Zb-Za;t.repeat.set(1,L/6);const m=new THREE.Mesh(new THREE.PlaneGeometry(W,L),ML({map:t}));m.rotation.x=-Math.PI/2;m.position.set(Xa+W/2,.04,(Za+Zb)/2);m.receiveShadow=true;m.userData.noE=1;htG.add(m)}
  // --- mái che thép mặt Tây xưởng 1 (ảnh phối cảnh 3, 4 — 24/12/2026 lần 6, chủ dự án: "đoạn đường đằng sau xưởng 1 sai"): 2 mái tôn xanh đua ra trên đường nội bộ phía Tây,
  //     đầu Nam (y 812–872, trước sân bãi Tây Nam) và đầu Bắc (y 306–362), vươn 8 m (x 163–196), cao 5,6 m, cột thép ngoài + dầm; dải cỏ sát tường chỉ có bụi cây ---
- {const mR=ML({color:0x6a9fd8}),mF=ML({color:0x3f74b8}),mC=MP0({color:0x8a939b});[[812,872],[306,362]].forEach(([a,b])=>{const xa=163,xb=196;
-   const [X0,Z0]=HQ(xa,a),[X1,Z1]=HQ(xb,b),r=new THREE.Mesh(new THREE.BoxGeometry(X1-X0,.18,Z1-Z0),mR);r.position.set((X0+X1)/2,5.75,(Z0+Z1)/2);r.rotation.z=-.06;r.castShadow=r.receiveShadow=true;htG.add(r);
+ {const mR=ML({color:0x4f86c6}),mF=ML({color:0x3a6cae}),mC=MP0({color:0x8a939b});[[810,872,154],[306,362,163]].forEach(([a,b,xa])=>{const xb=196;
+   const [X0,Z0]=HQ(xa,a),[X1,Z1]=HQ(xb,b),r=new THREE.Mesh(new THREE.BoxGeometry(X1-X0,.18,Z1-Z0),mR);r.position.set((X0+X1)/2,5.75,(Z0+Z1)/2);r.rotation.z=.06;r.castShadow=r.receiveShadow=true;htG.add(r);
    box(xa-.3/SX,a,xa,b,5.25,5.75,mF);box(xa,a,xb,a+.3/SY,5.4,5.7,mF);box(xa,b-.3/SY,xb,b,5.4,5.7,mF);
    for(let k=0;k<=3;k++){const y=a+(b-a)*k/3;box(xa+.2/SX,y-.15/SY,xa+.5/SX,y+.15/SY,0,5.3,mC)}})}
  // --- CÂY XANH CHI TIẾT (24/12/2026 lần 4, chủ dự án: "xem cả khu vực cây cối", "làm mô hình cây cối chi tiết"): tán gồm 9 cụm lá gồ ghề (đỉnh nhiễu, dưới đậm trên sáng),
