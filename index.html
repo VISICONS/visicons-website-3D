@@ -1758,8 +1758,12 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
      (z.c||[]).forEach(r=>{slab(r,mSanS,.25,6.0);const [x0,y0,x1,y1]=r,c=[P(x0,y0),P(x1,y0),P(x1,y1),P(x0,y1)],pv=[],uv=[];
       for(const k of [0,3,2,0,2,1]){const [X,Z]=c[k];pv.push(X,6.13,Z);uv.push(.5+X/GW,.5-Z/GH)}
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pv,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
-      const m=window.__mSanT||(window.__mSanT=Object.assign(gnd.material.clone(),{stencilWrite:false,stencilFunc:THREE.AlwaysStencilFunc,side:THREE.DoubleSide})),o=new THREE.Mesh(g,m);o.receiveShadow=true;
-      o.onBeforeRender=()=>{if(m.map!==gnd.material.map)m.map=gnd.material.map};Mg.add(o)});   // vật liệu sao từ mặt đất (đã có map lúc biên dịch) + bỏ stencil hố móng; ảnh nền đổi theo ngày
+      const old=d>='0921',m=old?(window.__mSanO||(window.__mSanO=Object.assign(gnd.material.clone(),{map:ldT('img/ground_0920.jpg'),stencilWrite:false,stencilFunc:THREE.AlwaysStencilFunc,side:THREE.DoubleSide}))):(window.__mSanT||(window.__mSanT=Object.assign(gnd.material.clone(),{stencilWrite:false,stencilFunc:THREE.AlwaysStencilFunc,side:THREE.DoubleSide}))),o=new THREE.Mesh(g,m);o.receiveShadow=true;
+      if(!old)o.onBeforeRender=()=>{if(m.map!==gnd.material.map)m.map=gnd.material.map};Mg.add(o);
+      // 24/12/2026 (chủ dự án, ảnh khu 2 tầng tháng 10 "vẫn sai"): từ 21/09 ảnh nền ngày đó chụp KHUNG/TÔN MÁI KT2 chứ không phải mặt sàn → mặt sàn tầng 2 dán ảnh 20/09 (ngày cuối còn thấy sàn).
+      // Nền TẦNG 1 dưới sàn: ảnh nền là hình mặt sàn tầng 2 nhìn từ trên → phủ nền bê tông xám (bên dưới sàn không chụp được từ flycam).
+      {const q=[P(x0,y0),P(x1,y0),P(x1,y1),P(x0,y1)],v=[];for(const k of [0,3,2,0,2,1])v.push(q[k][0],.04,q[k][1]);const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(v,3));ge.computeVertexNormals();
+       const f=new THREE.Mesh(ge,window.__mT1||(window.__mT1=new THREE.MeshLambertMaterial({color:0x8e8f8a,side:THREE.DoubleSide})));f.receiveShadow=true;Mg.add(f)}});   // vật liệu sao từ mặt đất (đã có map lúc biên dịch) + bỏ stencil hố móng; ảnh nền đổi theo ngày
      [...(z.f||[]),...(z.c||[])].forEach(([x0,y0,x1,y1])=>AX.forEach(x=>AY.forEach(y=>{if(x>=x0-1&&x<=x1+1&&y>=y0-1&&y<=y1+1){const [a,b]=P(x,y);CN.push([new THREE.Vector3(a,2.9,b),new THREE.Vector3(.5,1,.5)])}})));
      inst(bgeo,mBeam2,BM);inst(gCot2,mCol,CN)}}
     {const K1=tbl(KT1,d);if(K1){const gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,M1=[449,497],hk=x=>9.53+.01677*(x-240.47)-.36,BR=[],PU=[],M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0);
