@@ -1690,10 +1690,10 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
    const fl=new THREE.Mesh(gf,mFloor);fl.receiveShadow=true;fl.onBeforeRender=()=>{const mp=gnd.material.map,M=fl.material;if(M.map!==mp){M.map=mp;M.color.set(0xffffff);M.needsUpdate=true}};/* fl.material: vật liệu có thể bị đổi sang Phong khi khởi tạo */Mg.add(fl);
    const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.Float32BufferAttribute(mv,3));const mk=new THREE.Mesh(gm,mMask);mk.renderOrder=-0.5;Mg.add(mk)};
   // 24/12/2026 (chủ dự án: "cọc/hố phía Nam xưởng 2 đối diện cổng tháng 10 sai hết", "mối quan hệ nhân quả giữa các ngày"): trước đây hố móng đào rồi
-  // MỞ MÃI tới 30/10 (đài + thép chờ nằm dưới hố cả khi đã có cột, mái). Thực tế (ảnh nền 01/08→15/08→10/09→01/10, hàng Y2 X2–X8): đổ đài xong ~2 tuần là lấp đất.
-  // Quy tắc: ngày LẤP = sớm nhất của (ngày đổ đài s2 + 14 ngày) và (ngày bắt đầu dựng cột BTCT tại nút đó: COLC, COL2). Từ ngày lấp: bỏ hố, ụ đất, đài, thép chờ.
+  // MỞ MÃI tới 30/10 (đài + thép chờ nằm dưới hố cả khi đã có cột, mái). Thực tế (ảnh nền 01/08→15/08→10/09→01/10, hàng Y2 X2–X8): ván khuôn/bê tông lót (s2) ~3 tuần là lấp đất.
+  // Quy tắc: ngày LẤP = sớm nhất của (ngày s2 + 21 ngày) và (ngày bắt đầu dựng cột BTCT tại nút đó: COLC, COL2). Từ ngày lấp: bỏ hố, ụ đất, đài, thép chờ.
   const FILL={};{const ad=(m,n)=>{const t=new Date(Date.UTC(2026,+m.slice(0,2)-1,+m.slice(2)+n));return String(t.getUTCMonth()+1).padStart(2,'0')+String(t.getUTCDate()).padStart(2,'0')},mn=(k,v)=>{if(!FILL[k]||v<FILL[k])FILL[k]=v};
-   PCAP.forEach(([X,Y,f,s2])=>{if(s2>=0)mn(X+','+Y,ad(PD[s2],14))});COLC.forEach(([X,Y,f])=>{if(PD[f])mn(X+','+Y,PD[f])});COL2.forEach(([X,Y,a])=>mn(X+','+Y,a));window.__FILL=FILL}
+   PCAP.forEach(([X,Y,f,s2])=>{if(s2>=0)mn(X+','+Y,ad(PD[s2],21))});COLC.forEach(([X,Y,f])=>{if(PD[f])mn(X+','+Y,PD[f])});COL2.forEach(([X,Y,a])=>mn(X+','+Y,a));window.__FILL=FILL}
   PD.forEach((d,di)=>{const Mg=DATES[d]&&DATES[d].m;if(!Mg)return;const L=PCAP.filter(r=>r[2]>=0&&r[2]<=di&&!(FILL[r[0]+','+r[1]]<=d));if(!PCAP.some(r=>r[2]>=0&&r[2]<=di))return;/* 24/12/2026 SỬA LỖI: trước đây 'if(!L.length)return' → từ 19/10 mọi hố đã lấp nên L rỗng và bỏ qua CẢ khung, mái, giáo, giằng của ngày đó */
    const T={pit:[],md:[],pl:[],cap:[],rb:[],pitR:[],capR:[],capU:[],hole:[]};
    // X30, X34 (khu Tây): đài chữ nhật ~5,4 × 2,5 m dài theo phương Đông–Tây, đo trên ảnh thẳng đứng 15–20/07 (19/12/2026)
