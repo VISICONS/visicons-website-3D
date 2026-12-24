@@ -2777,13 +2777,19 @@ function htBuild(){htBuilt=true;const D=window.DESIGN||{B:[],F:{green:[],road:[]
  {const W=14.5,t=mkT(256,128,(q,w,H)=>{const u=w/W;q.fillStyle='#d8d9d6';q.fillRect(0,0,w,H);q.fillStyle='#bfbdb6';q.fillRect(0,0,3.2*u,H);q.fillStyle='#55595d';q.fillRect(3.75*u,0,(11.45-3.75)*u,H);
    q.fillStyle='#e8e8e4';q.fillRect(3.75*u,0,.15*u,H);q.fillRect(11.3*u,0,.15*u,H);q.fillStyle='#efefe9';q.fillRect(7.7*u,0,.15*u,H/2);q.fillStyle='#bfbdb6';q.fillRect(12*u,0,2.5*u,H)});
   const [Xa,Za]=HQ(2003,200),[,Zb]=HQ(2003,1000),L=Zb-Za;t.repeat.set(1,L/6);const m=new THREE.Mesh(new THREE.PlaneGeometry(W,L),ML({map:t}));m.rotation.x=-Math.PI/2;m.position.set(Xa+W/2,.04,(Za+Zb)/2);m.receiveShadow=true;m.userData.noE=1;htG.add(m)}
+ // --- mái che thép mặt Tây xưởng 1 (ảnh phối cảnh 3, 4 — 24/12/2026 lần 6, chủ dự án: "đoạn đường đằng sau xưởng 1 sai"): 2 mái tôn xanh đua ra trên đường nội bộ phía Tây,
+ //     đầu Nam (y 812–872, trước sân bãi Tây Nam) và đầu Bắc (y 306–362), vươn 8 m (x 163–196), cao 5,6 m, cột thép ngoài + dầm; dải cỏ sát tường chỉ có bụi cây ---
+ {const mR=ML({color:0x6a9fd8}),mF=ML({color:0x3f74b8}),mC=MP0({color:0x8a939b});[[812,872],[306,362]].forEach(([a,b])=>{const xa=163,xb=196;
+   const [X0,Z0]=HQ(xa,a),[X1,Z1]=HQ(xb,b),r=new THREE.Mesh(new THREE.BoxGeometry(X1-X0,.18,Z1-Z0),mR);r.position.set((X0+X1)/2,5.75,(Z0+Z1)/2);r.rotation.z=-.06;r.castShadow=r.receiveShadow=true;htG.add(r);
+   box(xa-.3/SX,a,xa,b,5.25,5.75,mF);box(xa,a,xb,a+.3/SY,5.4,5.7,mF);box(xa,b-.3/SY,xb,b,5.4,5.7,mF);
+   for(let k=0;k<=3;k++){const y=a+(b-a)*k/3;box(xa+.2/SX,y-.15/SY,xa+.5/SX,y+.15/SY,0,5.3,mC)}})}
  // --- CÂY XANH CHI TIẾT (24/12/2026 lần 4, chủ dự án: "xem cả khu vực cây cối", "làm mô hình cây cối chi tiết"): tán gồm 9 cụm lá gồ ghề (đỉnh nhiễu, dưới đậm trên sáng),
  //     thân thuôn + 3 cành; 3 dáng tán (tròn, bầu dục, xoè); cọ thân có đốt + 14 tàu lá cong gập chữ V. Bố trí theo ảnh phối cảnh 1, 5, 6, 7: một hàng cây cách ~8,5 m
  //     sát rào trong dải cỏ, cây rải thưa (~9,5 m) trong thảm cỏ lớn, cọ ở sân trước văn phòng / bồn cạnh tường biển tên / thảm cỏ Đông Nam; hàng cây vỉa hè đường KCN ngoài rào ---
  {const inP=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
   let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
   const inG=(x,y)=>GR.some(f=>inP(x,y,f.o||f)&&!(f.h||[]).some(h=>inP(x,y,h)));
-  const nearB=(x,y,m)=>D.B.some(b=>{const bx=b.p.map(p=>p[0]),by=b.p.map(p=>p[1]);return x>Math.min(...bx)-m&&x<Math.max(...bx)+m&&y>Math.min(...by)-m&&y<Math.max(...by)+m});
+  const nearB=(x,y,m0)=>D.B.some(b=>{const m=/^Nhà xưởng/.test(b.n||'')?Math.max(m0,30):m0,bx=b.p.map(p=>p[0]),by=b.p.map(p=>p[1]);return x>Math.min(...bx)-m&&x<Math.max(...bx)+m&&y>Math.min(...by)-m&&y<Math.max(...by)+m});
   const SITE=[[59.3,975],[30,945.4],[30,313.7],[37.5,292.6],[80.1,240.1],[105.7,228],[1973.8,228],[2003,257.5],[2003,945.6],[1973.7,975]];
   const dSeg=(x,y)=>{let m=1e9;for(let i=0;i<SITE.length;i++){const a=SITE[i],b=SITE[(i+1)%SITE.length],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy))}return m};
   const gate=(x,y)=>x>1735&&x<1932&&y>895;
