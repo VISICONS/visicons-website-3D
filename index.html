@@ -2567,6 +2567,7 @@ function htBuild(){htBuilt=true;const D=window.DESIGN||{B:[],F:{green:[],road:[]
   for(let i=0;i+1<X.length;i++)for(let j=0;j+1<Y.length;j++){const a=[X[i],Y[j]],b=[X[i+1],Y[j]],c=[X[i+1],Y[j+1]],d=[X[i],Y[j+1]];quad(g,v(...a),v(...b),v(...c),v(...d),uv(...a),uv(...b),uv(...c),uv(...d))}};
  const flat=(g,pts,h)=>{const w=pts.map(p=>HQ(...p));THREE.ShapeUtils.triangulateShape(w.map(q=>new THREE.Vector2(q[0],q[1])),[]).forEach(t=>tri(g,...t.map(k=>[w[k][0],h,w[k][1]]),...t.map(k=>[w[k][0]/8,w[k][1]/8])))};
  const box=(x0,y0,x1,y1,z0,z1,m)=>{const [a,b]=HQ(x0,y0),[c,d]=HQ(x1,y1),o=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(c-a),z1-z0,Math.abs(d-b)),m);o.position.set((a+c)/2,(z0+z1)/2,(b+d)/2);o.castShadow=o.receiveShadow=true;htG.add(o);return o};
+ const rimB0=(a,b,c,d,h,t,m)=>{const w=.3/SX,v=.3/SY;box(a,b,c,b+v,h,h+t,m);box(a,d-v,c,d,h,h+t,m);box(a,b,a+w,d,h,h+t,m);box(c-w,b,c,d,h,h+t,m)};   // viền lan can mái
  // --- NHÀ XƯỞNG (khối chính "Nhà xưởng + văn phòng"): xưởng 1 X38–X26 mái dốc 1 phía 8,8→17,3 m; khe nối 9 m; xưởng 2 X25–X1 mái 2 dốc 8,4→12,7 m, cửa mái 15,6 m ---
  const h1=x=>9.53+.01677*(x-240.47),vY=y=>(y-282.86)/4.2204,h2=y=>Math.min(8.44+.07*vY(y),16.95-.07*vY(y)),RY=539.4,hm=y=>15.6-.07*Math.abs(vY(y)-vY(RY));
  {const gw=GB(),gr=GB(),gl=GB();
@@ -2606,28 +2607,44 @@ function htBuild(){htBuilt=true;const D=window.DESIGN||{B:[],F:{green:[],road:[]
   const IC=new THREE.InstancedMesh(gC,ML({color:0xf4f5f7}),tr.length),IK=new THREE.InstancedMesh(gK,ML({color:0x2f62a8}),tr.length),IW=new THREE.InstancedMesh(gW,ML({color:0x23262a}),tr.length);
   tr.forEach((x,i)=>{const [X,Z]=HQ(x,792.2);o.position.set(X,2.55,Z+1.5+6.1);o.updateMatrix();IC.setMatrixAt(i,o.matrix);o.position.set(X,1.9,Z+1.5+12.2+1.4);o.updateMatrix();IK.setMatrixAt(i,o.matrix);o.position.set(X,.45,Z+1.5+8);o.updateMatrix();IW.setMatrixAt(i,o.matrix)});
   [IC,IK,IW].forEach(m=>{m.castShadow=m.receiveShadow=true;htG.add(m)})}
- // --- NHÀ ĂN + NHÀ NGHỈ TRỰC CA (24/12/2026 lần 4 — chủ dự án: "nhà ăn không nổi khối đúng chỗ"): theo ảnh phối cảnh 5, 9–12 + mặt bằng A-02-FL-01 + mái trên ảnh 14/12:
- //     thân giữa trắng có dải lô-gia tối (mặt Đông + Tây); HAI KHỐI ĐẦU HỒI ốp tấm xám đậm có lưới cửa sổ (Bắc y 326,8–358, Nam y 463–493,9 = lõi thang + WC), nhô 0,5 m ra 3 phía, cao 12,8 m, viền trắng đỉnh;
- //     trụ khung trắng nhô ở góc Đông Bắc + Đông Nam, vây trắng chỗ khối đầu tiếp thân (mặt Tây phía Bắc, mặt Đông phía Nam) + khe kính đứng;
- //     tum xám đậm ở ĐẦU NAM (ảnh 14/12: mảng mái trắng cao 1858–1912 × 445–490, trên lõi thang), cao 15,6 m; sảnh mái đón trắng mặt Tây, mái đón tối dưới khối Bắc + khối Nam ---
- {const x0=1850.2,x1=1918.8,y0=326.8,y1=493.9,yn=358,ys=463,ox=.5/SX,oy=.5/SY,gL=GB(),gt=GB();
-  wall(gL,[[x0,ys],[x0,yn]],()=>12.3,()=>0,4,12.3,false);wall(gL,[[x1,yn],[x1,ys]],()=>12.3,()=>0,4,12.3,false);flat(gt,[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],12.3);put(gL,mDL);put(gt,ML({color:0x8c9296}));
-  const tDK=mkT(256,512,(q,W,H)=>{const m=H/12.8,u=W/6,Y=h=>H-h*m;q.fillStyle='#4e545b';q.fillRect(0,0,W,H);q.fillStyle='#3a3f46';for(let x=0;x<W;x+=1.5*u)q.fillRect(x,0,2,H);[1.4,4.2,5.6,7.7,9.1,11.2].forEach(h=>q.fillRect(0,Y(h)-1,W,3));
-   {const g=q.createLinearGradient(0,Y(3.4),0,Y(.2));g.addColorStop(0,'#9cc4cf');g.addColorStop(1,'#5f8f9c');q.fillStyle=g;q.fillRect(.2*u,Y(3.4),5.6*u,3.2*m);q.fillStyle='#30363c';for(let x=.2*u;x<=5.8*u;x+=1.4*u)q.fillRect(x,Y(3.4),3,3.2*m)}
-   [4.2,7.7].forEach(f=>[[.6,2.7],[3.3,5.4]].forEach(([a,b])=>{q.fillStyle='#8fb3bf';q.fillRect(a*u,Y(f+2.5),(b-a)*u,1.6*m);q.fillStyle='#2c3238';for(let x=a*u;x<=b*u+1;x+=.7*u)q.fillRect(x,Y(f+2.5),2,1.6*m);q.fillRect(a*u,Y(f+1.7),(b-a)*u,2)}));
-   q.fillStyle='#f2f3f4';q.fillRect(0,0,W,.45*m)});
-  const rimB=(a,b,c,d,h,t,m)=>{const w=.3/SX,v=.3/SY;box(a,b,c,b+v,h,h+t,m);box(a,d-v,c,d,h,h+t,m);box(a,b,a+w,d,h,h+t,m);box(c-w,b,c,d,h,h+t,m)};
-  const mDK=ML({map:tDK}),mW=MP0({color:0xf4f5f6}),mGl=MP0({color:0x7fa9b5,shininess:90,specular:0x666666});
-  [[y0,yn,-1],[ys,y1,1]].forEach(([a,b,s])=>{const e=s<0?a-oy:b+oy,i0=s<0?b:a,g=GB(),gr=GB(),P=[[x0,i0],[x0-ox,i0],[x0-ox,e],[x1+ox,e],[x1+ox,i0],[x1,i0]];
-   wall(g,P,()=>12.8,()=>0,6,12.8,false);put(g,mDK);flat(gr,[[x0-ox,Math.min(i0,e)],[x1+ox,Math.min(i0,e)],[x1+ox,Math.max(i0,e)],[x0-ox,Math.max(i0,e)]],12.8);put(gr,ML({color:0x7d8388}));
-   rimB(x0-ox-.15/SX,Math.min(i0,e)-.15/SY,x1+ox+.15/SX,Math.max(i0,e)+.15/SY,12.8,.35,mW);
-   box(x1+ox-1.0/SX,e-(s<0?.6:-.6)/SY-(s<0?0:1.6/SY),x1+ox+.6/SX,e-(s<0?.6:-.6)/SY+(s<0?1.6/SY:0),0,13.3,mW);   // trụ khung trắng góc Đông
-   box(x0-ox-1.2/SX,e+(s<0?-.6:.6)/SY-(s<0?0:.5/SY),x0+.4/SX,e+(s<0?-.6:.6)/SY+(s<0?.5/SY:0),12.6,13.3,mW)});   // dầm khung trắng đỉnh góc Tây
-  box(x0-1.1/SX,yn,x0,yn+1.0/SY,0,13.1,mW);box(x1,ys-1.0/SY,x1+1.1/SX,ys,0,13.1,mW);              // vây trắng chỗ khối đầu tiếp thân
-  box(x0-.06/SX,ys-.8/SY,x0+.01,ys,.3,12.2,mGl);box(x1-.01,yn,x1+.06/SX,yn+.8/SY,.3,12.2,mGl);       // khe kính đứng
-  {const tp=[[1858,445],[1912,445],[1912,490],[1858,490]],gT=GB(),gr=GB();wall(gT,tp,()=>15.6,()=>12.3,4,3.3);put(gT,ML({map:tTum}));flat(gr,tp,15.6);put(gr,ML({color:0x8c9296}));rimB(1857.5,444.5,1912.5,490.5,15.6,.3,mW)}
-  box(x0-2.6/SX,400,x0,428,3.4,3.75,ML({color:0xf2f3f4}));box(x0-2/SX,402,x0,426,0,.3,ML({color:0xcfd2d4}));
-  box(x0-ox-2.2/SX,360,x0-ox,378,3.5,3.75,ML({color:0x3d4247}));box(1866,y1+oy,1912,y1+oy+2.2/SY,3.5,3.75,ML({color:0x3d4247}));
+ // --- NHÀ ĂN + NHÀ NGHỈ TRỰC CA (24/12/2026 lần 5 — chủ dự án: "khu vực nổi khối ở chỗ nhà ăn vẫn sai"): dựng LỒI LÕM THẬT theo ảnh phối cảnh 9–12 (soi bản gốc):
+ //     • 2 mặt dài: khối trắng tầng 2–3 (3,9 → 12,3 m) ĐUA RA 1,6 m so với tầng trệt lùi vào (kính + cột xám); 3 băng trắng đặc (3,9–4,9 / 7,0–8,2 / 10,4–12,3) và lô-gia LÕM sâu 1,6 m
+ //       có lan can kính xanh, giữa các lô-gia là tấm lam đứng xám; 8 nhịp ~3,95 m (y 343,4–476,7)
+ //     • 2 khối đầu hồi (Bắc y 326,8–340, Nam y 480,6–493,9) thụt 0,9 m so với mặt khối trắng: tấm ốp xám đậm có cửa sổ LÕM 0,25 m trong KHUNG TRẮNG
+ //       (trụ trắng 3 m góc Tây suốt chiều cao, cột trắng 1,5 m góc Đông, băng trắng đỉnh 9,6–12,3 m), mái đón xám mặt đầu hồi; khe kính đứng lõm giữa khối đầu và khối trắng
+ //     • lan can mái xám đậm; tum xám đậm đầu Nam 1858–1912 × 445–490 cao 15,6 m (mảng mái cao trên ảnh 14/12 + lõi thang A-02-FL-01) ---
+ {const x0=1850.2,x1=1918.8,y0=326.8,y1=493.9,ya=343.4,yb=476.7,mx=v=>v/SX,my=v=>v/SY,d=mx(1.6),xi0=x0+d,xi1=x1-d;
+  const mW=MP0({color:0xf3f4f5}),mDg=MP0({color:0x4a5057}),mCap=MP0({color:0x464b51}),mGl=MP0({color:0x7fb0bb,shininess:90,specular:0x777777}),
+   mRl=MP0({color:0x8fc3cc,transparent:true,opacity:.55,shininess:90,specular:0x888888,depthWrite:false});
+  const tCore=mkT(256,768,(q,W,H)=>{const m=H/12.3,u=W/4,Y=h=>H-h*m;q.fillStyle='#41474e';q.fillRect(0,0,W,H);
+   {const g=q.createLinearGradient(0,Y(3.9),0,Y(.3));g.addColorStop(0,'#a2c6d0');g.addColorStop(1,'#5e8e9b');q.fillStyle=g;q.fillRect(0,Y(3.9),W,3.6*m);q.fillStyle='#30363c';for(let x=0;x<W;x+=1.3*u)q.fillRect(x,Y(3.9),4,3.6*m);q.fillRect(0,Y(2.7),W,3);q.fillStyle='#5a6066';q.fillRect(0,Y(.3),W,.3*m)}
+   [4.9,8.2].forEach(f=>{q.fillStyle='#8fb6c1';q.fillRect(.5*u,Y(f+2.3),1.3*u,2.3*m);q.fillRect(2.1*u,Y(f+2.0),1.2*u,1.3*m);q.fillStyle='#2b3137';q.fillRect(1.15*u,Y(f+2.3),3,2.3*m);q.fillRect(2.7*u,Y(f+2.0),3,1.3*m)})});
+  {const g=GB();wall(g,[[xi0,yb],[xi0,ya-my(1)],[xi1,ya-my(1)],[xi1,yb]],()=>12.3,()=>0,4,12.3,false);wall(g,[[xi1,yb+my(1)],[xi0,yb+my(1)]],()=>12.3,()=>0,4,12.3,false);put(g,ML({map:tCore}))}
+  {const g=GB();flat(g,[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],12.3);put(g,ML({color:0x8a9095}))}
+  // khối trắng đua ra: băng trắng + tấm lam + lan can kính + cột tầng trệt
+  const tLv=mkT(64,64,(q,W,H)=>{q.fillStyle='#565c63';q.fillRect(0,0,W,H);q.fillStyle='#3b4046';for(let x=0;x<W;x+=8)q.fillRect(x,0,3,H)});const mLv2=ML({map:tLv});
+  [[x0,xi0],[xi1,x1]].forEach(([a,b])=>{const f=a===x0?a:b,s=a===x0?1:-1;
+   [[3.9,4.9],[7.0,8.2],[10.4,12.3]].forEach(([z0,z1])=>box(a,ya,b,yb,z0,z1,mW));
+   for(let k=0;k<=8;k++){const y=ya+(yb-ya)*k/8,w=my(1.4)/2,y0b=Math.max(ya,y-w),y1b=Math.min(yb,y+w);[[4.9,7.0],[8.2,10.4]].forEach(([z0,z1])=>box(Math.min(f,f+s*mx(.3)),y0b,Math.max(f,f+s*mx(.3)),y1b,z0,z1,mLv2))}
+   [4.9,8.2].forEach(z=>box(Math.min(f+s*mx(.15),f+s*mx(.22)),ya,Math.max(f+s*mx(.15),f+s*mx(.22)),yb,z,z+1.05,mRl));
+   for(let k=0;k<=4;k++){const y=ya+my(.6)+(yb-ya-my(1.2))*k/4,c=f+s*mx(.55);box(c-mx(.22),y-my(.22),c+mx(.22),y+my(.22),0,3.9,mDg)}});
+  // 2 khối đầu hồi: tấm ốp xám (cửa sổ) lõm trong khung trắng
+  const tDK=mkT(256,512,(q,W,H)=>{const m=H/12.3,u=W/6,Y=h=>H-h*m;q.fillStyle='#4b5158';q.fillRect(0,0,W,H);q.fillStyle='#343940';for(let x=0;x<W;x+=1.5*u)q.fillRect(x,0,2,H);[1.4,4.2,5.6,7.7,9.1].forEach(h=>q.fillRect(0,Y(h)-1,W,3));
+   {const g=q.createLinearGradient(0,Y(3.3),0,Y(.2));g.addColorStop(0,'#9cc4cf');g.addColorStop(1,'#5f8f9c');q.fillStyle=g;q.fillRect(.2*u,Y(3.3),2.6*u,3.1*m);q.fillRect(3.4*u,Y(3.3),2.4*u,3.1*m);q.fillStyle='#30363c';for(let x=.2*u;x<=5.8*u;x+=1.3*u)q.fillRect(x,Y(3.3),3,3.1*m)}
+   [4.2,7.7].forEach(f=>{[[.4,2.6],[3.6,4.3],[4.9,5.5]].forEach(([a,b])=>{q.fillStyle='#8fb3bf';q.fillRect(a*u,Y(f+2.3),(b-a)*u,1.5*m);q.fillStyle='#2c3238';for(let x=a*u;x<=b*u+1;x+=.55*u)q.fillRect(x,Y(f+2.3),2,1.5*m);q.fillRect(a*u,Y(f+1.6),(b-a)*u,2)})})});
+  const mDK=ML({map:tDK}),ex0=x0+mx(.9),ex1=x1-mx(.9);
+  [[y0,340,-1],[480.6,y1,1]].forEach(([ba,bb,s])=>{const fy=s<0?ba:bb,g=GB(),gr=GB();
+   wall(g,[[ex0,ba],[ex1,ba],[ex1,bb],[ex0,bb]],()=>12.3,()=>0,6,12.3);put(g,mDK);
+   const o=my(.25),Y0=s<0?fy-o:fy-my(.3),Y1=s<0?fy+my(.3):fy+o,yi=s<0?bb:ba;
+   box(ex0-mx(.25),Math.min(fy-s*o,yi),ex0+mx(3),Math.max(fy+s*o,yi),0,12.3,mW);                 // trụ trắng góc Tây
+   box(ex1-mx(1.5),Math.min(fy+s*o,yi),ex1+mx(.25),Math.max(fy+s*o,yi),0,12.3,mW);               // cột trắng góc Đông
+   box(ex0,Math.min(Y0,Y1),ex1,Math.max(Y0,Y1),9.6,12.3,mW);                                  // băng trắng đỉnh
+   box(ex0-mx(.3),Math.min(fy+s*my(.35),yi),ex1+mx(.3),Math.max(fy+s*my(.35),yi),12.3,12.9,mCap); // lan can mái
+   box(ex0+mx(3),Math.min(fy+s*o,fy+s*my(2.2)),ex1-mx(1.5),Math.max(fy+s*o,fy+s*my(2.2)),3.45,3.75,mDg);   // mái đón
+   [[x0,xi0],[xi1,x1]].forEach(([a,b])=>{const c=a===x0?xi0:xi1,w=a===x0?-1:1,ys0=s<0?340:yb,ys1=s<0?ya:480.6;box(Math.min(c,c+w*mx(.35)),ys0,Math.max(c,c+w*mx(.35)),ys1,.3,12.3,mGl)})});   // khe kính đứng
+  rimB0(x0,ya,x1,yb,12.3,.6,mCap);
+  {const tp=[[1858,445],[1912,445],[1912,490],[1858,490]],gT=GB(),gr=GB();wall(gT,tp,()=>15.6,()=>12.3,4,3.3);put(gT,ML({map:tTum}));flat(gr,tp,15.6);put(gr,ML({color:0x8a9095}));rimB0(1857.5,444.5,1912.5,490.5,15.6,.3,mCap)}
+  box(x0-2.6/SX,400,xi0,428,3.4,3.75,ML({color:0xf2f3f4}));box(x0-2/SX,402,x0,426,0,.3,ML({color:0xcfd2d4}));
   box(1846,420,1850.2,436,2.9,3.2,mGreyD)}
  // --- NHÀ XE 3 tầng khung thép (bộ 03 + ảnh phối cảnh 14–18, 24/12/2026): thân 1849,6–1926,2 × 607,1–747,9 (bản vẽ); sàn +3,4/+6,4; mái 2 dốc +9,4→11,1, nóc dọc Bắc–Nam, đua 1 m;
  //     mỗi tầng một dải tôn xám (lan can + mép sàn) viền trắng; cột thép xám, chân cột bê tông; đầu hồi bịt tôn; mảng tường sáng có cửa sau cầu thang;
@@ -2853,7 +2870,7 @@ function htBuild(){htBuilt=true;const D=window.DESIGN||{B:[],F:{green:[],road:[]
   // --- văn phòng: viền mái (lan can) + thiết bị mái; mái đón sảnh dày, cửa kính sảnh ---
   const rim=(x0,y0,x1,y1,h,th,m)=>{const [a,b]=HQ(x0,y0),[c,d]=HQ(x1,y1),W=c-a,D=d-b;bx((a+c)/2,h+th/2,b+.12,W,th,.25,m);bx((a+c)/2,h+th/2,d-.12,W,th,.25,m);bx(a+.12,h+th/2,(b+d)/2,.25,th,D,m);bx(c-.12,h+th/2,(b+d)/2,.25,th,D,m)};
   // --- nhà ăn: lan can mái + mái tum, khung cầu thang; nhà bảo vệ: viền mái trắng ---
-  rim(1850.2,358,1918.8,463,12.3,.9,MP({color:0xe7eaec}));
+  
   // --- bó vỉa quanh thảm cỏ + bụi cây cắt tỉa, bồn hoa trước sảnh (ảnh 6, 7) ---
   {const gK=GB(),SH=[];let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
    GR.forEach(f=>{[f.o||f,...(f.h||[])].forEach(r=>{let p=r.slice();if(p.length>2&&p[0][0]===p[p.length-1][0]&&p[0][1]===p[p.length-1][1])p.pop();wall(gK,p,()=>.2,()=>0,2,1);
