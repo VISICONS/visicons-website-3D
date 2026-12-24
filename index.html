@@ -1755,7 +1755,7 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
       for(let y=y0+21.1;y<y1;y+=42.22){const [a,b]=P(x0,y),[c]=P(x1,y);BM.push([new THREE.Vector3((a+c)/2,5.65,b),new THREE.Vector3(Math.abs(c-a),.5,.3)])}});
      // 23/12/2026 (chủ dự án: rà mái xưởng 2 tháng 9–10): sàn BT tầng 2 màu xám đồng đều nhìn xiên như MÁI KÍN → mặt sàn dán ảnh nền ngày đó (thấy bê tông, vật tư, chân cột như ảnh thật), cạnh sàn xám đậm.
      const mSanS=window.__mSanS||(window.__mSanS=new THREE.MeshLambertMaterial({color:0x8d8f8b}));
-     (z.c||[]).forEach(r=>{slab(r,mSanS,.25,6.0);const [x0,y0,x1,y1]=r,c=[P(x0,y0),P(x1,y0),P(x1,y1),P(x0,y1)],pv=[],uv=[];
+     (z.c||[]).forEach(r=>{slab(r,mSanS,.25,6.0);const [x0,y0,x1,y1]=r,c=[P(x0,y0),P(x1,y0),P(x1,y1),P(x0,y1)],pv=[],uv=[];if(d>='0921'){/* 24/12/2026: từ khi dựng khung mái KT2 (21/09) ảnh nền là hình kèo/tôn chứ không phải mặt sàn → sàn tầng 2 màu bê tông (ảnh xiên 15/10: xám nhạt) */const o=new THREE.Mesh(bgeo,window.__mSanC||(window.__mSanC=new THREE.MeshLambertMaterial({color:0x8f908b})));const [ax,az]=P(x0,y0),[bx,bz]=P(x1,y1);o.scale.set(Math.abs(bx-ax),.02,Math.abs(bz-az));o.position.set((ax+bx)/2,6.13,(az+bz)/2);o.receiveShadow=true;Mg.add(o);return}
       for(const k of [0,3,2,0,2,1]){const [X,Z]=c[k];pv.push(X,6.13,Z);uv.push(.5+X/GW,.5-Z/GH)}
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pv,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
       const m=window.__mSanT||(window.__mSanT=Object.assign(gnd.material.clone(),{stencilWrite:false,stencilFunc:THREE.AlwaysStencilFunc,side:THREE.DoubleSide})),o=new THREE.Mesh(g,m);o.receiveShadow=true;
@@ -1788,11 +1788,22 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
      (KG||[]).forEach(([Xa,Xb,Ya,Yb,r])=>{const x0=gx(Xa),x1=gx(Xb),y0=gy(Ya),y1=gy(Yb);
       for(let X=Math.ceil(Xb);X<=Xa;X++){const x=gx(X);segY(y0,y1,(a,b)=>bar(BR,x,a+.05,hg(a+.06),x,b-.05,hg(b-.06),.3,.6));if(Yb<=3){const y=gy(3);bar(CO,x,y,0,x,y+.001,hg(y),.4,.4)}}   // kèo theo trục X; cột thép hàng Y3
       if(!r&&x1>x0+1)for(let y=y0+3;y<y1-1;y+=6.27)bar(PU,x0,y,hg(y)+.35,x1,y,hg(y)+.35,.07,.14)});
-     const mTon=window.__mTon||(window.__mTon=new THREE.MeshLambertMaterial({color:0x1f6fc4}));
+     const mTon=window.__mTon||(window.__mTon=new THREE.MeshLambertMaterial({color:0x1c64b0}));
      [[TO,mTon],[BR,mKt1],[PU,window.__mPu||(window.__mPu=new THREE.MeshLambertMaterial({color:0x8f989f}))],[CO,mKt1],[VB,mKt1]].forEach(([L,m])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,m,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=im.receiveShadow=true;Mg.add(im)})}}
     // 21/12/2026 (tháng 9, đọc ảnh nền thẳng đứng từng ngày): xưởng 2 — dầm thép dọc các hàng cột Y15/Y12/Y9/Y6 từ X25 tới X7 (vệt dài thấy từ 26/09, cao ~8,5 m), cột thép X25–X18 trên các hàng đó;
     //  (dầm sẫm màu có bóng đổ, đỉnh cột sáng tại nút trục; ảnh điện thoại 22/09 thấy cột BTCT cao + tháp giáo ở các hàng X18–X25); dải X25–X24 dựng giàn giáo từ 24/09. Nhà nghỉ + ăn ca (px 1850–1919 × 327–494): dầm móng 05/09 → nền 10/09 → giáo + cột tầng 1 19/09 → cốp pha sàn tầng 2 22/09 → giáo tầng 2 24/09.
     //  Nhà xe (px 1832–1934 × 590–755): dầm móng 10/09 → nền BT nửa Nam 24/09, kín 26/09 → khung thép + mái tôn nửa Bắc 28/09, kín 30/09.
+    // 24/12/2026 (chủ dự án: "màu nền các tầng, xưởng" sai): ảnh nền thẳng đứng chụp TỪ TRÊN nên trong vùng đã dựng khung thép/lợp mái, mặt đất mô hình bị dán hình kèo, xà gồ, tôn
+    // (sọc trắng/xanh) → nền xưởng trông như mái. Ảnh xiên 15/10, 28/10 (3_Anh_Goc): nền trong xưởng là ĐẤT ĐẦM nâu xám, vệt bánh xe, ô đài móng sẫm theo lưới trục (không vẽ ô để khỏi lệch trục).
+    // → dưới vùng khung KT1 (xưởng 1), KTG (xưởng 2 giữa) đặt mặt nền đất đầm (y 0,03) thay ảnh; ngoài vùng khung giữ ảnh nền.
+    {const RG=[...(tbl(KT1,d)||[]),...(tbl(KTG,d)||[])];if(RG.length){const gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22;
+     const mE=window.__mEarth||(window.__mEarth=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#8a7a68';g.fillRect(0,0,512,512);
+      for(let k=0;k<5000;k++){const v=Math.random();g.fillStyle=v<.5?`rgba(70,58,46,${Math.random()*.18})`:`rgba(190,178,160,${Math.random()*.16})`;g.fillRect(Math.random()*512,Math.random()*512,2+Math.random()*6,2+Math.random()*6)}
+      g.strokeStyle='rgba(60,50,40,.18)';g.lineWidth=9;for(let k=0;k<4;k++){g.beginPath();const y=Math.random()*512;g.moveTo(0,y);g.bezierCurveTo(170,y+60*Math.random()-30,340,y+60*Math.random()-30,512,y+40*Math.random()-20);g.stroke()}
+      const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return new THREE.MeshLambertMaterial({map:t})})());
+     RG.forEach(([a,b,c,e])=>{const x0=gx(a),x1=gx(b),y0=gy(c),y1=gy(Math.floor(e)),A=P(x0,y0),B=P(x1,y0),C=P(x1,y1),D=P(x0,y1),pv=[],uv=[];
+      for(const [X,Z] of [A,D,C,A,C,B]){pv.push(X,.03,Z);uv.push(X/10+.5,Z/10+.5)}const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(pv,3));ge.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));ge.computeVertexNormals();
+      const o=new THREE.Mesh(ge,mE);o.receiveShadow=true;o.material.side=THREE.DoubleSide;Mg.add(o)})}}
     if(d<'1214'){const M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0),gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,BB=[],CB=[],RF=[],DB=[];
      const bar=(L,x0,y0,h0,x1,y1,h1,w,t)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1),A=new THREE.Vector3(X0,h0,Z0),B=new THREE.Vector3(X1,h1,Z1),v=B.clone().sub(A),l=v.length();L.push(M4.compose(A.add(B).multiplyScalar(.5),qH(v.normalize()),new THREE.Vector3(l,t,w)).clone())};
      const box=(L,x0,y0,x1,y1,b,h)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1);L.push(M4.compose(new THREE.Vector3((X0+X1)/2,b+h/2,(Z0+Z1)/2),q,new THREE.Vector3(Math.abs(X1-X0),h,Math.abs(Z1-Z0))).clone())};
