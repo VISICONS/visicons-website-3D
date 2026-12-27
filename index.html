@@ -1737,6 +1737,10 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
   // 25/12/2026 (chủ dự án: "khe hở mái xưởng 2 đã dựng khung từ tháng 10"): ảnh nền 10/10 có kèo + xà gồ liền X11–X5 → nhịp X7–X6 (giữa KTG và KT2) có khung từ 10/10; mép Đông KTG 7 → 6.
   const KTG={'1002':[[8,7,15,9]],'1003':[[10,7,15,7]],'1005':[[11,7,15,7]],'1007':[[11,7,15,3]],'1008':[[11,7,15,3],[13,11,15,8.5]],'1009':[[11,7,15,2.5],[15,11,13.3,8.5]],'1010':[[11,6,15,2.5],[15,11,13.3,8.5]],'1013':[[11,6,15,2.5],[15,11,15,6]],'1014':[[15,6,15,2.5]],
    '1016':[[15,6,15,2.5],[18,15,15,2.5,'r']],'1017':[[19,6,15,2.5]],'1019':[[21,6,15,2.5]],'1021':[[23,6,15,2.5]],'1022':[[24,6,15,6],[21,6,6,2.5]],'1025':[[24,6,15,2.5]],'1104':[[25,6,15,2.5]]};   // 25/12/2026: khung thép dải X25–X24 thấy trên ảnh nền từ 04/11
+  // 27/12/2026: mốc 14/12 (mô hình riêng trong blds) dùng CHUNG mô hình nhà ăn / nhà xe / nhà bảo vệ của mốc 13/12 (giàn giáo + lưới, khung thép nhà xe hở mái) thay khối dán ảnh cũ
+  window.__A14G=new THREE.Group();blds.add(window.__A14G);
+  blds.children.slice().forEach(o=>{if(o===window.__A14G||!o.isMesh)return;o.geometry.computeBoundingBox();const c=o.geometry.boundingBox.getCenter(new THREE.Vector3()).applyMatrix4(o.matrixWorld),px=c.x/SX+1000,py=c.z/SY+562.5;
+   if(((px>1838&&px<1950&&py>318&&py<775)||(px>1840&&px<1895&&py>862&&py<936))&&c.y<16)blds.remove(o)});
   const tbl=(T,d)=>{let r=null;Object.keys(T).sort().forEach(k=>{if(d>=k)r=T[k]});return d==='1214'?null:r};
     const COL2=[[7,9,'0802','0811'],[8,9,'0802','0811'],[9,9,'0804','0811'],[11,9,'0804','0811'],[12,9,'0804','0816'],[13,9,'0804',null],[10,9,'0818',null],[14,9,'0814',null],[15,9,'0816',null],[16,9,'0829',null],[17,9,'0828',null],
    [7,12,'0731','0811'],[8,12,'0731','0811'],[9,12,'0731','0811'],[10,12,'0816',null],[11,12,'0814',null],[12,12,'0817',null],[13,12,'0819',null],[14,12,'0819',null],[15,12,'0824',null],[16,12,'0824',null],
@@ -1931,7 +1935,7 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
     // 21/12/2026 (tháng 9, đọc ảnh nền thẳng đứng từng ngày): xưởng 2 — dầm thép dọc các hàng cột Y15/Y12/Y9/Y6 từ X25 tới X7 (vệt dài thấy từ 26/09, cao ~8,5 m), cột thép X25–X18 trên các hàng đó;
     //  (dầm sẫm màu có bóng đổ, đỉnh cột sáng tại nút trục; ảnh điện thoại 22/09 thấy cột BTCT cao + tháp giáo ở các hàng X18–X25); dải X25–X24 dựng giàn giáo từ 24/09. Nhà nghỉ + ăn ca (px 1850–1919 × 327–494): dầm móng 05/09 → nền 10/09 → giáo + cột tầng 1 19/09 → cốp pha sàn tầng 2 22/09 → giáo tầng 2 24/09.
     //  Nhà xe (px 1832–1934 × 590–755): dầm móng 10/09 → nền BT nửa Nam 24/09, kín 26/09 → khung thép + mái tôn nửa Bắc 28/09, kín 30/09.
-    if(d!=='1214'){const M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0),gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,BB=[],CB=[],RF=[],DB=[],WH=[],NT=[],PY=[],BK=[],BL=[],WHm=window.__mWh||(window.__mWh=new THREE.MeshLambertMaterial({color:0xeef0ee}));
+    if(d!=='1214'){const M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0),gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,BB=[],CB=[],RF=[],DB=[],WH=[],NT=[],PY=[],BK=[],BL=[],SG=[],SB=[],BW=[],WHm=window.__mWh||(window.__mWh=new THREE.MeshLambertMaterial({color:0xeef0ee}));
      const bar=(L,x0,y0,h0,x1,y1,h1,w,t)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1),A=new THREE.Vector3(X0,h0,Z0),B=new THREE.Vector3(X1,h1,Z1),v=B.clone().sub(A),l=v.length();L.push(M4.compose(A.add(B).multiplyScalar(.5),qH(v.normalize()),new THREE.Vector3(l,t,w)).clone())};
      const box=(L,x0,y0,x1,y1,b,h)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1);L.push(M4.compose(new THREE.Vector3((X0+X1)/2,b+h/2,(Z0+Z1)/2),q,new THREE.Vector3(Math.abs(X1-X0),h,Math.abs(Z1-Z0))).clone())};
      const grid=(L,x0,y0,x1,y1,nx,ny,b,h,w)=>{for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx;bar(L,x,y0,b+h/2,x,y1,b+h/2,w,h)}for(let j=0;j<=ny;j++){const y=y0+(y1-y0)*j/ny;bar(L,x0,y,b+h/2,x1,y,b+h/2,w,h)}};
@@ -1941,7 +1945,6 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
      const CA=[1850,327,1919,494],NX=[1849.6,607.1,1926.2,747.9],NXs=[[1849.6,594.5,1871.6,607.1],[1849.6,747.9,1871.6,760.4],[1926.2,607.1,1942.2,768.2]];
      if(d>='0905')grid(CB,CA[0],CA[1],CA[2],CA[3],3,7,0,.5,.4);if(d>='0910')box(CB,...CA,0,.2);
      if(d>='0922')box(CB,...CA,3.95,.25);
-     if(d>='0924')grid(CB,CA[0],CA[1],CA[2],CA[3],3,7,4.2,3.25,.45);
      if(d>='0910')grid(CB,NX[0],NX[1],NX[2],NX[3],3,5,0,.45,.4);if(d>='0924')box(CB,NX[0],(NX[1]+NX[3])/2,NX[2],NX[3],0,.2);if(d>='0926')box(CB,NX[0],NX[1],NX[2],(NX[1]+NX[3])/2,0,.2);
      // (25/12/2026: bỏ khung thép + mái nhà xe 28/09–01/10: soi lại ảnh 28–30/09 chỉ thấy bạt dưỡng hộ phản quang trên nền BT, 02/10 nền trống)
      // 22/12/2026 tháng 10 (ảnh nền thẳng đứng): nhà xe từ 02/10 chỉ còn nền BT (không thấy khung/mái trên ảnh), 31/10 tập kết thép hình trên nền; nhà nghỉ + ăn ca: 05/10 đổ BT sàn tầng 2 (mảng sáng),
@@ -1955,9 +1958,8 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
      //  Nhà nghỉ + ăn ca: 01/11 cột tầng 3 + cốp pha sàn mái (mảng tối lưới) → 10/11 cốt thép, lưới an toàn xanh bao quanh → 13/11 đổ BT mái tầng 3 (+11,4) → 16/11 cốp pha tum thang đầu Nam (px 1870–1912 × 440–482) → 19/11 đổ BT tum → 29/11 mái tum trắng (chống thấm).
      //  Nhà xe (khung thép): 01/11 dựng cột + dầm 2 tầng → 04/11 sàn tầng 2, 3 (mảng xám) → 10/11 kèo mái (thanh xanh nhạt) → 13/11 lợp mái trắng → 22/11 mái xám bạc (biên bản: BT sàn tầng 3 28/11, tầng 2 01/12 nằm dưới mái).
      //  Nhà bảo vệ (thân px 1851–1877 × 878–921, mái 1845–1887 × 870–928 ≈ 10 × 13,7 m): 22/09 đào → 30/09 dầm móng → 19/10 cốp pha nền → 23/10 nền BT → 10/11 cột + giáo → 13/11 dầm đỉnh tường → 16/11 cốp pha mái → 20/11 mái 4 dốc trắng.
-     if(d>='1101'){grid(CB,CA[0],CA[1],CA[2],CA[3],3,7,7.7,3.25,.45);box(d<'1113'?DB:CB,...CA,10.95,.25)}
+     if(d>='1101')box(d<'1113'?DB:CB,...CA,10.95,.25);
      if(d>='1113'){const o=.4;[[CA[0],CA[1],CA[2],CA[1]+o],[CA[0],CA[3]-o,CA[2],CA[3]],[CA[0],CA[1],CA[0]+o,CA[3]],[CA[2]-o,CA[1],CA[2],CA[3]]].forEach(r=>box(CB,...r,11.2,1.1))}   // lan can mái +12,3
-     if(d>='1110'){const o=2;[[CA[0]-o,CA[1]-o,CA[2]+o,CA[1]-o],[CA[2]+o,CA[1]-o,CA[2]+o,CA[3]+o],[CA[2]+o,CA[3]+o,CA[0]-o,CA[3]+o],[CA[0]-o,CA[3]+o,CA[0]-o,CA[1]-o]].forEach(([a,b,c,e])=>bar(NT,a,b,6.3,c,e,6.3,12.6,.06))}
      {const TU=[1858,445,1904,490];if(d>='1116')box(d<'1119'?DB:CB,...TU,11.2,3.15);if(d>='1129')box(WH,...TU,14.35,.15)}
      // 26/12/2026 (chủ dự án: rà nhà ăn tháng 11–12; ảnh nền 02–26/12 + ảnh bay thấp DJI_0258 25/12): 2 bồn nước inox xanh trên mái tum góc Tây Bắc từ 02/12;
      //  chống thấm sàn mái phần Bắc (CA y 327 → ~425, đo trên ảnh nền): 22/12 lớp lót trắng tới y 372 → 24/12 tới y 425 → 25/12 màng bitum ĐEN dán dải trắng (ảnh 25–26/12).
@@ -1967,12 +1969,12 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
      if(d>='1101'){for(let i=0;i<=3;i++)for(let j=0;j<=5;j++){const x=NX[0]+(NX[2]-NX[0])*i/3,y=NX[1]+(NX[3]-NX[1])*j/5;bar(BB,x,y,.2,x,y+.001,9.4,.35,.35)}grid(BB,...NX,3,5,3.0,.4,.25);grid(BB,...NX,3,5,6.0,.4,.25);
       NXs.forEach(([a,b2,c,e],k)=>{for(const x of [a+.3,c-.3])for(const y of (k<2?[b2+.3,e-.3]:[b2+.3,(b2+e)/2,e-.3]))bar(BB,x,y,.2,x,y+.001,k<2?7.4:6.6,.25,.25);
        if(k<2){bar(BB,a+1,k?e-1:b2+1,.2,c-1,k?b2+1:e-1,3.4,1.1,.12);bar(BB,c-1,k?b2+1:e-1,3.4,a+1,k?e-1:b2+1,6.4,1.1,.12)}})}   // thang thép 2 đầu Tây + hành lang Đông (khung theo DESIGN.B)
-     if(d>='1104'){box(CB,...NX,3.22,.18);box(CB,...NX,6.22,.18);box(CB,...NXs[2],3.22,.15);box(CB,...NXs[2],6.22,.15)}
+     if(d>='1104'){const L=d<'1122'?WH:CB;box(L,...NX,3.22,.18);box(L,...NX,6.22,.18);box(L,...NXs[2],3.22,.15);box(L,...NXs[2],6.22,.15)}   // 27/12: tôn sàn trắng (ảnh xiên 20/11) → BT xám 22/11
      const xm=(NX[0]+NX[2])/2,gable=(L,y0,y1,dh,t)=>{const w=(y1-y0)*SY;bar(L,NX[0]-1.5,(y0+y1)/2,9.25+dh,xm,(y0+y1)/2,10.9+dh,w,t);bar(L,NX[2]+1.5,(y0+y1)/2,9.25+dh,xm,(y0+y1)/2,10.9+dh,w,t)};
      if(d>='1110'){for(let j=0;j<=5;j++){const y=NX[1]+(NX[3]-NX[1])*j/5;bar(BB,NX[0],y,9.4,xm,y,10.85,.3,.45);bar(BB,NX[2],y,9.4,xm,y,10.85,.3,.45)}   // kèo mái dốc 2 phía
       for(let k=0;k<=6;k++){const f=k/6;for(const s of [-1,1]){const x=xm+s*f*(NX[2]-NX[0])/2,h=10.9-f*1.5;bar(BB,x,NX[1],h+.2,x,NX[3],h+.2,.08,.15)}}}
-     if(d>='1113')gable(d<'1122'?WH:RF,NX[1]-1.5,NX[3]+1.5,.35,.12);
-     if(d>='1221'){const n=d>='1222'?7:4;for(let i=0;i<n;i++){const y=682+i*8.5;gable(WH,y,y+2.2,.43,.03)}}
+     // 27/12/2026: BỎ tấm lợp mái nhà xe — ảnh xiên 20/11 và 25/12 (DJI_0260) cho thấy kèo + xà gồ mái vẫn HỞ; mảng trắng/xám trên ảnh nền là sàn tầng 3 nhìn xuyên kèo.
+     if(d>='1221'){const n=d>='1222'?7:4;for(let i=0;i<n;i++){const y=682+i*8.5;gable(WH,y,y+2.4,.45,.18)}}   // thép hình trắng xếp trên xà gồ (ảnh DJI_0260), không phải tấm lấy sáng
      if(d>='1226'){const [ax,az]=P(1792,929),[bx,bz]=P(1899,942),L=Math.hypot(bx-ax,bz-az),Wd=8.3,ang=-Math.atan2(bz-az,bx-ax),m=WHm,g=new THREE.Group();   // 26/12/2026: nhà bạt trắng mới dựng phía Nam nhà bảo vệ (ảnh nền 26/12: khối trắng ~25,6 × 8,3 m, xoay ~7°; công năng chưa rõ, cao 3 → 4,2 m GIẢ ĐỊNH)
       const w=new THREE.Mesh(bgeo,m);w.scale.set(L,3,Wd);w.position.y=1.5;g.add(w);for(const sg of [-1,1]){const r=new THREE.Mesh(bgeo,m);r.scale.set(L,.06,Wd/2/Math.cos(.28));r.rotation.x=sg*.28;r.position.set(0,3.6,sg*Wd/4);g.add(r)}
       g.position.set((ax+bx)/2,0,(az+bz)/2);g.rotation.y=ang;g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});Mg.add(g)}   // 26/12/2026: tấm lấy sáng trắng trên mái nhà xe nửa Nam (ảnh nền 21–26/12, ảnh DJI_0260 25/12; số tấm + vị trí đo gần đúng)
@@ -1983,9 +1985,31 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
       if(d>='1120'){box(WH,...GR,3.0,.15);[[GR[0],GR[1],GR[2],GR[1]+.5],[GR[0],GR[3]-.5,GR[2],GR[3]],[GR[0],GR[1],GR[0]+.5,GR[3]],[GR[2]-.5,GR[1],GR[2],GR[3]]].forEach(r=>box(WH,...r,3.15,.3));box(CB,GH[0]-.6,GH[1]-.6,GH[2]+.6,GH[3]+.6,3.15,.29);
        const E=3.44,Rr=4.29,q3=(x,y,z)=>{const [X,Z]=P(x,y);return [X,z,Z]},a=q3(GH[0]-.6,GH[3]+.6,E),b=q3(GH[2]+.6,GH[3]+.6,E),c=q3(GH[2]+.6,GH[1]-.6,E),e=q3(GH[0]-.6,GH[1]-.6,E),xm=(GH[0]+GH[2])/2,r0=q3(xm,GH[3]-11.2,Rr),r1=q3(xm,GH[1]+11,Rr);
        const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([...a,...b,...r0,...b,...c,...r1,...b,...r1,...r0,...c,...e,...r1,...e,...a,...r0,...e,...r0,...r1],3));g.computeVertexNormals();
-       const o=new THREE.Mesh(g,window.__mHip||(window.__mHip=new THREE.MeshLambertMaterial({color:0xe9e9e4,side:THREE.DoubleSide})));o.castShadow=o.receiveShadow=true;Mg.add(o)}}   // mái dốc 4 mái BTCT, nóc Bắc–Nam (ảnh 22–23/11)
+       const o=new THREE.Mesh(g,window.__mHip||(window.__mHip=new THREE.MeshLambertMaterial({color:0xe9e9e4,side:THREE.DoubleSide})));o.castShadow=o.receiveShadow=true;Mg.add(o);if(d==='1213'&&window.__A14G)__A14G.add(o.clone())}}   // mái dốc 4 mái BTCT, nóc Bắc–Nam (ảnh 22–23/11)
+     // 27/12/2026 (chủ dự án: "vẽ lại chi tiết nhà ăn, nhà xe, nhà bảo vệ tháng 10–12, đủ đường nét gấp khúc, lồi lõm, lưới bao quanh"; ảnh nền 01/10–26/12, ảnh xiên 20/11 + DJI_0258/0259 25/12):
+     //  NHÀ ĂN: cột 0,4 m tại giao trục thật A-02 (X01–X04: 7,0 / 2,5 / 6,9 m; Y11→Y01: 3,0 + 8 × 4,2 + 3,0 m), dầm biên + dầm trục dưới mỗi sàn, theo tầng thi công từng ngày;
+     //  GIÀN GIÁO BAO NGOÀI 2 hàng ống (cách mép 0,5 / 1,6 m, bước 1,8 m, thanh ngang mỗi 2 m, giằng chéo mặt ngoài), cao theo tầng đang làm (+4,5 → +8,7 → đỉnh lan can +12,3 + 1,2 m);
+     //  LƯỚI AN TOÀN XANH phủ mặt ngoài giàn giáo từ 10/11, còn tới 26/12 (ảnh 25/12). Lan can mái + tum có gờ. Mảng tường gạch chưa thấy (bị lưới che) → không vẽ.
+     {const XF=[0,7,9.5,16.4].map(v=>CA[0]+(CA[2]-CA[0])*v/16.4),YF=[0,3,7.2,11.4,15.6,19.8,24,28.2,32.4,36.6,39.6].map(v=>CA[1]+(CA[3]-CA[1])*v/39.6);
+      const lv=(z0,z1,beam)=>{XF.forEach(x=>YF.forEach(y=>bar(CB,x,y,z0,x,y+.001,z1,.4,.4)));if(beam){XF.forEach(x=>bar(CB,x,CA[1],z1-.3,x,CA[3],z1-.3,.3,.6));YF.forEach(y=>bar(CB,CA[0],y,z1-.3,CA[2],y,z1-.3,.3,.6))}};
+      if(d>='0919')lv(.2,3.95,d>='0922');if(d>='0924')lv(4.2,d>='1013'?7.45:6.2,d>='1013');if(d>='1101')lv(7.7,10.95,d>='1110');
+      const top=d>='1101'?13.5:d>='0924'?8.7:4.5,o1=.5,o2=1.6;
+      if(d>='0919'){const R=o=>[CA[0]-o/SX,CA[1]-o/SY,CA[2]+o/SX,CA[3]+o/SY],sides=r=>[[r[0],r[1],r[2],r[1]],[r[2],r[1],r[2],r[3]],[r[2],r[3],r[0],r[3]],[r[0],r[3],r[0],r[1]]];
+       [o1,o2].forEach((o,k)=>sides(R(o)).forEach(([a,b,c,e])=>{const Lm=Math.hypot((c-a)*SX,(e-b)*SY),n=Math.max(1,Math.round(Lm/1.8));
+        for(let i=0;i<n;i++){const f=i/n,x=a+(c-a)*f,y=b+(e-b)*f;bar(SG,x,y,0,x,y+.001,top,.05,.05);if(k){const f2=(i+1)/n,x2=a+(c-a)*f2,y2=b+(e-b)*f2;for(let z=0;z+2<=top;z+=4)bar(SG,x,y,z,x2,y2,z+2,.04,.04)}}
+        for(let z=.2;z<=top+.01;z+=2)bar(SG,a,b,z,c,e,z,.05,.05);if(!k)for(let z=2.1;z<=top;z+=2)bar(SB,a,b,z-.05,c,e,z-.05,.25,.04)}));
+       if(d>='1110')sides(R(o2+.05)).forEach(([a,b,c,e])=>bar(NT,a,b,(top+.8)/2,c,e,(top+.8)/2,.03,top-.8))}
+      {const TU=[1858,445,1904,490];if(d>='1119'){const o=.25;[[TU[0],TU[1],TU[2],TU[1]+o],[TU[0],TU[3]-o,TU[2],TU[3]],[TU[0],TU[1],TU[0]+o,TU[3]],[TU[2]-o,TU[1],TU[2],TU[3]]].forEach(r=>box(CB,...r,14.35,.45));
+        box(BK,TU[0]+8,TU[3]-.05,TU[0]+13,TU[3]+.05,11.25,2.3)}}}   // gờ mái tum + ô cửa ra mái (mặt Nam)
+     // NHÀ XE: thanh giằng chéo khung thép ở 2 nhịp đầu mỗi mặt dài + xà gồ tường đầu hồi; kèo/xà gồ mái để hở (đã có ở trên).
+     if(d>='1101'){for(const x of [NX[0],NX[2]])for(const [a,b] of [[0,1],[4,5]]){const ya=NX[1]+(NX[3]-NX[1])*a/5,yb=NX[1]+(NX[3]-NX[1])*b/5;for(const [z0,z1] of [[.3,3.2],[3.4,6.2]]){bar(BB,x,ya,z0,x,yb,z1,.06,.06);bar(BB,x,ya,z1,x,yb,z0,.06,.06)}}
+      if(d>='1110')for(const y of [NX[1],NX[3]])for(let z=7;z<=9.5;z+=1.2)bar(BB,NX[0],y,z,NX[2],y,z,.08,.12)}
+     // NHÀ BẢO VỆ: tường gạch xám nhạt giữa 8 cột từ 20/11 (ảnh DJI_0260 25/12: tường dưới mái đua có ô cửa tối), bậu 0,95 m + lanh tô 2,3 m, mặt Nam để ô cửa đi.
+     if(d>='1120'){const GH=[1851,878,1877,921],Yc=[0,10.9,27.4,43].map(v=>GH[1]+v);const seg=(x0,y0,x1,y1,door)=>{bar(BW,x0,y0,(door?.25:.25+.35),x1,y1,(door?.25:.25+.35),.2,door?.01:.7);bar(BW,x0,y0,2.65,x1,y1,2.65,.2,.7);
+        const xm=(x0+x1)/2,ym=(y0+y1)/2,f=.3;for(const [p,q] of [[[x0,y0],[x0+(x1-x0)*f,y0+(y1-y0)*f]],[[x1-(x1-x0)*f,y1-(y1-y0)*f],[x1,y1]]])bar(BW,p[0],p[1],1.62,q[0],q[1],1.62,.2,1.35)};
+       for(let j=0;j<3;j++){seg(GH[0],Yc[j],GH[0],Yc[j+1]);seg(GH[2],Yc[j],GH[2],Yc[j+1])}seg(GH[0],GH[1],GH[2],GH[1]);seg(GH[0],GH[3],GH[2],GH[3],true)}
      if(PY.length){const g=window.__gPy||(window.__gPy=new THREE.ConeGeometry(1,1,4,1).rotateY(Math.PI/4)),im=new THREE.InstancedMesh(g,WHm,PY.length);PY.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=true;Mg.add(im)}
-     [[BB,mKt1],[CB,mSan],[RF,mRoofNx],[DB,mBeam2],[WH,WHm],[BK,window.__mBk||(window.__mBk=new THREE.MeshLambertMaterial({color:0x26282b}))],[BL,window.__mBl||(window.__mBl=new THREE.MeshLambertMaterial({color:0x3b7fd0}))],[NT,window.__mNet||(window.__mNet=new THREE.MeshLambertMaterial({color:0x2a5fbf,transparent:true,opacity:.45,depthWrite:false}))]].forEach(([L,m])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,m,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=im.receiveShadow=true;Mg.add(im)})}
+     [[SG,window.__mSg||(window.__mSg=new THREE.MeshLambertMaterial({color:0xb9bec2}))],[SB,window.__mSb||(window.__mSb=new THREE.MeshLambertMaterial({color:0x8a7a62}))],[BW,window.__mBw||(window.__mBw=new THREE.MeshLambertMaterial({color:0xcfccc4}))],[BB,mKt1],[CB,mSan],[RF,mRoofNx],[DB,mBeam2],[WH,WHm],[BK,window.__mBk||(window.__mBk=new THREE.MeshLambertMaterial({color:0x26282b}))],[BL,window.__mBl||(window.__mBl=new THREE.MeshLambertMaterial({color:0x3b7fd0}))],[NT,window.__mNet||(window.__mNet=new THREE.MeshLambertMaterial({color:0x0f3c9e,transparent:true,opacity:.62,depthWrite:false,side:THREE.DoubleSide}))]].forEach(([L,m])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,m,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=im.receiveShadow=true;Mg.add(im);if(d==='1213'&&window.__A14G){const F=L.filter(M=>{const e=M.elements,px=e[12]/SX+1000,py=e[14]/SY+562.5;return px>1835&&px<1960&&py>315&&py<940});if(F.length){const i2=new THREE.InstancedMesh(bgeo,m,F.length);F.forEach((M,k)=>i2.setMatrixAt(k,M));i2.castShadow=i2.receiveShadow=true;__A14G.add(i2)}}})}
 
    holes(Mg,T.hole);{const HP=window.HOPHU;if(HP&&d!=='1214'){if(d>=HP.anTu)holes(Mg,HP.an);if(d>=HP.xeTu)holes(Mg,HP.xe)}}inst(gMd,mMd,T.md);inst(gPl,mPl,T.pl);inst(gCap,mCap,T.cap);inst(gCapR,mCap,T.capR);inst(bgeo,mCap,T.capU);inst(gRb,mRb,T.rb)})
   // 19/12/2026 (chủ dự án): KHU BỂ PHỤ TRỢ phía Tây từ 25/07 — đọc trên ảnh nền đã nắn (px khung thật 2000×1125, đo lưới 10 px):
