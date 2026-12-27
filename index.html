@@ -464,7 +464,16 @@ flat(730,506,1782,532,13.5,mB,{rt:'z',skip:ALL4});
  side(730,262,730,506,10,13.5);side(730,506,730,532,13.5,13.5);side(730,532,730,835,13.5,10);   // mặt Tây (khe X26–X25)
  side(730,835,1425,835,10,10);side(1525,790,1785,790,10.6,10.6); // mặt Nam
  side(1425,835,1425,532,10,13.5);side(1525,532,1525,790,13.5,10.6)}   // 2 bên gian khung thép chưa lợp
-gableX(768,506,1772,532,519,14.8,15.9,mLouv,{base:13.3,roof:mBlue,tile:4});  // mái lấy sáng (cửa chớp 2 bên)
+// 27/12/2026 (chủ dự án: "mái khu lỗ thông gió giữa xưởng 2 vẽ sai hết"): bỏ hộp cửa chớp kín; cửa mái thật = 2 dải mái nhô (vách đứng tôn xanh, mặt phẳng) kẹp khe hở giữa có
+// xà ngang trắng mỗi trục X + thanh dọc + giằng chéo chữ X. Ngày 14/12 (ảnh thẳng đứng): dải Bắc kín X25→X2, dải Nam + tấm đáy khe X25→X7, đoạn X7→X2 phía Nam còn khung.
+// Khung toạ độ mô hình 14/12 (ảnh ghép 14/12): nóc 519, 0,209 m/px theo Y → dải Bắc 494–510, khe 510–528, dải Nam 528–544; X25 = 774,8, X7 = 1519,9, X2 = 1737,8.
+{const mC=new THREE.MeshLambertMaterial({color:0x1f6fc4}),mS=new THREE.MeshLambertMaterial({color:0x9fd6ee,transparent:true,opacity:.8}),mW=new THREE.MeshLambertMaterial({color:0xf4f6f7}),T=15.7,
+  lx=x=>730+(x-754)*1052/1009.5,DX=[10.4,10,10,10,10,10,10,10,10,10,10,10.4,12.7,10.4,10,10,10,10,10,10,10,10,10,10,10,10,10,10.3,10.3,10,10,10,10,10,10,10,10],xm=n=>DX.slice(0,38-n).reduce((a,v)=>a+v,0),xs=[];for(let X=25;X>=2;X--)xs.push(lx(197+xm(X)*1565.44/374.5));const x25=xs[0],x7=xs[18],x2=xs[23];
+ flat(x25,494,x2,510,T,mC,{base:12.6,roof:mC});flat(x25,528,x7,544,T,mC,{base:12.6,roof:mC});flat(x25,510,x7,528,13.85,mS,{base:13.75,roof:mS,noRoof:false});
+ const wb=(a,b,t)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),q=new THREE.Mesh(bgeo,mW);q.position.copy(A).add(B).multiplyScalar(.5);q.scale.set(t,t,Math.max(.01,A.distanceTo(B)));q.lookAt(B);q.castShadow=true;blds.add(q)};
+ xs.forEach(x=>{wb(P3(x,510,T-.35,15),P3(x,528,T-.35,15),.22);if(x>x7+1){wb(P3(x,528,13.5,15),P3(x,528,T-.1,15),.18);wb(P3(x,544,13.2,15),P3(x,544,T-.1,15),.18);wb(P3(x,528,T-.2,15),P3(x,544,T-.2,15),.18)}});
+ wb(P3(x25,519,T-.35,15),P3(x2,519,T-.35,15),.12);[528,544].forEach(y=>wb(P3(x7,y,T-.2,15),P3(x2,y,T-.2,15),.2));
+ [[0,1],[5,6],[10,11],[14,15],[19,20],[22,23]].forEach(([i,j])=>{wb(P3(xs[i],510,T-.35,15),P3(xs[j],528,T-.35,15),.1);wb(P3(xs[i],528,T-.35,15),P3(xs[j],510,T-.35,15),.1)})}
 flat(700,785,785,880,7,mFac,{rt:'z'});
 // gian khung thép chưa lợp tôn
 for(let i=0;i<=4;i++){const x=1425+25*i;beam(P3(x,532,13.5,12),P3(x,832,10,12),.45);beam(P3(x,832,0,12),P3(x,832,10,12),.45);beam(P3(x,682,0,12),P3(x,682,11.75,12),.35)}
@@ -1864,24 +1873,61 @@ for(let y=0;y<GHc;y++)for(let x=0;x<GWc;x++){const c=g[y*GWc+x];if(!c||(bdhZ&&x*
       if(!r&&x1>x0+1)for(let y=y0+3;y<y1-1;y+=6.27)bar(PU,x0,y,h2(y)+.35,x1,y,h2(y)+.35,.07,.14)});
      const mPu=window.__mPu||(window.__mPu=new THREE.MeshLambertMaterial({color:0x8f989f}));   // 23/12/2026: xà gồ mảnh + xám (trắng dày nhìn xiên thành mảng như mái kín)
      [[BR,mKt1],[PU,mPu],[CO,mKt1]].forEach(([L,mm])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,mm,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=true;Mg.add(im)})}}   // khung thép mái xưởng 2 khu 2 tầng (KT2)
-    {const M1=tbl(MAI1,d),M2=tbl(MAI2,d),KG=tbl(KTG,d);if(M1||M2||KG){const gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,RY=539.4,h2=y=>{const v=(y-282.86)/4.2204;return Math.min(8.44+.07*v,16.95-.07*v)-.36},hk=x=>9.53+.01677*(x-240.47)-.36,
-      hg=y=>h2(y),TO=[],BR=[],PU=[],CO=[],VB=[],M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0);   // 22/12/2026 tháng 10: tôn mái xưởng 1 (MAI1), tôn khu 2 tầng (MAI2), khung thép giữa xưởng 2 (KTG)
+    {const M1=tbl(MAI1,d),M2=(r=>r&&d>='1028'?r.flatMap(q=>{const [Xa,Xb,Ya,Yb]=q;if(Xb>=2||Ya<7.65||Yb>9.12)return [q];const o=[[Xa,2,Ya,Yb]];if(Ya>9.12)o.push([2,Xb,Ya,9.12]);if(Yb<7.65)o.push([2,Xb,7.65,Yb]);return o}):r)(tbl(MAI2,d)),KG=tbl(KTG,d);   /* 27/12/2026: LỖ MÁI đầu Đông X2→X1 × Y9,12→Y7,65 (ảnh thẳng đứng 28/10 → 26/12 vẫn hở) */if(M1||M2||KG){const gx=n=>{const a=Math.floor(n),f=n-a,g=k=>197+G.xs[38-k]*1565.44/374.5;return f?g(a)+(g(a+1)-g(a))*f:g(a)},gy=n=>282.86+(15-n)*42.22,RY=539.4,h2=y=>{const v=(y-282.86)/4.2204;return Math.min(8.44+.07*v,16.95-.07*v)-.36},hk=x=>9.53+.01677*(x-240.47)-.36,
+      hg=y=>h2(y),TO=[],TO1=[],BR=[],PU=[],CO=[],VB=[],SK=[],WM=[],SL=[],GU=[],WN=[],M4=new THREE.Matrix4(),ax=new THREE.Vector3(1,0,0);   // 22/12/2026 tháng 10: tôn mái xưởng 1 (MAI1), tôn khu 2 tầng (MAI2), khung thép giữa xưởng 2 (KTG)
      const bar=(L,x0,y0,h0,x1,y1,h1,w,t)=>{const [X0,Z0]=P(x0,y0),[X1,Z1]=P(x1,y1),A=new THREE.Vector3(X0,h0,Z0),B=new THREE.Vector3(X1,h1,Z1),v=B.clone().sub(A),l=v.length();L.push(M4.compose(A.add(B).multiplyScalar(.5),qH(v.normalize()),new THREE.Vector3(l,t,w)).clone())};
      const segY=(y0,y1,f)=>[y0,RY,y1].filter(v=>v>=y0&&v<=y1).reduce((a,v,i,A)=>{if(i)f(A[i-1],v);return a},0);
-     (M1||[]).forEach(([Ya,Yb])=>{const x0=gx(38)-1,x1=gx(26)+1,y0=gy(Math.min(15,Ya))-(Ya>=15?3:0),y1=gy(Math.max(1,Yb))+(Yb<=1?3:0);bar(TO,x0,(y0+y1)/2,hk(x0)+.56,x1,(y0+y1)/2,hk(x1)+.56,(y1-y0)*.23689,.08)});
+     (M1||[]).forEach(([Ya,Yb])=>{const x0=gx(38)-1,x1=gx(26)+1,y0=gy(Math.min(15,Ya))-(Ya>=15?3:0),y1=gy(Math.max(1,Yb))+(Yb<=1?3:0);bar(TO1,x0,(y0+y1)/2,hk(x0)+.56,x1,(y0+y1)/2,hk(x1)+.56,(y1-y0)*.23689,.08)});
      if(M1&&d>='1013'){const xa=gx(32.9),xb=gx(31.7),ya=gy(14.3),yb=gy(13.4);bar(VB,xa,(ya+yb)/2,hk((xa+xb)/2)+1.1,xb,(ya+yb)/2,hk((xa+xb)/2)+1.1,(yb-ya)*.23689,1.2)}
      (M2||[]).forEach(([Xa,Xb,Ya,Yb])=>{(Xa>6&&Xb<6?[[Xa,6,hg],[6,Xb,h2]]:[[Xa,Xb,Xb>=6?hg:h2]]).forEach(([A,B,hf])=>{const x0=gx(A),x1=gx(B)+(B<=1?1.5:0),w=(x1-x0)*.23923;segY(gy(Ya)-(Ya>=15?3:0),gy(Yb),(a,b)=>bar(TO,(x0+x1)/2,a,hf(a)+.5,(x0+x1)/2,b,hf(b)+.5,w,.08))})});   // 25/12/2026 (chủ dự án: mái xưởng 2 không cao bằng nhau): KTG và KT2 cùng cao độ mặt cắt h2 (bỏ +0,95 m), tôn liền một mặt
      (KG||[]).forEach(([Xa,Xb,Ya,Yb,r])=>{const x0=gx(Xa),x1=gx(Xb),y0=gy(Ya),y1=gy(Yb);
       for(let X=Math.ceil(Xb);X<=Xa;X++){const x=gx(X);segY(y0,y1,(a,b)=>bar(BR,x,a+.05,hg(a+.06),x,b-.05,hg(b-.06),.3,.6));if(Yb<=3){const y=gy(3);bar(CO,x,y,0,x,y+.001,hg(y),.4,.4)}}   // kèo theo trục X; cột thép hàng Y3
       if(!r&&x1>x0+1)for(let y=y0+3;y<y1-1;y+=6.27)bar(PU,x0,y,hg(y)+.35,x1,y,hg(y)+.35,.07,.14)});
      // 25/12/2026 (chủ dự án: "khe hở chạy dọc ở giữa mái xưởng 2 đã dựng khung từ tháng 10"): dải Y9,4–Y8,7 (qua nóc RY) là CỬA MÁI (mái nhô thông gió) — ảnh nền 16/10 trở đi thấy khung dày (cột đứng trên kèo ở 2 mép, giằng ngang mỗi trục X, xà gồ dọc ~1,4 m); tôn cửa mái lợp từ 08/12 (X25–X16), 11/12 tới X3, 13/12 kín (đo màu xanh trong dải trên ảnh nền gốc). Cao cửa mái +1,3 m trên nóc: GIẢ ĐỊNH (chưa có bản vẽ).
-     if(KG&&d>='1016'){const ya=gy(9.4),yb=gy(8.7),TOP=hg(RY)+1.3,xw=gx(Math.min(25,Math.max(...KG.map(k=>k[0])))),xe=gx(1)+1.5;
-      for(let X=1;X<=25;X++){const x=gx(X);if(x<xw-.5)continue;[ya,yb].forEach(y=>bar(CO,x,y,hg(y),x,y+.001,TOP,.18,.18));bar(BR,x,ya,TOP,x,yb,TOP,.18,.25)}
-      [ya,yb].forEach(y=>bar(BR,xw,y,TOP,xe,y,TOP,.2,.3));for(let y=ya+3;y<yb-1;y+=6)bar(PU,xw,y,TOP+.15,xe,y,TOP+.15,.07,.12);
-      const CMT={'1208':[25,16],'1211':[25,3],'1213':[25.3,1]};let ct=null;Object.keys(CMT).sort().forEach(k=>{if(d>=k)ct=CMT[k]});
-      if(ct){const x0=gx(ct[0]),x1=gx(ct[1])+(ct[1]<=1?1.5:0),w=(x1-x0)*.23923;bar(TO,(x0+x1)/2,ya-2,TOP+.25,(x0+x1)/2,RY,TOP+.55,w,.08);bar(TO,(x0+x1)/2,RY,TOP+.55,(x0+x1)/2,yb+2,TOP+.25,w,.08)}}
-     const mTon=window.__mTon||(window.__mTon=new THREE.MeshLambertMaterial({color:0x1f6fc4}));
-     [[TO,mTon],[BR,mKt1],[PU,window.__mPu||(window.__mPu=new THREE.MeshLambertMaterial({color:0x8f989f}))],[CO,mKt1],[VB,mKt1]].forEach(([L,m])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,m,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=im.receiveShadow=true;Mg.add(im)})}}
+     // 27/12/2026 (chủ dự án: "mái khu lỗ thông gió giữa xưởng 2 vẽ sai hết", rà mọi ngày tháng 10–12) CỬA MÁI xưởng 2 dựng lại theo ảnh thẳng đứng gốc từng ngày (nắn H_npy, bỏ thị sai)
+     //  + ảnh xiên 26/12 (DJI_0279/0281): HAI DẢI MÁI NHÔ (mỗi dải ~3,3 m, vách đứng tôn xanh 2 bên, mặt trên phẳng) kẹp KHE HỞ GIỮA ~3,9 m; khe có xà ngang trắng ở MỖI TRỤC X,
+     //  thanh dọc giữa, giằng chéo chữ X ở 6 nhịp X25–24, X20–19, X15–14, X11–10, X6–5, X3–2; đáy khe lợp tấm xanh nhạt; bịt 2 đầu X25 và X2. Phạm vi X25 → X2 (không tới X1).
+     //  Mép ngoài dải Bắc py 511,5 · khe 525,6–542 · mép ngoài dải Nam 556 (tâm 533,8, lệch nóc RY 1,3 m về Bắc — đo trên ảnh 25–26/12, sai số ±2 px). Cao mặt dải = nóc + 2,2 m: GIẢ ĐỊNH.
+     //  Tiến độ (đo trên ảnh thẳng đứng): khung từ 16/10; dải Bắc 26/11 X4,2–X2 → 27/11 X10 → 28/11 X16,4 → 29/11 X19 → 07/12 kín X25; dải Nam 09/12 X25–X17,3 → 10/12 X7 → 18/12 kín;
+     //  tấm đáy khe 10/12 X25–X17,1 → 13/12 X7 → 18/12 kín. Trước khi lợp, khung cửa mái có xà gồ dày (lưới trắng) — giữ khung.
+     if(KG&&d>='1016'){const yN0=511.5,yN1=525.6,yS0=542,yS1=556,RH=hg(RY),TOPC=RH+2.2,xw=gx(Math.min(25,Math.max(...KG.map(k=>k[0])))),xe=gx(2)+1;
+      for(let X=2;X<=25;X++){const x=gx(X);if(x<xw-.5)continue;[yN0,yN1,yS0,yS1].forEach(y=>bar(CO,x,y,hg(y),x,y+.001,TOPC-.1,.18,.18));bar(BR,x,yN0,TOPC-.2,x,yS1,TOPC-.2,.18,.25)}
+      [yN0,yN1,yS0,yS1].forEach(y=>bar(BR,xw,y,TOPC-.2,xe,y,TOPC-.2,.2,.3));for(const [a,b] of [[yN0,yN1],[yS0,yS1]])for(let y=a+1.5;y<b-.5;y+=6)bar(PU,xw,y,TOPC-.05,xe,y,TOPC-.05,.07,.12);
+      const ph=T=>{let r=null;Object.keys(T).sort().forEach(k=>{if(d>=k)r=T[k]});return r},
+       CN=ph({'1126':[4.2,2],'1127':[10,2],'1128':[16.4,2],'1129':[19,2],'1207':[25,2]}),CS=ph({'1209':[25,17.3],'1210':[25,7],'1218':[25,2]}),CK=ph({'1210':[25,17.1],'1213':[25,7],'1218':[25,2]}),
+       xr=r=>[Math.max(xw,gx(r[0])),r[1]<=2?xe:gx(r[1])];
+      const cap=(r,ya,yb,outer)=>{const [x0,x1]=xr(r);if(x1<=x0+1)return;const w=(x1-x0)*.23923,xm=(x0+x1)/2,yo=outer;
+       bar(TO,xm,ya,TOPC,xm,yb,TOPC,w,.1);                                                         // mặt trên dải
+       const hb=hg(yo)-.2;bar(TO,x0,yo,(hb+TOPC)/2,x1,yo,(hb+TOPC)/2,.08,TOPC-hb);                    // vách đứng mép ngoài
+       const yi=yo===ya?yb:ya;bar(TO,x0,yi,(RH+.3+TOPC)/2,x1,yi,(RH+.3+TOPC)/2,.08,TOPC-RH-.3)};      // vách đứng mép khe
+      if(CN)cap(CN,yN0,yN1,yN0);if(CS)cap(CS,yS0,yS1,yS1);
+      if(CK){const [x0,x1]=xr(CK);bar(SK,(x0+x1)/2,yN1,RH+.3,(x0+x1)/2,yS0,RH+.3,(x1-x0)*.23923,.06)}
+      if(CN&&CS&&CN[0]>=25&&CS[0]>=25&&CS[1]<=2)for(const x of [xw,xe])bar(TO,x,yN0,(RH+TOPC)/2-.2,x,yS1,(RH+TOPC)/2-.2,.08,TOPC-RH+.4);   // bịt 2 đầu
+      if(CS||CK){const xs=[];for(let X=2;X<=25;X++)xs.push(X);const zc=TOPC-.35,ym=(yN1+yS0)/2;                            // xà trắng trong khe (thấy rõ khi đã lợp)
+       xs.forEach(X=>{const x=gx(X);if(x>=xw-.5)bar(WM,x,yN1,zc,x,yS0,zc,.22,.22)});bar(WM,xw,ym,zc,xe,ym,zc,.12,.12);
+       [[25,24],[20,19],[15,14],[11,10],[6,5],[3,2]].forEach(([A,B])=>{const a=gx(A),b=gx(B);bar(WM,a,yN1,zc,b,yS0,zc,.1,.1);bar(WM,a,yS0,zc,b,yN1,zc,.1,.1)})}}
+     // 27/12/2026 TẤM LẤY SÁNG (đo máy trên ảnh thẳng đứng 26/12 DJI_0269, bỏ thị sai h 11–13 m): xưởng 2 = dải Bắc–Nam [px, [[py đầu, py cuối]…]], 2 dải/nhịp ~10 m;
+     //  xưởng 1 = dải Đông–Tây [py, [[px đầu, px cuối]…]]. Chỉ hiện phần nằm trên vùng đã lợp tôn của từng ngày (tấm lấy sáng lợp cùng đợt tôn).
+     {const SX2=[[805.6,[[310,511]]],[811.3,[[576,758]]],[823.6,[[308,511]]],[829.8,[[603,758]]],[846.3,[[310,511]]],[852.0,[[608,758]]],[864.8,[[311,511],[560,583]]],[869.5,[[586,757]]],[889.0,[[310,511],[560,586]]],[893.7,[[590,758]]],[907.4,[[312,511],[558,612]]],[911.7,[[584,759]]],[929.7,[[311,511],[558,617]]],[947.7,[[312,512],[558,623]]],[969.9,[[313,512],[556,644]]],[987.4,[[311,511]]],[992.2,[[560,759]]],[1009.7,[[311,511]]],[1014.0,[[559,759]]],[1027.7,[[310,511]]],[1031.5,[[558,760]]],[1051.8,[[310,511]]],[1069.8,[[309,511]]],[1091.6,[[310,508]]],[1111.5,[[382,511],[558,758]]],[1135.2,[[334,511],[558,758]]],[1153.2,[[311,511],[558,760]]],[1174.9,[[310,510],[558,760]]],[1193.4,[[310,512],[558,760]]],[1215.7,[[310,511],[559,761]]],[1234.1,[[310,510],[558,761]]],[1258.8,[[310,509],[560,761]]],[1277.2,[[311,511],[559,761]]],[1300.0,[[310,511],[560,761]]],[1317.9,[[309,510],[592,762]]],[1340.7,[[322,510],[572,762]]],[1360.1,[[308,509],[560,762]]],[1384.7,[[311,505],[560,763]]],[1403.2,[[316,505],[568,762]]],[1427.8,[[330,495],[565,763]]],[1446.7,[[359,502],[562,762]]],[1471.4,[[341,501],[562,723]]],[1490.3,[[369,507],[560,723]]],[1512.6,[[383,508],[557,723]]],[1531.0,[[408,509],[558,723]]],[1571.3,[[307,464]]],[1615.8,[[392,508],[558,636]]],[1657.4,[[387,506],[558,636]]],[1701.5,[[392,503],[556,636]]]],SX1=[[313.2,[[435,692]]],[335.8,[[360,432],[499,691]]],[357.5,[[248,432],[498,620]]],[379.6,[[248,459],[478,688],[700,730]]],[398.0,[[249,691]]],[422.5,[[248,693]]],[440.3,[[248,694]]],[462.9,[[249,695]]],[481.3,[[250,695]]],[503.9,[[250,695]]],[521.8,[[250,697]]],[544.4,[[250,696]]],[562.8,[[250,697]]],[584.9,[[252,590]]],[602.8,[[252,591]]],[625.8,[[252,701]]],[643.7,[[252,702]]],[667.7,[[253,702]]],[688.0,[[253,702]]],[708.7,[[254,593]]],[729.0,[[254,593]]],[749.7,[[255,593]]],[769.4,[[255,593]]],[792.0,[[256,702]]],[813.2,[[257,703]]]],cov2=(x,y)=>(M2||[]).some(([Xa,Xb,Ya,Yb])=>x>=gx(Xa)-1&&x<=gx(Xb)+(Xb<=1?1.5:0)+1&&y>=gy(Ya)-(Ya>=15?3:0)&&y<=gy(Yb)),
+       cov1=y=>(M1||[]).some(([Ya,Yb])=>y>=gy(Math.min(15,Ya))-(Ya>=15?3:0)&&y<=gy(Math.max(1,Yb))+(Yb<=1?3:0));
+      SX2.forEach(([x,R])=>R.forEach(([a,b])=>{let s=null;for(let y=a;y<=b+.01;y+=2){const c=y<b&&cov2(x,y);if(c&&s===null)s=y;if((!c||y>=b)&&s!==null){if(y-s>4)bar(SL,x,s,hg(s)+.56,x,y,hg(y)+.56,.9,.03);s=null}}}));
+      SX1.forEach(([y,R])=>{if(!cov1(y))return;R.forEach(([a,b])=>bar(SL,a,y,hk(a)+.62,b,y,hk(b)+.62,.9,.03))})}
+     // 27/12/2026 MÁNG XỐI / DIỀM MÁI: máng tôn xanh đậm dọc mép mái thấp (xưởng 2: mép Bắc Y15, mép Nam Y3; xưởng 1: mép Tây X38), diềm úp mép cao xưởng 1 (X26) — chỉ ở đoạn đã lợp
+     (M2||[]).forEach(([Xa,Xb,Ya,Yb])=>{const x0=gx(Xa),x1=gx(Xb)+(Xb<=1?1.5:0);if(Ya>=15){const y=gy(15)-3;bar(GU,x0,y-.6,hg(y)+.25,x1,y-.6,hg(y)+.25,.45,.45)}if(Yb<=3.05){const y=gy(Yb);bar(GU,x0,y+.6,hg(y)+.25,x1,y+.6,hg(y)+.25,.45,.45)}});
+     (M1||[]).forEach(([Ya,Yb])=>{const y0=gy(Math.min(15,Ya))-(Ya>=15?3:0),y1=gy(Math.max(1,Yb))+(Yb<=1?3:0),xa=gx(38)-1.6,xb=gx(26)+1.4;bar(GU,xa,y0,hk(xa)+.3,xa,y1,hk(xa)+.3,.45,.45);bar(GU,xb,y0,hk(xb)+.75,xb,y1,hk(xb)+.75,.3,.5)});
+     // 27/12/2026 VÁCH CAO XƯỞNG 1 phía trên mái xưởng 2 (mặt Đông X26, Y15–Y3): tôn xanh + dải cửa sổ tối sát mép mái (ảnh xiên 20/11, 14/12, 26/12 DJI_0281); trước 20/11 chưa thấy bọc.
+     if(M1&&d>='1120'){const x=gx(26)+1.2,top=hk(x)+.5;for(let Y=15;Y>3;Y--){const ya=gy(Y),yb=gy(Y-1),bot=Math.min(h2(ya),h2(yb))-.3,hm=(bot+top)/2;bar(TO1,x,ya,hm,x,yb,hm,.12,top-bot);
+       for(let k=0;k<2;k++){const y0=ya+4+k*20,y1=y0+14;bar(WN,x+.4,y0,top-1.6,x+.4,y1,top-1.6,.1,1.1)}}}
+     // 27/12/2026 SÓNG TÔN NỔI (chủ dự án: "đủ đường nét gấp khúc, lồi lõm"): tôn sóng vuông bước 1 m vẽ bằng shader theo toạ độ thế giới (đỉnh sóng sáng, sườn khuất tối),
+     //  xưởng 2 sóng chạy theo dốc Bắc–Nam (đổi theo X thế giới), xưởng 1 sóng chạy theo dốc Đông–Tây (đổi theo Z thế giới); mờ dần khi nhìn xa (fwidth) để không bị moiré.
+     const ribM=(c,ax)=>{const m=new THREE.MeshLambertMaterial({color:c});m.extensions={derivatives:true};m.onBeforeCompile=sh=>{
+       sh.vertexShader='varying vec3 vWR;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vec4 cw=vec4(transformed,1.0);\n#ifdef USE_INSTANCING\n cw=instanceMatrix*cw;\n#endif\n vWR=(modelMatrix*cw).xyz;');
+       sh.fragmentShader='varying vec3 vWR;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+ float rw=vWR.${ax},rf=fract(rw),fw=clamp(fwidth(rw)*1.6,0.,1.);
+ float rb=smoothstep(.0,.04,rf)*(1.-smoothstep(.04,.07,rf))*.16+smoothstep(.07,.10,rf)*(1.-smoothstep(.20,.23,rf))*.07-smoothstep(.22,.25,rf)*(1.-smoothstep(.28,.31,rf))*.22+smoothstep(.55,.57,rf)*(1.-smoothstep(.59,.61,rf))*-.05;
+ diffuseColor.rgb*=1.+rb*(1.-fw);`)};m.customProgramCacheKey=()=>'rib'+ax;m.userData.rib=1;return m};
+     const mTon=window.__mTon||(window.__mTon=ribM(0x17428f,'x'));window.__mTon1||(window.__mTon1=ribM(0x17428f,'z'));
+     [[TO,mTon],[TO1,window.__mTon1],[BR,mKt1],[PU,window.__mPu||(window.__mPu=new THREE.MeshLambertMaterial({color:0x8f989f}))],[CO,mKt1],[VB,mKt1],[SK,window.__mSk||(window.__mSk=new THREE.MeshLambertMaterial({color:0x9fd6ee,transparent:true,opacity:.8}))],[WM,window.__mWm||(window.__mWm=new THREE.MeshLambertMaterial({color:0xf4f6f7}))],[SL,window.__mSl||(window.__mSl=new THREE.MeshLambertMaterial({color:0xd9e8ee}))],[GU,window.__mGu||(window.__mGu=new THREE.MeshLambertMaterial({color:0x1a5fa8}))],[WN,window.__mWn||(window.__mWn=new THREE.MeshLambertMaterial({color:0x26323c}))]].forEach(([L,m])=>{if(!L.length)return;const im=new THREE.InstancedMesh(bgeo,m,L.length);L.forEach((M,i)=>im.setMatrixAt(i,M));im.castShadow=im.receiveShadow=L!==SK;Mg.add(im)})}}
     // 21/12/2026 (tháng 9, đọc ảnh nền thẳng đứng từng ngày): xưởng 2 — dầm thép dọc các hàng cột Y15/Y12/Y9/Y6 từ X25 tới X7 (vệt dài thấy từ 26/09, cao ~8,5 m), cột thép X25–X18 trên các hàng đó;
     //  (dầm sẫm màu có bóng đổ, đỉnh cột sáng tại nút trục; ảnh điện thoại 22/09 thấy cột BTCT cao + tháp giáo ở các hàng X18–X25); dải X25–X24 dựng giàn giáo từ 24/09. Nhà nghỉ + ăn ca (px 1850–1919 × 327–494): dầm móng 05/09 → nền 10/09 → giáo + cột tầng 1 19/09 → cốp pha sàn tầng 2 22/09 → giáo tầng 2 24/09.
     //  Nhà xe (px 1832–1934 × 590–755): dầm móng 10/09 → nền BT nửa Nam 24/09, kín 26/09 → khung thép + mái tôn nửa Bắc 28/09, kín 30/09.
@@ -2612,7 +2658,7 @@ sun.intensity=1.15;scene.children.forEach(o=>{if(o.isHemisphereLight)o.intensity
 const phC=new Map(),skip=new Set([gnd,gndE]);
 const toP=m=>{if(!m||!m.isMeshLambertMaterial||m.transparent||m.depthWrite===false)return m;if(phC.has(m))return phC.get(m);
  const p=new THREE.MeshPhongMaterial({color:m.color.clone(),map:m.map,side:m.side,vertexColors:m.vertexColors,shininess:14,specular:0x202020});
- if(m.map&&m.map.isCanvasTexture){p.bumpMap=m.map;p.bumpScale=.05}phC.set(m,p);return p};
+ if(m.map&&m.map.isCanvasTexture){p.bumpMap=m.map;p.bumpScale=.05}if(m.userData.rib){p.onBeforeCompile=m.onBeforeCompile;p.extensions=m.extensions;p.customProgramCacheKey=m.customProgramCacheKey}phC.set(m,p);return p};   /* 27/12/2026: giữ shader sóng tôn khi đổi sang Phong */
 function shadeAll(){scene.traverse(o=>{if(!o.isMesh||o.userData.sh||skip.has(o))return;o.userData.sh=1;
   let a=o.parent;while(a){if(a===mk||a===camA)return;a=a.parent}
   o.material=Array.isArray(o.material)?o.material.map(toP):toP(o.material);
